@@ -1,0 +1,34 @@
+name: unzip
+
+on:
+  push:
+    paths: ["**.zip"]
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 압축 풀기
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            tmp=$(mktemp -d)
+            unzip -oq "$z" -d "$tmp"
+            rm -rf "$tmp/__MACOSX"
+            entries=("$tmp"/*)
+            if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; else src="$tmp"; fi
+            rm -rf "$src/.github"
+            cp -r "$src"/. .
+            git rm -q "$z"
+          done
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "압축 파일 풀기" || echo "변경 없음"
+          git push
