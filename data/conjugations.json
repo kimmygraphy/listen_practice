@@ -1,5 +1,6 @@
 [
   {
+    "id": "v001",
     "verb": "行く",
     "reading": "いく",
     "group": "godan",
@@ -155,6 +156,7 @@
     }
   },
   {
+    "id": "v002",
     "verb": "帰る",
     "reading": "かえる",
     "group": "godan",
@@ -310,6 +312,7 @@
     }
   },
   {
+    "id": "v003",
     "verb": "入る",
     "reading": "はいる",
     "group": "godan",
@@ -465,6 +468,7 @@
     }
   },
   {
+    "id": "v004",
     "verb": "言う",
     "reading": "いう",
     "group": "godan",
@@ -620,6 +624,7 @@
     }
   },
   {
+    "id": "v005",
     "verb": "買う",
     "reading": "かう",
     "group": "godan",
@@ -775,6 +780,7 @@
     }
   },
   {
+    "id": "v006",
     "verb": "会う",
     "reading": "あう",
     "group": "godan",
@@ -930,6 +936,7 @@
     }
   },
   {
+    "id": "v007",
     "verb": "待つ",
     "reading": "まつ",
     "group": "godan",
@@ -1085,6 +1092,7 @@
     }
   },
   {
+    "id": "v008",
     "verb": "持つ",
     "reading": "もつ",
     "group": "godan",
@@ -1240,6 +1248,7 @@
     }
   },
   {
+    "id": "v009",
     "verb": "立つ",
     "reading": "たつ",
     "group": "godan",
@@ -1395,6 +1404,7 @@
     }
   },
   {
+    "id": "v010",
     "verb": "書く",
     "reading": "かく",
     "group": "godan",
@@ -1550,6 +1560,7 @@
     }
   },
   {
+    "id": "v011",
     "verb": "聞く",
     "reading": "きく",
     "group": "godan",
@@ -1705,6 +1716,7 @@
     }
   },
   {
+    "id": "v012",
     "verb": "歩く",
     "reading": "あるく",
     "group": "godan",
@@ -1860,6 +1872,7 @@
     }
   },
   {
+    "id": "v013",
     "verb": "働く",
     "reading": "はたらく",
     "group": "godan",
@@ -2015,6 +2028,7 @@
     }
   },
   {
+    "id": "v014",
     "verb": "読む",
     "reading": "よむ",
     "group": "godan",
@@ -2170,6 +2184,7 @@
     }
   },
   {
+    "id": "v015",
     "verb": "飲む",
     "reading": "のむ",
     "group": "godan",
@@ -2325,6 +2340,7 @@
     }
   },
   {
+    "id": "v016",
     "verb": "休む",
     "reading": "やすむ",
     "group": "godan",
@@ -2480,6 +2496,7 @@
     }
   },
   {
+    "id": "v017",
     "verb": "住む",
     "reading": "すむ",
     "group": "godan",
@@ -2635,6 +2652,7 @@
     }
   },
   {
+    "id": "v018",
     "verb": "話す",
     "reading": "はなす",
     "group": "godan",
@@ -2790,6 +2808,7 @@
     }
   },
   {
+    "id": "v019",
     "verb": "貸す",
     "reading": "かす",
     "group": "godan",
@@ -2945,6 +2964,7 @@
     }
   },
   {
+    "id": "v020",
     "verb": "出す",
     "reading": "だす",
     "group": "godan",
@@ -3100,6 +3120,7 @@
     }
   },
   {
+    "id": "v021",
     "verb": "作る",
     "reading": "つくる",
     "group": "godan",
@@ -3255,6 +3276,7 @@
     }
   },
   {
+    "id": "v022",
     "verb": "分かる",
     "reading": "わかる",
     "group": "godan",
@@ -3410,6 +3432,7 @@
     }
   },
   {
+    "id": "v023",
     "verb": "ある",
     "reading": "ある",
     "group": "godan",
@@ -3565,6 +3588,7 @@
     }
   },
   {
+    "id": "v024",
     "verb": "終わる",
     "reading": "おわる",
     "group": "godan",
@@ -3720,6 +3744,7 @@
     }
   },
   {
+    "id": "v025",
     "verb": "取る",
     "reading": "とる",
     "group": "godan",
@@ -3875,6 +3900,7 @@
     }
   },
   {
+    "id": "v026",
     "verb": "知る",
     "reading": "しる",
     "group": "godan",
@@ -4030,6 +4056,7 @@
     }
   },
   {
+    "id": "v027",
     "verb": "遊ぶ",
     "reading": "あそぶ",
     "group": "godan",
@@ -4185,6 +4212,7 @@
     }
   },
   {
+    "id": "v028",
     "verb": "泳ぐ",
     "reading": "およぐ",
     "group": "godan",
@@ -4340,6 +4368,7 @@
     }
   },
   {
+    "id": "v029",
     "verb": "使う",
     "reading": "つかう",
     "group": "godan",
@@ -4495,6 +4524,7 @@
     }
   },
   {
+    "id": "v030",
     "verb": "吸う",
     "reading": "すう",
     "group": "godan",
@@ -4650,6 +4680,7 @@
     }
   },
   {
+    "id": "v031",
     "verb": "食べる",
     "reading": "たべる",
     "group": "ichidan",
@@ -4805,6 +4836,7 @@
     }
   },
   {
+    "id": "v032",
     "verb": "見る",
     "reading": "みる",
     "group": "ichidan",
@@ -4960,6 +4992,7 @@
     }
   },
   {
+    "id": "v033",
     "verb": "起きる",
     "reading": "おきる",
     "group": "ichidan",
@@ -5115,6 +5148,7 @@
     }
   },
   {
+    "id": "v034",
     "verb": "寝る",
     "reading": "ねる",
     "group": "ichidan",
@@ -5270,6 +5304,7 @@
     }
   },
   {
+    "id": "v035",
     "verb": "出る",
     "reading": "でる",
     "group": "ichidan",
@@ -5425,6 +5460,7 @@
     }
   },
   {
+    "id": "v036",
     "verb": "出かける",
     "reading": "でかける",
     "group": "ichidan",
@@ -5580,6 +5616,7 @@
     }
   },
   {
+    "id": "v037",
     "verb": "教える",
     "reading": "おしえる",
     "group": "ichidan",
@@ -5735,6 +5772,7 @@
     }
   },
   {
+    "id": "v038",
     "verb": "覚える",
     "reading": "おぼえる",
     "group": "ichidan",
@@ -5890,6 +5928,7 @@
     }
   },
   {
+    "id": "v039",
     "verb": "開ける",
     "reading": "あける",
     "group": "ichidan",
@@ -6045,6 +6084,7 @@
     }
   },
   {
+    "id": "v040",
     "verb": "閉める",
     "reading": "しめる",
     "group": "ichidan",
@@ -6200,6 +6240,7 @@
     }
   },
   {
+    "id": "v041",
     "verb": "着る",
     "reading": "きる",
     "group": "ichidan",
@@ -6355,6 +6396,7 @@
     }
   },
   {
+    "id": "v042",
     "verb": "忘れる",
     "reading": "わすれる",
     "group": "ichidan",
@@ -6510,6 +6552,7 @@
     }
   },
   {
+    "id": "v043",
     "verb": "いる",
     "reading": "いる",
     "group": "ichidan",
@@ -6665,6 +6708,7 @@
     }
   },
   {
+    "id": "v044",
     "verb": "借りる",
     "reading": "かりる",
     "group": "ichidan",
@@ -6820,6 +6864,7 @@
     }
   },
   {
+    "id": "v045",
     "verb": "浴びる",
     "reading": "あびる",
     "group": "ichidan",
@@ -6975,6 +7020,7 @@
     }
   },
   {
+    "id": "v046",
     "verb": "降りる",
     "reading": "おりる",
     "group": "ichidan",
@@ -7130,6 +7176,7 @@
     }
   },
   {
+    "id": "v047",
     "verb": "疲れる",
     "reading": "つかれる",
     "group": "ichidan",
@@ -7285,6 +7332,7 @@
     }
   },
   {
+    "id": "v048",
     "verb": "見せる",
     "reading": "みせる",
     "group": "ichidan",
@@ -7440,6 +7488,7 @@
     }
   },
   {
+    "id": "v049",
     "verb": "する",
     "reading": "する",
     "group": "suru",
@@ -7595,6 +7644,7 @@
     }
   },
   {
+    "id": "v050",
     "verb": "来る",
     "reading": "くる",
     "group": "kuru",
@@ -7750,6 +7800,7 @@
     }
   },
   {
+    "id": "v051",
     "verb": "思う",
     "reading": "おもう",
     "group": "godan",
@@ -7905,6 +7956,7 @@
     }
   },
   {
+    "id": "v052",
     "verb": "送る",
     "reading": "おくる",
     "group": "godan",
@@ -8060,6 +8112,7 @@
     }
   },
   {
+    "id": "v053",
     "verb": "運ぶ",
     "reading": "はこぶ",
     "group": "godan",
@@ -8215,6 +8268,7 @@
     }
   },
   {
+    "id": "v054",
     "verb": "選ぶ",
     "reading": "えらぶ",
     "group": "godan",
@@ -8370,6 +8424,7 @@
     }
   },
   {
+    "id": "v055",
     "verb": "決まる",
     "reading": "きまる",
     "group": "godan",
@@ -8525,6 +8580,7 @@
     }
   },
   {
+    "id": "v056",
     "verb": "頑張る",
     "reading": "がんばる",
     "group": "godan",
@@ -8680,6 +8736,7 @@
     }
   },
   {
+    "id": "v057",
     "verb": "怒る",
     "reading": "おこる",
     "group": "godan",
@@ -8835,6 +8892,7 @@
     }
   },
   {
+    "id": "v058",
     "verb": "困る",
     "reading": "こまる",
     "group": "godan",
@@ -8990,6 +9048,7 @@
     }
   },
   {
+    "id": "v059",
     "verb": "戻る",
     "reading": "もどる",
     "group": "godan",
@@ -9145,6 +9204,7 @@
     }
   },
   {
+    "id": "v060",
     "verb": "謝る",
     "reading": "あやまる",
     "group": "godan",
@@ -9300,6 +9360,7 @@
     }
   },
   {
+    "id": "v061",
     "verb": "払う",
     "reading": "はらう",
     "group": "godan",
@@ -9455,6 +9516,7 @@
     }
   },
   {
+    "id": "v062",
     "verb": "笑う",
     "reading": "わらう",
     "group": "godan",
@@ -9610,6 +9672,7 @@
     }
   },
   {
+    "id": "v063",
     "verb": "迷う",
     "reading": "まよう",
     "group": "godan",
@@ -9765,6 +9828,7 @@
     }
   },
   {
+    "id": "v064",
     "verb": "間に合う",
     "reading": "まにあう",
     "group": "godan",
@@ -9920,6 +9984,7 @@
     }
   },
   {
+    "id": "v065",
     "verb": "手伝う",
     "reading": "てつだう",
     "group": "godan",
@@ -10075,6 +10140,7 @@
     }
   },
   {
+    "id": "v066",
     "verb": "気づく",
     "reading": "きづく",
     "group": "godan",
@@ -10230,6 +10296,7 @@
     }
   },
   {
+    "id": "v067",
     "verb": "届く",
     "reading": "とどく",
     "group": "godan",
@@ -10385,6 +10452,7 @@
     }
   },
   {
+    "id": "v068",
     "verb": "驚く",
     "reading": "おどろく",
     "group": "godan",
@@ -10540,6 +10608,7 @@
     }
   },
   {
+    "id": "v069",
     "verb": "動く",
     "reading": "うごく",
     "group": "godan",
@@ -10695,6 +10764,7 @@
     }
   },
   {
+    "id": "v070",
     "verb": "置く",
     "reading": "おく",
     "group": "godan",
@@ -10850,6 +10920,7 @@
     }
   },
   {
+    "id": "v071",
     "verb": "探す",
     "reading": "さがす",
     "group": "godan",
@@ -11005,6 +11076,7 @@
     }
   },
   {
+    "id": "v072",
     "verb": "渡す",
     "reading": "わたす",
     "group": "godan",
@@ -11160,6 +11232,7 @@
     }
   },
   {
+    "id": "v073",
     "verb": "返す",
     "reading": "かえす",
     "group": "godan",
@@ -11315,6 +11388,7 @@
     }
   },
   {
+    "id": "v074",
     "verb": "落とす",
     "reading": "おとす",
     "group": "godan",
@@ -11470,6 +11544,7 @@
     }
   },
   {
+    "id": "v075",
     "verb": "残す",
     "reading": "のこす",
     "group": "godan",
@@ -11625,6 +11700,7 @@
     }
   },
   {
+    "id": "v076",
     "verb": "守る",
     "reading": "まもる",
     "group": "godan",
@@ -11780,6 +11856,7 @@
     }
   },
   {
+    "id": "v077",
     "verb": "頼む",
     "reading": "たのむ",
     "group": "godan",
@@ -11935,6 +12012,7 @@
     }
   },
   {
+    "id": "v078",
     "verb": "包む",
     "reading": "つつむ",
     "group": "godan",
@@ -12090,6 +12168,7 @@
     }
   },
   {
+    "id": "v079",
     "verb": "続く",
     "reading": "つづく",
     "group": "godan",
@@ -12245,6 +12324,7 @@
     }
   },
   {
+    "id": "v080",
     "verb": "違う",
     "reading": "ちがう",
     "group": "godan",
@@ -12400,6 +12480,7 @@
     }
   },
   {
+    "id": "v081",
     "verb": "決める",
     "reading": "きめる",
     "group": "ichidan",
@@ -12555,6 +12636,7 @@
     }
   },
   {
+    "id": "v082",
     "verb": "調べる",
     "reading": "しらべる",
     "group": "ichidan",
@@ -12710,6 +12792,7 @@
     }
   },
   {
+    "id": "v083",
     "verb": "考える",
     "reading": "かんがえる",
     "group": "ichidan",
@@ -12865,6 +12948,7 @@
     }
   },
   {
+    "id": "v084",
     "verb": "伝える",
     "reading": "つたえる",
     "group": "ichidan",
@@ -13020,6 +13104,7 @@
     }
   },
   {
+    "id": "v085",
     "verb": "答える",
     "reading": "こたえる",
     "group": "ichidan",
@@ -13175,6 +13260,7 @@
     }
   },
   {
+    "id": "v086",
     "verb": "比べる",
     "reading": "くらべる",
     "group": "ichidan",
@@ -13330,6 +13416,7 @@
     }
   },
   {
+    "id": "v087",
     "verb": "受ける",
     "reading": "うける",
     "group": "ichidan",
@@ -13485,6 +13572,7 @@
     }
   },
   {
+    "id": "v088",
     "verb": "片付ける",
     "reading": "かたづける",
     "group": "ichidan",
@@ -13640,6 +13728,7 @@
     }
   },
   {
+    "id": "v089",
     "verb": "続ける",
     "reading": "つづける",
     "group": "ichidan",
@@ -13795,6 +13884,7 @@
     }
   },
   {
+    "id": "v090",
     "verb": "慣れる",
     "reading": "なれる",
     "group": "ichidan",
@@ -13950,6 +14040,7 @@
     }
   },
   {
+    "id": "v091",
     "verb": "遅れる",
     "reading": "おくれる",
     "group": "ichidan",
@@ -14105,6 +14196,7 @@
     }
   },
   {
+    "id": "v092",
     "verb": "間違える",
     "reading": "まちがえる",
     "group": "ichidan",
@@ -14260,6 +14352,7 @@
     }
   },
   {
+    "id": "v093",
     "verb": "集める",
     "reading": "あつめる",
     "group": "ichidan",
@@ -14415,6 +14508,7 @@
     }
   },
   {
+    "id": "v094",
     "verb": "届ける",
     "reading": "とどける",
     "group": "ichidan",
@@ -14570,6 +14664,7 @@
     }
   },
   {
+    "id": "v095",
     "verb": "生きる",
     "reading": "いきる",
     "group": "ichidan",
@@ -14725,6 +14820,7 @@
     }
   },
   {
+    "id": "v096",
     "verb": "信じる",
     "reading": "しんじる",
     "group": "ichidan",
@@ -14880,6 +14976,7 @@
     }
   },
   {
+    "id": "v097",
     "verb": "足りる",
     "reading": "たりる",
     "group": "ichidan",
@@ -15035,6 +15132,7 @@
     }
   },
   {
+    "id": "v098",
     "verb": "迎える",
     "reading": "むかえる",
     "group": "ichidan",
@@ -15190,6 +15288,7 @@
     }
   },
   {
+    "id": "v099",
     "verb": "辞める",
     "reading": "やめる",
     "group": "ichidan",
@@ -15345,6 +15444,7 @@
     }
   },
   {
+    "id": "v100",
     "verb": "心配する",
     "reading": "しんぱいする",
     "group": "suru",

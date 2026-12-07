@@ -144,10 +144,11 @@ def conjugate(surface: str, reading: str, group: str) -> dict[str, dict[str, str
 
 def build_all() -> list[dict]:
     out = []
-    for surface, reading, group, level in VERBS:
+    for i, (surface, reading, group, level) in enumerate(VERBS, start=1):
         conj = conjugate(surface, reading, group)
         skip = UNNATURAL.get(surface, set())
         out.append({
+            "id": f"v{i:03d}",  # 음성 파일 이름 등에 쓰는 고정 ID
             "verb": surface,
             "reading": reading,
             "group": group,
