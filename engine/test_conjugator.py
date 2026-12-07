@@ -4,7 +4,7 @@ import re
 import pytest
 
 from conjugator import FORMS, build_all, conjugate
-from verbs import VERBS
+from verbs import MEANINGS, VERBS
 
 LOOKUP = {v[0]: v for v in VERBS}
 
@@ -92,3 +92,7 @@ def test_all_forms_generated():
         for key, f in v["forms"].items():
             assert f["surface"], (v["verb"], key)
             assert hira.match(f["reading"]), (v["verb"], key, f["reading"])
+
+
+def test_every_verb_has_meaning():
+    assert {v[0] for v in VERBS} == set(MEANINGS)

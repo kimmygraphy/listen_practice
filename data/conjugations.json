@@ -3,6 +3,7 @@
     "id": "v001",
     "verb": "行く",
     "reading": "いく",
+    "meaning": "가다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -159,6 +160,7 @@
     "id": "v002",
     "verb": "帰る",
     "reading": "かえる",
+    "meaning": "돌아가다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -315,6 +317,7 @@
     "id": "v003",
     "verb": "入る",
     "reading": "はいる",
+    "meaning": "들어가다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -471,6 +474,7 @@
     "id": "v004",
     "verb": "言う",
     "reading": "いう",
+    "meaning": "말하다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -627,6 +631,7 @@
     "id": "v005",
     "verb": "買う",
     "reading": "かう",
+    "meaning": "사다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -783,6 +788,7 @@
     "id": "v006",
     "verb": "会う",
     "reading": "あう",
+    "meaning": "만나다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -939,6 +945,7 @@
     "id": "v007",
     "verb": "待つ",
     "reading": "まつ",
+    "meaning": "기다리다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1095,6 +1102,7 @@
     "id": "v008",
     "verb": "持つ",
     "reading": "もつ",
+    "meaning": "들다, 가지다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1251,6 +1259,7 @@
     "id": "v009",
     "verb": "立つ",
     "reading": "たつ",
+    "meaning": "서다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1407,6 +1416,7 @@
     "id": "v010",
     "verb": "書く",
     "reading": "かく",
+    "meaning": "쓰다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1563,6 +1573,7 @@
     "id": "v011",
     "verb": "聞く",
     "reading": "きく",
+    "meaning": "듣다, 묻다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1719,6 +1730,7 @@
     "id": "v012",
     "verb": "歩く",
     "reading": "あるく",
+    "meaning": "걷다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -1875,6 +1887,7 @@
     "id": "v013",
     "verb": "働く",
     "reading": "はたらく",
+    "meaning": "일하다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2031,6 +2044,7 @@
     "id": "v014",
     "verb": "読む",
     "reading": "よむ",
+    "meaning": "읽다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2187,6 +2201,7 @@
     "id": "v015",
     "verb": "飲む",
     "reading": "のむ",
+    "meaning": "마시다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2343,6 +2358,7 @@
     "id": "v016",
     "verb": "休む",
     "reading": "やすむ",
+    "meaning": "쉬다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2499,6 +2515,7 @@
     "id": "v017",
     "verb": "住む",
     "reading": "すむ",
+    "meaning": "살다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2655,6 +2672,7 @@
     "id": "v018",
     "verb": "話す",
     "reading": "はなす",
+    "meaning": "이야기하다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2811,6 +2829,7 @@
     "id": "v019",
     "verb": "貸す",
     "reading": "かす",
+    "meaning": "빌려주다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -2967,6 +2986,7 @@
     "id": "v020",
     "verb": "出す",
     "reading": "だす",
+    "meaning": "내다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3123,6 +3143,7 @@
     "id": "v021",
     "verb": "作る",
     "reading": "つくる",
+    "meaning": "만들다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3279,6 +3300,7 @@
     "id": "v022",
     "verb": "分かる",
     "reading": "わかる",
+    "meaning": "알다, 이해하다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3435,6 +3457,7 @@
     "id": "v023",
     "verb": "ある",
     "reading": "ある",
+    "meaning": "있다 (사물)",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3591,6 +3614,7 @@
     "id": "v024",
     "verb": "終わる",
     "reading": "おわる",
+    "meaning": "끝나다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3747,6 +3771,7 @@
     "id": "v025",
     "verb": "取る",
     "reading": "とる",
+    "meaning": "잡다, 집다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -3903,6 +3928,7 @@
     "id": "v026",
     "verb": "知る",
     "reading": "しる",
+    "meaning": "알다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -4059,6 +4085,7 @@
     "id": "v027",
     "verb": "遊ぶ",
     "reading": "あそぶ",
+    "meaning": "놀다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -4215,6 +4242,7 @@
     "id": "v028",
     "verb": "泳ぐ",
     "reading": "およぐ",
+    "meaning": "헤엄치다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -4371,6 +4399,7 @@
     "id": "v029",
     "verb": "使う",
     "reading": "つかう",
+    "meaning": "사용하다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -4527,6 +4556,7 @@
     "id": "v030",
     "verb": "吸う",
     "reading": "すう",
+    "meaning": "피우다, 들이마시다",
     "group": "godan",
     "level": "N5",
     "forms": {
@@ -4683,6 +4713,7 @@
     "id": "v031",
     "verb": "食べる",
     "reading": "たべる",
+    "meaning": "먹다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -4839,6 +4870,7 @@
     "id": "v032",
     "verb": "見る",
     "reading": "みる",
+    "meaning": "보다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -4995,6 +5027,7 @@
     "id": "v033",
     "verb": "起きる",
     "reading": "おきる",
+    "meaning": "일어나다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5151,6 +5184,7 @@
     "id": "v034",
     "verb": "寝る",
     "reading": "ねる",
+    "meaning": "자다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5307,6 +5341,7 @@
     "id": "v035",
     "verb": "出る",
     "reading": "でる",
+    "meaning": "나가다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5463,6 +5498,7 @@
     "id": "v036",
     "verb": "出かける",
     "reading": "でかける",
+    "meaning": "외출하다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5619,6 +5655,7 @@
     "id": "v037",
     "verb": "教える",
     "reading": "おしえる",
+    "meaning": "가르치다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5775,6 +5812,7 @@
     "id": "v038",
     "verb": "覚える",
     "reading": "おぼえる",
+    "meaning": "외우다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -5931,6 +5969,7 @@
     "id": "v039",
     "verb": "開ける",
     "reading": "あける",
+    "meaning": "열다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6087,6 +6126,7 @@
     "id": "v040",
     "verb": "閉める",
     "reading": "しめる",
+    "meaning": "닫다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6243,6 +6283,7 @@
     "id": "v041",
     "verb": "着る",
     "reading": "きる",
+    "meaning": "입다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6399,6 +6440,7 @@
     "id": "v042",
     "verb": "忘れる",
     "reading": "わすれる",
+    "meaning": "잊다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6555,6 +6597,7 @@
     "id": "v043",
     "verb": "いる",
     "reading": "いる",
+    "meaning": "있다 (사람·동물)",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6711,6 +6754,7 @@
     "id": "v044",
     "verb": "借りる",
     "reading": "かりる",
+    "meaning": "빌리다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -6867,6 +6911,7 @@
     "id": "v045",
     "verb": "浴びる",
     "reading": "あびる",
+    "meaning": "(샤워를) 하다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -7023,6 +7068,7 @@
     "id": "v046",
     "verb": "降りる",
     "reading": "おりる",
+    "meaning": "내리다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -7179,6 +7225,7 @@
     "id": "v047",
     "verb": "疲れる",
     "reading": "つかれる",
+    "meaning": "지치다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -7335,6 +7382,7 @@
     "id": "v048",
     "verb": "見せる",
     "reading": "みせる",
+    "meaning": "보여주다",
     "group": "ichidan",
     "level": "N5",
     "forms": {
@@ -7491,6 +7539,7 @@
     "id": "v049",
     "verb": "する",
     "reading": "する",
+    "meaning": "하다",
     "group": "suru",
     "level": "N5",
     "forms": {
@@ -7647,6 +7696,7 @@
     "id": "v050",
     "verb": "来る",
     "reading": "くる",
+    "meaning": "오다",
     "group": "kuru",
     "level": "N5",
     "forms": {
@@ -7803,6 +7853,7 @@
     "id": "v051",
     "verb": "思う",
     "reading": "おもう",
+    "meaning": "생각하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -7959,6 +8010,7 @@
     "id": "v052",
     "verb": "送る",
     "reading": "おくる",
+    "meaning": "보내다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8115,6 +8167,7 @@
     "id": "v053",
     "verb": "運ぶ",
     "reading": "はこぶ",
+    "meaning": "나르다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8271,6 +8324,7 @@
     "id": "v054",
     "verb": "選ぶ",
     "reading": "えらぶ",
+    "meaning": "고르다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8427,6 +8481,7 @@
     "id": "v055",
     "verb": "決まる",
     "reading": "きまる",
+    "meaning": "정해지다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8583,6 +8638,7 @@
     "id": "v056",
     "verb": "頑張る",
     "reading": "がんばる",
+    "meaning": "힘내다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8739,6 +8795,7 @@
     "id": "v057",
     "verb": "怒る",
     "reading": "おこる",
+    "meaning": "화내다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -8895,6 +8952,7 @@
     "id": "v058",
     "verb": "困る",
     "reading": "こまる",
+    "meaning": "곤란하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9051,6 +9109,7 @@
     "id": "v059",
     "verb": "戻る",
     "reading": "もどる",
+    "meaning": "되돌아오다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9207,6 +9266,7 @@
     "id": "v060",
     "verb": "謝る",
     "reading": "あやまる",
+    "meaning": "사과하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9363,6 +9423,7 @@
     "id": "v061",
     "verb": "払う",
     "reading": "はらう",
+    "meaning": "지불하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9519,6 +9580,7 @@
     "id": "v062",
     "verb": "笑う",
     "reading": "わらう",
+    "meaning": "웃다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9675,6 +9737,7 @@
     "id": "v063",
     "verb": "迷う",
     "reading": "まよう",
+    "meaning": "헤매다, 망설이다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9831,6 +9894,7 @@
     "id": "v064",
     "verb": "間に合う",
     "reading": "まにあう",
+    "meaning": "시간에 맞추다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -9987,6 +10051,7 @@
     "id": "v065",
     "verb": "手伝う",
     "reading": "てつだう",
+    "meaning": "돕다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10143,6 +10208,7 @@
     "id": "v066",
     "verb": "気づく",
     "reading": "きづく",
+    "meaning": "알아차리다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10299,6 +10365,7 @@
     "id": "v067",
     "verb": "届く",
     "reading": "とどく",
+    "meaning": "닿다, 도착하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10455,6 +10522,7 @@
     "id": "v068",
     "verb": "驚く",
     "reading": "おどろく",
+    "meaning": "놀라다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10611,6 +10679,7 @@
     "id": "v069",
     "verb": "動く",
     "reading": "うごく",
+    "meaning": "움직이다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10767,6 +10836,7 @@
     "id": "v070",
     "verb": "置く",
     "reading": "おく",
+    "meaning": "두다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -10923,6 +10993,7 @@
     "id": "v071",
     "verb": "探す",
     "reading": "さがす",
+    "meaning": "찾다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11079,6 +11150,7 @@
     "id": "v072",
     "verb": "渡す",
     "reading": "わたす",
+    "meaning": "건네다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11235,6 +11307,7 @@
     "id": "v073",
     "verb": "返す",
     "reading": "かえす",
+    "meaning": "돌려주다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11391,6 +11464,7 @@
     "id": "v074",
     "verb": "落とす",
     "reading": "おとす",
+    "meaning": "떨어뜨리다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11547,6 +11621,7 @@
     "id": "v075",
     "verb": "残す",
     "reading": "のこす",
+    "meaning": "남기다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11703,6 +11778,7 @@
     "id": "v076",
     "verb": "守る",
     "reading": "まもる",
+    "meaning": "지키다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -11859,6 +11935,7 @@
     "id": "v077",
     "verb": "頼む",
     "reading": "たのむ",
+    "meaning": "부탁하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -12015,6 +12092,7 @@
     "id": "v078",
     "verb": "包む",
     "reading": "つつむ",
+    "meaning": "싸다, 포장하다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -12171,6 +12249,7 @@
     "id": "v079",
     "verb": "続く",
     "reading": "つづく",
+    "meaning": "계속되다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -12327,6 +12406,7 @@
     "id": "v080",
     "verb": "違う",
     "reading": "ちがう",
+    "meaning": "다르다",
     "group": "godan",
     "level": "N3",
     "forms": {
@@ -12483,6 +12563,7 @@
     "id": "v081",
     "verb": "決める",
     "reading": "きめる",
+    "meaning": "정하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -12639,6 +12720,7 @@
     "id": "v082",
     "verb": "調べる",
     "reading": "しらべる",
+    "meaning": "조사하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -12795,6 +12877,7 @@
     "id": "v083",
     "verb": "考える",
     "reading": "かんがえる",
+    "meaning": "생각하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -12951,6 +13034,7 @@
     "id": "v084",
     "verb": "伝える",
     "reading": "つたえる",
+    "meaning": "전하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13107,6 +13191,7 @@
     "id": "v085",
     "verb": "答える",
     "reading": "こたえる",
+    "meaning": "대답하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13263,6 +13348,7 @@
     "id": "v086",
     "verb": "比べる",
     "reading": "くらべる",
+    "meaning": "비교하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13419,6 +13505,7 @@
     "id": "v087",
     "verb": "受ける",
     "reading": "うける",
+    "meaning": "받다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13575,6 +13662,7 @@
     "id": "v088",
     "verb": "片付ける",
     "reading": "かたづける",
+    "meaning": "정리하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13731,6 +13819,7 @@
     "id": "v089",
     "verb": "続ける",
     "reading": "つづける",
+    "meaning": "계속하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -13887,6 +13976,7 @@
     "id": "v090",
     "verb": "慣れる",
     "reading": "なれる",
+    "meaning": "익숙해지다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14043,6 +14133,7 @@
     "id": "v091",
     "verb": "遅れる",
     "reading": "おくれる",
+    "meaning": "늦다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14199,6 +14290,7 @@
     "id": "v092",
     "verb": "間違える",
     "reading": "まちがえる",
+    "meaning": "틀리다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14355,6 +14447,7 @@
     "id": "v093",
     "verb": "集める",
     "reading": "あつめる",
+    "meaning": "모으다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14511,6 +14604,7 @@
     "id": "v094",
     "verb": "届ける",
     "reading": "とどける",
+    "meaning": "전달하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14667,6 +14761,7 @@
     "id": "v095",
     "verb": "生きる",
     "reading": "いきる",
+    "meaning": "살다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14823,6 +14918,7 @@
     "id": "v096",
     "verb": "信じる",
     "reading": "しんじる",
+    "meaning": "믿다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -14979,6 +15075,7 @@
     "id": "v097",
     "verb": "足りる",
     "reading": "たりる",
+    "meaning": "충분하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -15135,6 +15232,7 @@
     "id": "v098",
     "verb": "迎える",
     "reading": "むかえる",
+    "meaning": "맞이하다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -15291,6 +15389,7 @@
     "id": "v099",
     "verb": "辞める",
     "reading": "やめる",
+    "meaning": "그만두다",
     "group": "ichidan",
     "level": "N3",
     "forms": {
@@ -15447,6 +15546,7 @@
     "id": "v100",
     "verb": "心配する",
     "reading": "しんぱいする",
+    "meaning": "걱정하다",
     "group": "suru",
     "level": "N3",
     "forms": {

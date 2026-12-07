@@ -28,7 +28,7 @@ OUT_DIR = ROOT / "web" / "audio" / "forms"
 ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
-def synthesize(text: str, voice: str, key: str, retries: int = 5) -> bytes:
+def synthesize(text: str, voice: str, key: str, retries: int = 8) -> bytes:
     body = json.dumps({
         "input": {"text": text},
         "voice": {"languageCode": "ja-JP", "name": voice},
@@ -38,6 +38,7 @@ def synthesize(text: str, voice: str, key: str, retries: int = 5) -> bytes:
         f"{ENDPOINT}?key={key}", data=body,
         headers={"Content-Type": "application/json"},
     )
+    last = None
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=30) as res:
@@ -45,10 +46,11 @@ def synthesize(text: str, voice: str, key: str, retries: int = 5) -> bytes:
         except urllib.error.HTTPError as e:
             # 429(요청 과다)·5xx는 잠깐 쉬고 재시도, 나머지(키 오류 등)는 바로 중단
             if e.code == 429 or e.code >= 500:
-                time.sleep(2 ** attempt)
+                last = e.code
+                time.sleep(min(2 ** attempt, 60))  # 1, 2, 4 … 최대 60초
                 continue
             raise RuntimeError(f"TTS 오류 {e.code}: {e.read().decode()[:300]}") from e
-    raise RuntimeError(f"재시도 {retries}회 실패: {text}")
+    raise RuntimeError(f"재시도 {retries}회 실패 (HTTP {last}): {text}")
 
 
 def build_jobs(limit: int) -> list[tuple[str, Path]]:
@@ -79,16 +81,26 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    failed: list[str] = []
+
     def run(job: tuple[str, Path]) -> None:
         text, path = job
-        path.write_bytes(synthesize(text, voice, key))
+        try:
+            path.write_bytes(synthesize(text, voice, key))
+        except RuntimeError as e:
+            if "TTS 오류" in str(e):  # 키 오류 등은 계속해도 소용없으니 중단
+                raise
+            failed.append(text)  # 요청 과다로 실패한 건 건너뛰고 다음 실행 때 다시
 
     done = 0
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         for _ in pool.map(run, jobs):
             done += 1
             if done % 100 == 0 or done == len(jobs):
                 print(f"  {done}/{len(jobs)}")
+    if failed:
+        print(f"실패 {len(failed)}개 (다시 실행하면 이 파일들만 생성): {', '.join(failed[:20])}")
+        sys.exit(1)
     print("완료")
 
 

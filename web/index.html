@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>listen_practice · 활용형 듣기</title>
+<meta name="theme-color" content="#f7f4ee">
+<style>
+  :root {
+    --bg: #f7f4ee; --card: #ffffff; --ink: #1f1d1a; --muted: #77716a;
+    --line: #e6e0d6; --accent: #c2410c; --accent-soft: #fdeee6;
+    --n5: #2f6f5e; --n5-soft: #e3f1ec; --n3: #5b4fa3; --n3-soft: #ecebf8;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614; --card: #22201d; --ink: #f2eee8; --muted: #a39b91;
+      --line: #36332e; --accent: #fb923c; --accent-soft: #3a2619;
+      --n5: #7fcfb5; --n5-soft: #1d332c; --n3: #b3aaf0; --n3-soft: #2a2740;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans JP", "Noto Sans KR", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 80px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+  h1 small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .back { border: 0; background: none; color: var(--accent); font-size: 16px; padding: 6px 0; cursor: pointer; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .search {
+    flex: 1 1 200px; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-size: 16px;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .verb {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; text-align: left; cursor: pointer; color: var(--ink); font: inherit;
+  }
+  .verb:active { transform: scale(0.98); }
+  .verb .jp { font-size: 22px; font-weight: 600; }
+  .verb .kana { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .verb .ko { font-size: 14px; margin-top: 8px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+  .badge.N5 { background: var(--n5-soft); color: var(--n5); }
+  .badge.N3 { background: var(--n3-soft); color: var(--n3); }
+  .count { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+  .hero .jp { font-size: 36px; font-weight: 700; }
+  .hero .kana { color: var(--muted); }
+  .hero .ko { margin-top: 6px; font-size: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn {
+    border: 0; border-radius: 999px; padding: 10px 16px; font-size: 15px; cursor: pointer;
+    background: var(--accent); color: #fff; font-weight: 600;
+  }
+  .btn.ghost { background: var(--accent-soft); color: var(--accent); }
+
+  h2 { font-size: 14px; color: var(--muted); margin: 20px 4px 8px; font-weight: 600; }
+  .forms { display: grid; gap: 8px; }
+  .form {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 14px; cursor: pointer; text-align: left; color: var(--ink); font: inherit; width: 100%;
+  }
+  .form .label { font-size: 12px; color: var(--muted); }
+  .form .jp { font-size: 20px; font-weight: 600; margin-top: 2px; }
+  .form .kana { font-size: 13px; color: var(--muted); }
+  .hide-kana .form .kana { display: none; }
+  .form .play {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 15px;
+  }
+  .form.playing { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .form.playing .play { background: var(--accent); color: #fff; }
+  .form.off { opacity: 0.45; cursor: default; }
+  .form.off .play { background: transparent; font-size: 11px; width: auto; color: var(--muted); }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px;
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 0.92; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">불러오는 중…</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA_URL = "../data/conjugations.json";
+const audioUrl = (id, key) => `audio/forms/${id}_${key}.mp3`;
+
+const state = { verbs: [], level: "all", query: "", rate: 1, showKana: true };
+const audio = new Audio();
+let queue = [];
+
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function stop() {
+  queue = []; audio.pause();
+  document.querySelectorAll(".form.playing").forEach(el => el.classList.remove("playing"));
+}
+
+function play(el) {
+  document.querySelectorAll(".form.playing").forEach(x => x.classList.remove("playing"));
+  el.classList.add("playing");
+  audio.src = el.dataset.src;
+  audio.playbackRate = state.rate;
+  audio.play().catch(() => {});
+}
+
+audio.addEventListener("ended", () => {
+  document.querySelectorAll(".form.playing").forEach(x => x.classList.remove("playing"));
+  const next = queue.shift();
+  if (next) setTimeout(() => play(next), 450);
+});
+audio.addEventListener("error", () => {
+  const el = document.querySelector(".form.playing");
+  if (el) el.classList.remove("playing");
+  toast("이 음성은 아직 준비 중이에요");
+  const next = queue.shift();
+  if (next) play(next);
+});
+
+function renderList() {
+  const q = state.query.trim().toLowerCase();
+  const list = state.verbs.filter(v =>
+    (state.level === "all" || v.level === state.level) &&
+    (!q || v.verb.includes(q) || v.reading.includes(q) || v.meaning.toLowerCase().includes(q))
+  );
+  $app.innerHTML = `
+    <header><h1>활용형 듣기<small>단어 모드</small></h1></header>
+    <div class="controls">
+      ${["all", "N5", "N3"].map(l => `<button class="chip" data-level="${l}" aria-pressed="${state.level === l}">${l === "all" ? "전체" : l}</button>`).join("")}
+      <input class="search" type="search" placeholder="食べる · たべる · 먹다" value="${esc(state.query)}">
+    </div>
+    <p class="count">동사 ${list.length}개</p>
+    <div class="grid">
+      ${list.map(v => `
+        <button class="verb" data-id="${v.id}">
+          <div class="jp">${esc(v.verb)}</div>
+          <div class="kana">${esc(v.reading)}</div>
+          <div class="ko"><span class="badge ${v.level}">${v.level}</span> ${esc(v.meaning)}</div>
+        </button>`).join("")}
+    </div>`;
+  $app.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.level = b.dataset.level; renderList(); });
+  const s = $app.querySelector(".search");
+  s.oninput = () => {
+    state.query = s.value;
+    const pos = s.selectionStart;
+    renderList();
+    const s2 = $app.querySelector(".search"); s2.focus(); s2.setSelectionRange(pos, pos);
+  };
+  $app.querySelectorAll(".verb").forEach(b => b.onclick = () => { location.hash = b.dataset.id; });
+}
+
+function renderVerb(v) {
+  const groups = ["N5", "N3"].map(lv => {
+    const items = Object.entries(v.forms).filter(([, f]) => f.level === lv);
+    return `<h2>${lv} 활용형</h2><div class="forms">${items.map(([key, f]) => f.natural ? `
+      <button class="form" data-src="${audioUrl(v.id, key)}">
+        <div><div class="label">${esc(f.label)}</div><div class="jp">${esc(f.surface)}</div><div class="kana">${esc(f.reading)}</div></div>
+        <div class="play">▶</div>
+      </button>` : `
+      <div class="form off">
+        <div><div class="label">${esc(f.label)}</div><div class="jp">${esc(f.surface)}</div><div class="kana">${esc(f.reading)}</div></div>
+        <div class="play">잘 안 씀</div>
+      </div>`).join("")}</div>`;
+  }).join("");
+
+  $app.innerHTML = `
+    <header><button class="back">← 목록</button></header>
+    <section class="hero">
+      <div><span class="badge ${v.level}">${v.level}</span></div>
+      <div class="jp">${esc(v.verb)}</div>
+      <div class="kana">${esc(v.reading)}</div>
+      <div class="ko">${esc(v.meaning)}</div>
+      <div class="toolbar">
+        <button class="btn" id="all">▶ 전체 연속 재생</button>
+        <button class="btn ghost" id="rate">속도 ${state.rate}×</button>
+        <button class="btn ghost" id="kana">${state.showKana ? "가나 숨기기" : "가나 보기"}</button>
+      </div>
+    </section>
+    <div id="list" class="${state.showKana ? "" : "hide-kana"}">${groups}</div>`;
+
+  $app.querySelector(".back").onclick = () => { stop(); location.hash = ""; };
+  $app.querySelectorAll(".form[data-src]").forEach(el => el.onclick = () => { queue = []; play(el); });
+  $app.querySelector("#all").onclick = () => {
+    stop();
+    queue = [...$app.querySelectorAll(".form[data-src]")];
+    const first = queue.shift(); if (first) play(first);
+  };
+  $app.querySelector("#rate").onclick = e => {
+    const rates = [0.75, 1, 1.25];
+    state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
+    audio.playbackRate = state.rate;
+    e.target.textContent = `속도 ${state.rate}×`;
+  };
+  $app.querySelector("#kana").onclick = e => {
+    state.showKana = !state.showKana;
+    $app.querySelector("#list").classList.toggle("hide-kana", !state.showKana);
+    e.target.textContent = state.showKana ? "가나 숨기기" : "가나 보기";
+  };
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  stop();
+  const v = state.verbs.find(x => x.id === location.hash.slice(1));
+  v ? renderVerb(v) : renderList();
+}
+
+fetch(DATA_URL)
+  .then(r => r.json())
+  .then(data => { state.verbs = data; window.addEventListener("hashchange", route); route(); })
+  .catch(() => { $app.textContent = "데이터를 불러오지 못했어요."; });
+</script>
+</body>
+</html>

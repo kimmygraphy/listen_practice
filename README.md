@@ -5,6 +5,8 @@
 行く는 알아도 `行っとく`, `行かされる`, `行かなきゃ`가 문장 중간에 지나가면 놓친다.
 이 프로젝트는 동사의 **활용형을 문장 속에서 듣고 → 식별하고 → 받아쓰는** 연습을 제공한다.
 
+**▶ 데모: https://kimmygraphy.github.io/listen_practice/**
+
 ## 문제
 
 - 학습 자료는 단어를 **사전형(lemma)** 으로 가르치지만, 청해에서는 **활용·축약된 형태**가 문맥 속에서 들린다.
@@ -28,7 +30,7 @@
 listen_practice/
 ├── engine/          # Python: 활용 엔진, 동사 목록, 테스트
 ├── data/            # 생성된 데이터 (conjugations.json)
-├── web/             # PWA 프론트엔드 (예정, GitHub Pages 배포)
+├── web/             # 웹 프론트엔드 + 음성 파일 (GitHub Pages 배포)
 └── .github/workflows/test.yml   # push마다 테스트 자동 실행
 ```
 
@@ -50,7 +52,8 @@ pytest                        # 테스트
 
 - [x] Phase 0 — TTS 비교 테스트, Google 선정
 - [x] Phase 1a — 활용 엔진 (2,100개 활용형, 테스트 39개 통과)
-- [ ] Phase 1b — 활용형 음성 생성
+- [x] Phase 1b — 활용형 음성 생성 (Google Cloud TTS, GitHub Actions)
+- [x] Phase 1c — 단어 모드 웹 화면
 - [ ] Phase 2 — 문장 풀 파이프라인 (생성 → 검증 → TTS)
 - [ ] Phase 3 — 웹 프론트엔드 + 퀴즈 모드
 - [ ] Phase 4 — 받아쓰기 모드

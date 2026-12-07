@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from verbs import UNNATURAL, VERBS
+from verbs import MEANINGS, UNNATURAL, VERBS
 
 # 5단동사 어미별 행: あ·い·う·え·お단
 ROWS = {
@@ -151,6 +151,7 @@ def build_all() -> list[dict]:
             "id": f"v{i:03d}",  # 음성 파일 이름 등에 쓰는 고정 ID
             "verb": surface,
             "reading": reading,
+            "meaning": MEANINGS[surface],
             "group": group,
             "level": level,
             "forms": {
