@@ -1,0 +1,94 @@
+"""활용 엔진 테스트. 실행: pytest -q"""
+import re
+
+import pytest
+
+from conjugator import FORMS, build_all, conjugate
+from verbs import VERBS
+
+LOOKUP = {v[0]: v for v in VERBS}
+
+
+def form(verb: str, key: str, field: str = "surface") -> str:
+    surface, reading, group, _ = LOOKUP[verb]
+    return conjugate(surface, reading, group)[key][field]
+
+
+@pytest.mark.parametrize("verb,key,expected", [
+    # 기본
+    ("食べる", "negative", "食べない"),
+    ("食べる", "causative_passive", "食べさせられる"),
+    ("見る", "imperative", "見ろ"),
+    ("見る", "potential", "見られる"),
+    # 함정 ①: る로 끝나지만 5단동사
+    ("帰る", "negative", "帰らない"),
+    ("入る", "te", "入って"),
+    ("知る", "past", "知った"),
+    # 함정 ②: 行く의 て형 예외 (聞く는 규칙대로)
+    ("行く", "te", "行って"),
+    ("行く", "tara", "行ったら"),
+    ("行く", "chau", "行っちゃう"),
+    ("行く", "toku", "行っとく"),
+    ("聞く", "te", "聞いて"),
+    # 함정 ③: ある의 부정형
+    ("ある", "negative", "ない"),
+    ("ある", "past_negative", "なかった"),
+    ("ある", "nakya", "なきゃ"),
+    # 탁음 て형 → じゃう / どく
+    ("読む", "chau", "読んじゃう"),
+    ("読む", "toku", "読んどく"),
+    ("読む", "progressive", "読んでる"),
+    ("泳ぐ", "te", "泳いで"),
+    ("泳ぐ", "chau", "泳いじゃう"),
+    # う동사 → わ
+    ("買う", "negative", "買わない"),
+    ("買う", "passive", "買われる"),
+    # 사역수동: 축약형 vs す동사
+    ("書く", "causative_passive", "書かされる"),
+    ("話す", "causative_passive", "話させられる"),
+    # 기타 5단
+    ("待つ", "ba", "待てば"),
+    ("待つ", "volitional", "待とう"),
+    ("待つ", "imperative", "待て"),
+    # する / する동사
+    ("する", "potential", "できる"),
+    ("心配する", "masu", "心配します"),
+    ("心配する", "causative_passive", "心配させられる"),
+])
+def test_surface(verb, key, expected):
+    assert form(verb, key) == expected
+
+
+@pytest.mark.parametrize("key,surface,reading", [
+    ("dictionary", "来る", "くる"),
+    ("masu", "来ます", "きます"),
+    ("negative", "来ない", "こない"),
+    ("imperative", "来い", "こい"),
+    ("ba", "来れば", "くれば"),
+    ("causative_passive", "来させられる", "こさせられる"),
+])
+def test_kuru(key, surface, reading):
+    assert form("来る", key) == surface
+    assert form("来る", key, "reading") == reading
+
+
+def test_reading_follows_surface():
+    assert form("行く", "toku", "reading") == "いっとく"
+    assert form("食べる", "chau", "reading") == "たべちゃう"
+
+
+def test_verb_counts():
+    levels = [v[3] for v in VERBS]
+    assert len(VERBS) == 100
+    assert levels.count("N5") == 50 and levels.count("N3") == 50
+    assert len({v[0] for v in VERBS}) == 100  # 중복 없음
+
+
+def test_all_forms_generated():
+    data = build_all()
+    hira = re.compile(r"^[ぁ-ゟ]+$")
+    for v in data:
+        assert len(v["forms"]) == len(FORMS) == 21
+        for key, f in v["forms"].items():
+            assert f["surface"], (v["verb"], key)
+            assert hira.match(f["reading"]), (v["verb"], key, f["reading"])
