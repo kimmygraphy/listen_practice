@@ -1,0 +1,37 @@
+name: tts
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "앞에서부터 동사 몇 개만 만들지 (0 = 전체)"
+        default: "2"
+      voice:
+        description: "음성 이름"
+        default: "ja-JP-Chirp3-HD-Aoede"
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 활용형 음성 생성
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          TTS_LIMIT: ${{ inputs.limit }}
+          TTS_VOICE: ${{ inputs.voice }}
+        run: python engine/tts.py
+      - name: 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add web/audio
+          git commit -m "활용형 음성 생성" || echo "새 음성 없음"
+          git push
