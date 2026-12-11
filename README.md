@@ -54,6 +54,6 @@ pytest                        # 테스트
 - [x] Phase 1a — 활용 엔진 (2,100개 활용형, 테스트 39개 통과)
 - [x] Phase 1b — 활용형 음성 생성 (Google Cloud TTS, GitHub Actions)
 - [x] Phase 1c — 단어 모드 웹 화면
-- [ ] Phase 2 — 문장 풀 파이프라인 (생성 → 검증 → TTS)
-- [ ] Phase 3 — 웹 프론트엔드 + 퀴즈 모드
+- [x] Phase 2 — 문장 풀 파이프라인: Claude Sonnet으로 7,422문장 생성 (자동 검증 통과율 96%, 약 10달러) → Google TTS 음성화
+- [x] Phase 3 — 단어 모드에 예문 듣기 + 퀴즈 모드
 - [ ] Phase 4 — 받아쓰기 모드
