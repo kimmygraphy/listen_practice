@@ -1,0 +1,105 @@
+"""문장 음성 생성 (Google Cloud TTS).
+
+모드
+  test : 비교용 샘플 20문장을 '한자 그대로(text)'와 '가나 읽기(reading)' 두 방식으로 만든다
+         → web/audio/test/{문장ID}_{text|reading}.mp3 + web/data/tts_test.json
+  full : Sonnet 문장 전체를 정한 방식으로 만든다 → web/audio/sentences/{문장ID}.mp3
+
+환경 변수
+  GOOGLE_TTS_API_KEY  (필수)
+  TTS_VOICE           음성 이름 (기본: ja-JP-Chirp3-HD-Aoede)
+  TTS_MODE            test | full (기본 test)
+  TTS_INPUT           full 모드에서 TTS에 넣을 것: text | reading (기본 text)
+  TTS_LIMIT           full 모드에서 앞에서부터 N문장만 (0 = 전체)
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from tts import synthesize
+
+ROOT = Path(__file__).resolve().parent.parent
+SENTENCES = ROOT / "data" / "sentences.json"
+MODEL = "claude-sonnet-5-5"
+
+# 읽기가 헷갈리기 쉬운 한자 → 테스트 샘플에 꼭 섞는다
+TRICKY = ["明日", "今日", "今", "方", "行った", "一日", "上手", "大人", "何", "辛い", "家"]
+
+
+def pick_test_sample(sentences: list[dict], n: int = 20) -> list[dict]:
+    rng = random.Random(42)
+    tricky = [s for s in sentences if any(t in s["text"] for t in TRICKY)]
+    katakana = [s for s in sentences if any("ァ" <= ch <= "ヺ" for ch in s["text"])]
+    picked: list[dict] = []
+    for pool, k in ((tricky, 10), (katakana, 4), (sentences, n)):
+        for s in rng.sample(pool, min(k, len(pool))):
+            if s not in picked and len(picked) < n:
+                picked.append(s)
+    return picked
+
+
+def run_jobs(jobs: list[tuple[str, Path]], voice: str, key: str) -> None:
+    failed: list[str] = []
+
+    def run(job: tuple[str, Path]) -> None:
+        text, path = job
+        try:
+            path.write_bytes(synthesize(text, voice, key))
+        except RuntimeError as e:
+            if "TTS 오류" in str(e):
+                raise
+            failed.append(text)
+
+    done = 0
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for _ in pool.map(run, jobs):
+            done += 1
+            if done % 200 == 0 or done == len(jobs):
+                print(f"  {done}/{len(jobs)}", flush=True)
+    if failed:
+        print(f"실패 {len(failed)}개 (다시 실행하면 이 파일들만 생성)")
+        sys.exit(1)
+
+
+def main() -> None:
+    key = os.environ.get("GOOGLE_TTS_API_KEY")
+    voice = os.environ.get("TTS_VOICE") or "ja-JP-Chirp3-HD-Aoede"
+    mode = os.environ.get("TTS_MODE") or "test"
+    source = os.environ.get("TTS_INPUT") or "text"
+    limit = int(os.environ.get("TTS_LIMIT") or 0)
+
+    sentences = [s for s in json.loads(SENTENCES.read_text(encoding="utf-8")) if s.get("model") == MODEL]
+
+    if mode == "test":
+        out = ROOT / "web" / "audio" / "test"
+        sample = pick_test_sample(sentences)
+        jobs = [(s[src], out / f"{s['id']}_{src}.mp3") for s in sample for src in ("text", "reading")]
+        meta = ROOT / "web" / "data" / "tts_test.json"
+        meta.parent.mkdir(parents=True, exist_ok=True)
+        meta.write_text(json.dumps(sample, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        out = ROOT / "web" / "audio" / "sentences"
+        if limit:
+            sentences = sentences[:limit]
+        jobs = [(s[source], out / f"{s['id']}.mp3") for s in sentences]
+
+    jobs = [j for j in jobs if not j[1].exists()]
+    print(f"모드 {mode} · 생성할 음성 {len(jobs)}개 · 글자 수 {sum(len(t) for t, _ in jobs)}", flush=True)
+    if not key:
+        print("GOOGLE_TTS_API_KEY가 없어 여기서 멈춤 (dry run)")
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    run_jobs(jobs, voice, key)
+    print("완료")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except RuntimeError as e:
+        sys.exit(str(e))

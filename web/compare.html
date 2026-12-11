@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문장 음성 비교 · 한자 vs 가나</title>
+<style>
+  :root { --bg:#f7f4ee; --card:#fff; --ink:#1f1d1a; --muted:#77716a; --line:#e6e0d6; --a:#c2410c; --a-soft:#fdeee6; --b:#2f6f5e; --b-soft:#e3f1ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --card:#22201d; --ink:#f2eee8; --muted:#a39b91; --line:#36332e; --a:#fb923c; --a-soft:#3a2619; --b:#7fcfb5; --b-soft:#1d332c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Hiragino Sans","Apple SD Gothic Neo",sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:20px 16px 120px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 16px; line-height:1.5; }
+  .row { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .jp { font-size:18px; line-height:1.6; }
+  .kana { font-size:13px; color:var(--muted); margin-top:4px; }
+  .ko { font-size:14px; margin-top:4px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button { border:0; border-radius:999px; padding:9px 14px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .play.a { background:var(--a-soft); color:var(--a); }
+  .play.b { background:var(--b-soft); color:var(--b); }
+  .vote { background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:500; }
+  .vote[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px 16px; text-align:center; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>문장 음성 비교</h1>
+  <p class="sub"><b style="color:var(--a)">A = 한자 그대로</b> 입력, <b style="color:var(--b)">B = 가나 읽기</b> 입력이에요.<br>둘 다 듣고 더 자연스러운 쪽을 골라주세요. 읽기 오류, 억양, 끊어 읽기를 봐주세요.</p>
+  <div id="list">불러오는 중…</div>
+</div>
+<div class="bar" id="tally"></div>
+<script>
+const audio = new Audio();
+const votes = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function tally() {
+  const v = Object.values(votes);
+  const c = k => v.filter(x => x === k).length;
+  document.getElementById("tally").textContent =
+    `A(한자) ${c("A")} · B(가나) ${c("B")} · 비슷함 ${c("=")} · 남음 ${document.querySelectorAll(".row").length - v.length}`;
+}
+fetch("data/tts_test.json").then(r => r.json()).then(items => {
+  document.getElementById("list").innerHTML = items.map((s, i) => `
+    <div class="row" data-id="${s.id}">
+      <div class="jp">${i + 1}. ${esc(s.text)}</div>
+      <div class="kana">${esc(s.reading)}</div>
+      <div class="ko">${esc(s.ko)}</div>
+      <div class="btns">
+        <button class="play a" data-src="audio/test/${s.id}_text.mp3">▶ A 한자</button>
+        <button class="play b" data-src="audio/test/${s.id}_reading.mp3">▶ B 가나</button>
+        <button class="vote" data-v="A">A가 나음</button>
+        <button class="vote" data-v="B">B가 나음</button>
+        <button class="vote" data-v="=">비슷함</button>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll(".play").forEach(b => b.onclick = () => { audio.src = b.dataset.src; audio.play().catch(() => {}); });
+  document.querySelectorAll(".vote").forEach(b => b.onclick = () => {
+    const row = b.closest(".row");
+    row.querySelectorAll(".vote").forEach(x => x.setAttribute("aria-pressed", x === b));
+    votes[row.dataset.id] = b.dataset.v;
+    tally();
+  });
+  tally();
+}).catch(() => { document.getElementById("list").textContent = "테스트 음성이 아직 없어요. tts_sentences를 test 모드로 먼저 실행해 주세요."; });
+</script>
+</body>
+</html>
