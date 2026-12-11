@@ -92,7 +92,12 @@ def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=180) as res:
-                text = json.load(res)["content"][0]["text"]
+                data = json.load(res)
+            # 응답 블록 중 text 타입만 모은다 (앞에 thinking 같은 다른 블록이 올 수 있음)
+            text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+            if not text:
+                kinds = [b.get("type") for b in data.get("content", [])]
+                raise RuntimeError(f"API 오류 응답에 텍스트 없음 (블록 {kinds}, stop_reason {data.get('stop_reason')})")
             text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
             return json.loads(text)
         except urllib.error.HTTPError as e:
