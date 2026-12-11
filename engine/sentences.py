@@ -52,7 +52,33 @@ FORM_RULES = (
 )
 
 PUNCT = re.compile(r"[\s、。！？!?「」『』（）()…・ー〜,.]")
-KANA = re.compile(r"^[ぁ-ゟー、。！？!?「」『』（）()…・〜\s]+$")
+KANA = re.compile(r"^[ぁ-ゟー、。！？!?「」『』（）()…・〜\s0-9０-９]+$")
+
+# 그 자체가 다시 활용되는 형태 (行かされる → 行かされた 등)는 어간 + 이 어미들도 인정
+ICHIDAN_ENDINGS = ["なかった", "ました", "ません", "ちゃった", "ちゃう", "ない", "ます", "たら",
+                   "れば", "そう", "る", "た", "て"]
+FLEX = {
+    "potential": ICHIDAN_ENDINGS, "passive": ICHIDAN_ENDINGS, "causative": ICHIDAN_ENDINGS,
+    "causative_passive": ICHIDAN_ENDINGS, "progressive": ICHIDAN_ENDINGS,
+    "chau": ["った", "って", "う"], "toku": ["いた", "いて", "く"],
+}
+
+
+def find_target(text: str, form: str, surface: str) -> tuple[int, int] | None:
+    """목표 형태의 위치. 다시 활용되는 형태는 어간 + 허용 어미로 찾는다."""
+    if form in FLEX:
+        stem = surface[:-1]
+        i = text.find(stem)
+        if i >= 0 and text.count(stem) == 1:
+            rest = text[i + len(stem):]
+            for end in FLEX[form]:  # 긴 어미부터
+                if rest.startswith(end):
+                    return i, i + len(stem) + len(end)
+        return None
+    if text.count(surface) != 1:
+        return None
+    i = text.find(surface)
+    return i, i + len(surface)
 
 
 def forms_for(verb: dict, level: str) -> list[tuple[str, dict]]:
@@ -84,16 +110,21 @@ def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict]], n: int) 
 {{"form": "형태 키", "text": "일본어 문장", "reading": "문장 전체를 히라가나로 (한자·가타카나 없이, 문장부호는 유지)", "ko": "자연스러운 한국어 번역"}}"""
 
 
+# 예문 생성엔 생각 단계가 필요 없다 (토큰을 다 써버림). 모델마다 끄는 값이 달라서,
+# "disabled"를 거절하면 그 모델은 "between_tools"로 기억해 두고 다시 보낸다.
+THINKING_OFF: dict[str, str] = {}
+
+
 def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
-    body = json.dumps({
-        "model": model, "max_tokens": 16000,
-        "thinking": {"type": "disabled"},  # 예문 생성엔 생각 단계가 필요 없음 (토큰을 다 써버림)
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode()
-    req = urllib.request.Request(API, data=body, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json",
-    })
     for attempt in range(retries):
+        body = json.dumps({
+            "model": model, "max_tokens": 16000,
+            "thinking": {"type": THINKING_OFF.get(model, "disabled")},
+            "messages": [{"role": "user", "content": prompt}],
+        }).encode()
+        req = urllib.request.Request(API, data=body, headers={
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json",
+        })
         try:
             with urllib.request.urlopen(req, timeout=300) as res:
                 data = json.load(res)
@@ -108,7 +139,11 @@ def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
             if e.code in (429, 500, 502, 503, 529):
                 time.sleep(min(2 ** attempt * 2, 60))
                 continue
-            raise RuntimeError(f"API 오류 {e.code}: {e.read().decode()[:300]}") from e
+            msg = e.read().decode()
+            if e.code == 400 and "between_tools" in msg and model not in THINKING_OFF:
+                THINKING_OFF[model] = "between_tools"
+                continue
+            raise RuntimeError(f"API 오류 {e.code}: {msg[:300]}") from e
         except json.JSONDecodeError:
             time.sleep(2)  # 형식이 깨진 응답 → 다시 요청
         except (urllib.error.URLError, TimeoutError):
@@ -125,22 +160,21 @@ def validate(item: dict, verb: dict, level: str, allowed: dict) -> tuple[dict | 
     if not (text and reading and ko):
         return None, "빈 항목"
     f = allowed[form]
-    start = text.find(f["surface"])
-    if start < 0:
-        return None, "목표 형태 없음"
-    if text.count(f["surface"]) > 1:
-        return None, "목표 형태 중복"
+    span = find_target(text, form, f["surface"])
+    if span is None:
+        return None, "목표 형태 없음 또는 중복"
     length = len(PUNCT.sub("", text))
     if not LEVELS[level]["min"] <= length <= LEVELS[level]["max"]:
         return None, f"길이 {length}자"
     if not KANA.match(reading):
         return None, "읽기에 가나 아닌 글자"
-    if f["reading"] not in reading:
+    want = f["reading"][:-1] if form in FLEX else f["reading"]
+    if want not in reading:
         return None, "읽기에 목표 형태 없음"
     return {
         "verb_id": verb["id"], "form": form, "level": level,
         "text": text, "reading": reading, "ko": ko,
-        "target": [start, start + len(f["surface"])],
+        "target": list(span),
     }, ""
 
 

@@ -118,6 +118,7 @@ def test_validate_pass():
 
 @pytest.mark.parametrize("text,reading,reason", [
     ("駅まで行っておくね。", "えきまでいっておくね。", "목표 형태 없음"),
+    ("駅まで行っとく。帰りも駅に行っとくよ。", "えきまでいっとく。かえりもえきにいっとくよ。", "중복"),
     ("行っとく。", "いっとく。", "길이"),
     ("明日の会議の前に、駅まで行っとくね。", "明日のかいぎのまえに、えきまでいっとくね。", "가나 아닌"),
 ])
@@ -132,3 +133,34 @@ def test_levels_and_forms():
     assert S.levels_for(data["行く"]) == ["N5", "N3"]
     assert S.levels_for(data["思う"]) == ["N3"]
     assert all(f["level"] == "N5" for _, f in S.forms_for(data["行く"], "N5"))
+
+
+def test_validate_flex_and_digits():
+    ok, why = S.validate({"form": "causative_passive", "text": "母に頼まれて、いやいや買い物に行かされたんだ。",
+                          "reading": "ははにたのまれて、いやいやかいものにいかされたんだ。", "ko": "x"},
+                         _V, "N3", _allowed("causative_passive"))
+    assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "行かされた"
+    ok, why = S.validate({"form": "dictionary", "text": "毎日、6時に家に行く。", "reading": "まいにち、6じにいえにいく。", "ko": "x"},
+                         _V, "N5", _allowed("dictionary"))
+    assert why == ""
+
+
+def test_thinking_fallback(monkeypatch):
+    import io, json, urllib.error
+    calls = []
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def fake(req, timeout=0):
+        body = json.loads(req.data)
+        calls.append(body["thinking"]["type"])
+        if body["thinking"]["type"] == "disabled":
+            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO(b'{"message":"send between_tools"}'))
+        return R(json.dumps({"content": [{"type": "text", "text": "[]"}]}).encode())
+
+    monkeypatch.setattr(S.urllib.request, "urlopen", fake)
+    S.THINKING_OFF.clear()
+    assert S.call_llm("p", "k", "sonnet") == []
+    assert calls == ["disabled", "between_tools"]
