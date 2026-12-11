@@ -94,15 +94,16 @@ def levels_for(verb: dict) -> list[str]:
     return ["N5", "N3"] if verb["level"] == "N5" else ["N3"]
 
 
-def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict]], n: int) -> str:
-    form_lines = "\n".join(f'- {k}: 「{f["surface"]}」({f["label"]})' for k, f in forms)
+def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict, int]]) -> str:
+    """forms: (형태 키, 활용형, 필요한 문장 수)"""
+    form_lines = "\n".join(f'- {k}: 「{f["surface"]}」({f["label"]}) × {need}개' for k, f, need in forms)
     return f"""일본어 청해 연습 앱에 쓸 예문을 만들어줘.
 
 동사: {verb['verb']}({verb['reading']}) — {verb['meaning']}
 레벨: {level}
 레벨 규칙: {LEVELS[level]['rule']}
 
-아래 활용형마다 예문을 {n}개씩 만들어줘. 각 예문에는 목표 형태를 **적힌 글자 그대로** 정확히 한 번 넣어야 해
+아래 활용형마다 적힌 개수만큼 예문을 만들어줘. 각 예문에는 목표 형태를 **적힌 글자 그대로** 정확히 한 번 넣어야 해
 (같은 동사의 다른 활용형은 넣지 마). 상황과 화제는 일상, 학교, 회사, 가게, 여행 등으로 다양하게.
 {form_lines}
 
@@ -120,9 +121,10 @@ THINKING_OFF: dict[str, str] = {}
 
 def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
     for attempt in range(retries):
+        sent = THINKING_OFF.get(model, "disabled")
         body = json.dumps({
             "model": model, "max_tokens": 16000,
-            "thinking": {"type": THINKING_OFF.get(model, "disabled")},
+            "thinking": {"type": sent},
             "messages": [{"role": "user", "content": prompt}],
         }).encode()
         req = urllib.request.Request(API, data=body, headers={
@@ -143,7 +145,8 @@ def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
                 time.sleep(min(2 ** attempt * 2, 60))
                 continue
             msg = e.read().decode()
-            if e.code == 400 and "between_tools" in msg and model not in THINKING_OFF:
+            if e.code == 400 and "between_tools" in msg and sent == "disabled":
+                # 동시에 보낸 다른 요청이 먼저 알아냈어도, 이 요청은 다시 보내야 한다
                 THINKING_OFF[model] = "between_tools"
                 continue
             raise RuntimeError(f"API 오류 {e.code}: {msg[:300]}") from e
@@ -203,7 +206,8 @@ def main() -> None:
     tasks = []
     for v in verbs:
         for lv in levels_for(v):
-            todo = [(k, f) for k, f in forms_for(v, lv) if have.get((v["id"], k, lv), 0) < n]
+            todo = [(k, f, n - have.get((v["id"], k, lv), 0)) for k, f in forms_for(v, lv)
+                    if have.get((v["id"], k, lv), 0) < n]  # 모자란 만큼만 요청
             for i in range(0, len(todo), CHUNK):
                 tasks.append((v, lv, todo[i:i + CHUNK]))
     print(f"LLM 호출 {len(tasks)}번 예정 · 모델 {model} · 형태당 {n}문장")
@@ -221,7 +225,7 @@ def main() -> None:
         if stats["stop"]:
             return
         try:
-            items = call_llm(build_prompt(v, lv, todo, n), key, model)
+            items = call_llm(build_prompt(v, lv, todo), key, model)
         except RuntimeError as e:
             with lock:
                 stats["done"] += 1
@@ -229,7 +233,7 @@ def main() -> None:
                 if "API 오류" in str(e):
                     stats["stop"] = True  # 키 오류 등은 계속해도 소용없음
             return
-        allowed = dict(todo)
+        allowed = {k: f for k, f, _ in todo}
         with lock:  # 결과 반영과 저장은 한 번에 하나씩
             for item in items:
                 ok, why = validate(item, v, lv, allowed)

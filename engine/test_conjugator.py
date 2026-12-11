@@ -185,7 +185,8 @@ def test_main_concurrent(monkeypatch, tmp_path):
             if line.startswith("- ") and ": 「" in line:
                 k = line[2:line.index(":")]
                 surf = line[line.index("「") + 1:line.index("」")]
-                for i in range(3):
+                need = int(line.rsplit("× ", 1)[1].rstrip("개"))
+                for i in range(need):
                     out.append({"form": k, "text": f"きのう{'あ' * (i + 8)}、{surf}。",
                                 "reading": "x", "ko": "x"})
         return out
@@ -199,3 +200,29 @@ def test_main_concurrent(monkeypatch, tmp_path):
     # reading이 "x"라 전부 탈락해야 하고, 여러 스레드가 같이 써도 빠짐없이 기록돼야 한다
     n_forms = len(S.forms_for(data["v001"], "N5")) + len(S.forms_for(data["v001"], "N3"))
     assert ok == [] and len(rej) == n_forms * 3
+
+
+def test_thinking_fallback_concurrent(monkeypatch):
+    """다른 요청이 먼저 between_tools를 알아낸 뒤에 거절당한 요청도 다시 보내야 한다."""
+    import io, json, urllib.error
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def fake(req, timeout=0):
+        body = json.loads(req.data)
+        if body["thinking"]["type"] == "disabled":
+            S.THINKING_OFF["sonnet"] = "between_tools"  # 그 사이 다른 스레드가 먼저 기록
+            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO(b'{"message":"send between_tools"}'))
+        return R(json.dumps({"content": [{"type": "text", "text": "[]"}]}).encode())
+
+    monkeypatch.setattr(S.urllib.request, "urlopen", fake)
+    S.THINKING_OFF.clear()
+    assert S.call_llm("p", "k", "sonnet") == []
+
+
+def test_prompt_asks_only_missing():
+    v = {x["id"]: x for x in build_all()}["v001"]
+    k, f = S.forms_for(v, "N5")[0]
+    assert "× 2개" in S.build_prompt(v, "N5", [(k, f, 2)])
