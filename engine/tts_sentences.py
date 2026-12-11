@@ -27,6 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 SENTENCES = ROOT / "data" / "sentences.json"
 MODEL = "claude-sonnet-5-5"
 
+# 한자 입력에서 TTS가 대화체와 다르게 읽는 단어 → 가나로 바꿔서 넣는다 (明日를 あす로 읽는 문제)
+FIX_READING = {"明日": "あした"}
+
+
+def tts_input(s: dict, source: str) -> str:
+    if source == "reading":
+        return s["reading"]
+    text = s["text"]
+    for kanji, kana in FIX_READING.items():
+        text = text.replace(kanji, kana)
+    return text
+
+
 # 읽기가 헷갈리기 쉬운 한자 → 테스트 샘플에 꼭 섞는다
 TRICKY = ["明日", "今日", "今", "方", "行った", "一日", "上手", "大人", "何", "辛い", "家"]
 
@@ -86,7 +99,7 @@ def main() -> None:
         out = ROOT / "web" / "audio" / "sentences"
         if limit:
             sentences = sentences[:limit]
-        jobs = [(s[source], out / f"{s['id']}.mp3") for s in sentences]
+        jobs = [(tts_input(s, source), out / f"{s['id']}.mp3") for s in sentences]
 
     jobs = [j for j in jobs if not j[1].exists()]
     print(f"모드 {mode} · 생성할 음성 {len(jobs)}개 · 글자 수 {sum(len(t) for t, _ in jobs)}", flush=True)
