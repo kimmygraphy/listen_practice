@@ -12,6 +12,9 @@ on:
       limit:
         description: "full 모드에서 앞에서부터 몇 문장만 (0 = 전체)"
         default: "0"
+      redo:
+        description: "다시 만들 음성 ID (앱의 🚩 목록 붙여넣기)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +34,7 @@ jobs:
           TTS_MODE: ${{ inputs.mode }}
           TTS_INPUT: ${{ inputs.input }}
           TTS_LIMIT: ${{ inputs.limit }}
+          TTS_REDO: ${{ inputs.redo }}
           PYTHONUNBUFFERED: "1"
         run: python engine/tts_sentences.py
       - name: 커밋
