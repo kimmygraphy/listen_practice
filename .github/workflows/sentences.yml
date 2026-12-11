@@ -6,7 +6,9 @@ on:
       limit:
         description: "앞에서부터 동사 몇 개만 (0 = 전체)"
         default: "2"
-
+      model:
+        description: "모델"
+        default: "claude-haiku-5-5"
 permissions:
   contents: write
 
@@ -22,6 +24,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SENT_LIMIT: ${{ inputs.limit }}
+          LLM_MODEL: ${{ inputs.model }}
         run: python engine/sentences.py
       - name: 커밋
         if: always()
