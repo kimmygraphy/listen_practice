@@ -1,0 +1,204 @@
+"""문장 풀 생성 + 검증 (Phase 2).
+
+동사 × 활용형 × 레벨마다 LLM(Claude)으로 예문을 만들고, 규칙으로 검증해
+통과한 문장만 data/sentences.json에 저장한다. 탈락한 문장은
+data/sentences_rejected.json에 이유와 함께 남긴다.
+
+- LLM 호출은 (동사, 레벨)마다 1번: 그 레벨에 맞는 활용형 전부의 예문을 한꺼번에 받는다
+- 이미 문장이 충분한 조합은 건너뛴다 → 다시 돌리면 빈 곳만 채움
+
+환경 변수
+  ANTHROPIC_API_KEY  (필수)
+  LLM_MODEL          모델 (기본: claude-haiku-5-5)
+  SENT_LIMIT         앞에서부터 동사 N개만 (테스트용, 0 = 전체)
+  SENT_PER_FORM      활용형마다 문장 수 (기본 3)
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONJ = ROOT / "data" / "conjugations.json"
+OUT = ROOT / "data" / "sentences.json"
+REJECTED = ROOT / "data" / "sentences_rejected.json"
+API = "https://api.anthropic.com/v1/messages"
+
+# 레벨별 규칙: 길이는 문장부호를 뺀 글자 수
+LEVELS = {
+    "N5": {"min": 6, "max": 25, "rule": (
+        "절 1개짜리 짧은 문장. N5 단어만 사용. 기본은 です/ます체지만, "
+        "목표 형태가 반말 형태(た형, ない형 등)면 반말로. 목표 형태는 문장 끝이나 から/て 앞에.")},
+    "N3": {"min": 15, "max": 45, "rule": (
+        "절 2~3개짜리 문장. N3 이하 단어 사용. から, けど, のに, ので, たら, 명사 수식절 등을 활용. "
+        "목표 형태가 문장 끝이 아니라 중간에 오는 문장을 절반 이상 섞을 것. 반말과 존댓말을 섞을 것.")},
+}
+
+FORM_RULES = (
+    "- ます형·권유(ましょう)는 존댓말 문장에서만.\n"
+    "- 명령·금지는 반말 대화나 「」 인용 안에서만.\n"
+    "- 축약형(ちゃう·とく·なきゃ)과 진행(てる)은 반말 대화체로만.\n"
+    "- 가능형과 수동형이 같은 소리(예: 食べられる)면 문맥으로 어느 쪽인지 분명하게.\n"
+    "- 사역수동은 억지로 하게 되는 상황으로."
+)
+
+PUNCT = re.compile(r"[\s、。！？!?「」『』（）()…・ー〜,.]")
+KANA = re.compile(r"^[ぁ-ゟー、。！？!?「」『』（）()…・〜\s]+$")
+
+
+def forms_for(verb: dict, level: str) -> list[tuple[str, dict]]:
+    """이 레벨 문장에 넣을 활용형. N5 문장에는 N5 형태만, N3 문장에는 전부."""
+    return [(k, f) for k, f in verb["forms"].items()
+            if f["natural"] and (level == "N3" or f["level"] == "N5")]
+
+
+def levels_for(verb: dict) -> list[str]:
+    return ["N5", "N3"] if verb["level"] == "N5" else ["N3"]
+
+
+def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict]], n: int) -> str:
+    form_lines = "\n".join(f'- {k}: 「{f["surface"]}」({f["label"]})' for k, f in forms)
+    return f"""일본어 청해 연습 앱에 쓸 예문을 만들어줘.
+
+동사: {verb['verb']}({verb['reading']}) — {verb['meaning']}
+레벨: {level}
+레벨 규칙: {LEVELS[level]['rule']}
+
+아래 활용형마다 예문을 {n}개씩 만들어줘. 각 예문에는 목표 형태를 **적힌 글자 그대로** 정확히 한 번 넣어야 해
+(같은 동사의 다른 활용형은 넣지 마). 상황과 화제는 일상, 학교, 회사, 가게, 여행 등으로 다양하게.
+{form_lines}
+
+형태별 제약:
+{FORM_RULES}
+
+출력은 JSON 배열만. 설명이나 코드 블록 없이. 각 원소는:
+{{"form": "형태 키", "text": "일본어 문장", "reading": "문장 전체를 히라가나로 (한자·가타카나 없이, 문장부호는 유지)", "ko": "자연스러운 한국어 번역"}}"""
+
+
+def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
+    body = json.dumps({
+        "model": model, "max_tokens": 16000,
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode()
+    req = urllib.request.Request(API, data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json",
+    })
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as res:
+                text = json.load(res)["content"][0]["text"]
+            text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
+            return json.loads(text)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 529):
+                time.sleep(min(2 ** attempt * 2, 60))
+                continue
+            raise RuntimeError(f"API 오류 {e.code}: {e.read().decode()[:300]}") from e
+        except json.JSONDecodeError:
+            time.sleep(2)  # 형식이 깨진 응답 → 다시 요청
+    raise RuntimeError("재시도 횟수 초과")
+
+
+def validate(item: dict, verb: dict, level: str, allowed: dict) -> tuple[dict | None, str]:
+    """통과하면 (정리된 문장, ""), 탈락하면 (None, 이유)."""
+    form = item.get("form")
+    text, reading, ko = (item.get(k, "").strip() for k in ("text", "reading", "ko"))
+    if form not in allowed:
+        return None, "목록에 없는 형태"
+    if not (text and reading and ko):
+        return None, "빈 항목"
+    f = allowed[form]
+    start = text.find(f["surface"])
+    if start < 0:
+        return None, "목표 형태 없음"
+    if text.count(f["surface"]) > 1:
+        return None, "목표 형태 중복"
+    length = len(PUNCT.sub("", text))
+    if not LEVELS[level]["min"] <= length <= LEVELS[level]["max"]:
+        return None, f"길이 {length}자"
+    if not KANA.match(reading):
+        return None, "읽기에 가나 아닌 글자"
+    if f["reading"] not in reading:
+        return None, "읽기에 목표 형태 없음"
+    return {
+        "verb_id": verb["id"], "form": form, "level": level,
+        "text": text, "reading": reading, "ko": ko,
+        "target": [start, start + len(f["surface"])],
+    }, ""
+
+
+def load(path: Path) -> list:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def main() -> None:
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    model = os.environ.get("LLM_MODEL") or "claude-haiku-5-5"
+    limit = int(os.environ.get("SENT_LIMIT") or 0)
+    n = int(os.environ.get("SENT_PER_FORM") or 3)
+
+    verbs = json.loads(CONJ.read_text(encoding="utf-8"))[: limit or None]
+    sentences, rejected = load(OUT), load(REJECTED)
+    have: dict[tuple, int] = {}
+    for s in sentences:
+        k = (s["verb_id"], s["form"], s["level"])
+        have[k] = have.get(k, 0) + 1
+
+    tasks = []
+    for v in verbs:
+        for lv in levels_for(v):
+            todo = [(k, f) for k, f in forms_for(v, lv) if have.get((v["id"], k, lv), 0) < n]
+            if todo:
+                tasks.append((v, lv, todo))
+    print(f"LLM 호출 {len(tasks)}번 예정 · 모델 {model} · 형태당 {n}문장")
+    if not key:
+        print("ANTHROPIC_API_KEY가 없어 여기서 멈춤 (dry run)")
+        return
+
+    passed = failed = 0
+    reasons: dict[str, int] = {}
+    for i, (v, lv, todo) in enumerate(tasks, 1):
+        allowed = dict(todo)
+        try:
+            items = call_llm(build_prompt(v, lv, todo, n), key, model)
+        except RuntimeError as e:
+            print(f"  [{i}/{len(tasks)}] {v['verb']} {lv} 실패: {e}")
+            if "API 오류" in str(e):
+                break  # 키 오류 등은 계속해도 소용없음
+            continue
+        seen = {s["text"] for s in sentences}
+        for item in items:
+            ok, why = validate(item, v, lv, allowed)
+            if ok and ok["text"] not in seen and have.get((v["id"], ok["form"], lv), 0) < n:
+                ok["id"] = f"s{len(sentences) + 1:05d}"
+                sentences.append(ok)
+                seen.add(ok["text"])
+                have[(v["id"], ok["form"], lv)] = have.get((v["id"], ok["form"], lv), 0) + 1
+                passed += 1
+            else:
+                why = why or "중복 또는 초과"
+                rejected.append({"verb": v["verb"], "level": lv, "reason": why, **item})
+                reasons[why] = reasons.get(why, 0) + 1
+                failed += 1
+        print(f"  [{i}/{len(tasks)}] {v['verb']} {lv}: 통과 누적 {passed}, 탈락 누적 {failed}")
+        # 중간 저장: 도중에 끊겨도 여기까지는 남는다
+        OUT.write_text(json.dumps(sentences, ensure_ascii=False, indent=1), encoding="utf-8")
+        REJECTED.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    total = passed + failed
+    print(f"\n통과 {passed} / 탈락 {failed}" + (f" (통과율 {passed / total:.0%})" if total else ""))
+    for why, c in sorted(reasons.items(), key=lambda x: -x[1]):
+        print(f"  탈락 이유 · {why}: {c}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except RuntimeError as e:
+        sys.exit(str(e))

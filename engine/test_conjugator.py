@@ -96,3 +96,39 @@ def test_all_forms_generated():
 
 def test_every_verb_has_meaning():
     assert {v[0] for v in VERBS} == set(MEANINGS)
+
+
+# ---------- 문장 검증 (sentences.py) ----------
+import sentences as S
+
+_V = {"id": "v001", "verb": "行く", "level": "N5", "forms": {}}
+
+
+def _allowed(key="toku"):
+    surface, reading, group, _ = LOOKUP["行く"]
+    return {key: conjugate(surface, reading, group)[key]}
+
+
+def test_validate_pass():
+    ok, why = S.validate({"form": "toku", "text": "明日の会議の前に、駅まで行っとくね。",
+                          "reading": "あしたのかいぎのまえに、えきまでいっとくね。", "ko": "역까지 가 둘게."},
+                         _V, "N3", _allowed())
+    assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "行っとく"
+
+
+@pytest.mark.parametrize("text,reading,reason", [
+    ("駅まで行っておくね。", "えきまでいっておくね。", "목표 형태 없음"),
+    ("行っとく。", "いっとく。", "길이"),
+    ("明日の会議の前に、駅まで行っとくね。", "明日のかいぎのまえに、えきまでいっとくね。", "가나 아닌"),
+])
+def test_validate_reject(text, reading, reason):
+    ok, why = S.validate({"form": "toku", "text": text, "reading": reading, "ko": "x"},
+                         _V, "N3", _allowed())
+    assert ok is None and reason in why
+
+
+def test_levels_and_forms():
+    data = {v["verb"]: v for v in build_all()}
+    assert S.levels_for(data["行く"]) == ["N5", "N3"]
+    assert S.levels_for(data["思う"]) == ["N3"]
+    assert all(f["level"] == "N5" for _, f in S.forms_for(data["行く"], "N5"))
