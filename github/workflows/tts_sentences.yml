@@ -1,0 +1,44 @@
+name: tts_sentences
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 비교용 20문장 / full = 전체"
+        default: "test"
+      input:
+        description: "full 모드에서 TTS에 넣을 것: text(한자) / reading(가나)"
+        default: "text"
+      limit:
+        description: "full 모드에서 앞에서부터 몇 문장만 (0 = 전체)"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 문장 음성 생성
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          TTS_MODE: ${{ inputs.mode }}
+          TTS_INPUT: ${{ inputs.input }}
+          TTS_LIMIT: ${{ inputs.limit }}
+          PYTHONUNBUFFERED: "1"
+        run: python engine/tts_sentences.py
+      - name: 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add web/audio web/data || true
+          git commit -m "문장 음성 생성" || echo "새 음성 없음"
+          git pull --rebase
+          git push
