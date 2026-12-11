@@ -4,7 +4,7 @@
 통과한 문장만 data/sentences.json에 저장한다. 탈락한 문장은
 data/sentences_rejected.json에 이유와 함께 남긴다.
 
-- LLM 호출은 (동사, 레벨)마다 1번: 그 레벨에 맞는 활용형 전부의 예문을 한꺼번에 받는다
+- LLM 호출은 (동사, 레벨)마다 활용형 7개씩 묶어서 한다 (응답이 너무 길면 느리고 잘림)
 - 이미 문장이 충분한 조합은 건너뛴다 → 다시 돌리면 빈 곳만 채움
 
 환경 변수
@@ -29,6 +29,7 @@ CONJ = ROOT / "data" / "conjugations.json"
 OUT = ROOT / "data" / "sentences.json"
 REJECTED = ROOT / "data" / "sentences_rejected.json"
 API = "https://api.anthropic.com/v1/messages"
+CHUNK = 7  # 호출 한 번에 넣을 활용형 수
 
 # 레벨별 규칙: 길이는 문장부호를 뺀 글자 수
 LEVELS = {
@@ -84,6 +85,7 @@ def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict]], n: int) 
 def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
     body = json.dumps({
         "model": model, "max_tokens": 16000,
+        "thinking": {"type": "disabled"},  # 예문 생성엔 생각 단계가 필요 없음 (토큰을 다 써버림)
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
     req = urllib.request.Request(API, data=body, headers={
@@ -91,13 +93,13 @@ def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
     })
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(req, timeout=180) as res:
+            with urllib.request.urlopen(req, timeout=300) as res:
                 data = json.load(res)
             # 응답 블록 중 text 타입만 모은다 (앞에 thinking 같은 다른 블록이 올 수 있음)
             text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
             if not text:
                 kinds = [b.get("type") for b in data.get("content", [])]
-                raise RuntimeError(f"API 오류 응답에 텍스트 없음 (블록 {kinds}, stop_reason {data.get('stop_reason')})")
+                raise RuntimeError(f"응답에 텍스트 없음 (블록 {kinds}, stop_reason {data.get('stop_reason')})")
             text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
             return json.loads(text)
         except urllib.error.HTTPError as e:
@@ -107,6 +109,8 @@ def call_llm(prompt: str, key: str, model: str, retries: int = 6) -> list[dict]:
             raise RuntimeError(f"API 오류 {e.code}: {e.read().decode()[:300]}") from e
         except json.JSONDecodeError:
             time.sleep(2)  # 형식이 깨진 응답 → 다시 요청
+        except (urllib.error.URLError, TimeoutError):
+            time.sleep(min(2 ** attempt * 2, 60))  # 네트워크 끊김·시간 초과 → 다시 요청
     raise RuntimeError("재시도 횟수 초과")
 
 
@@ -159,8 +163,8 @@ def main() -> None:
     for v in verbs:
         for lv in levels_for(v):
             todo = [(k, f) for k, f in forms_for(v, lv) if have.get((v["id"], k, lv), 0) < n]
-            if todo:
-                tasks.append((v, lv, todo))
+            for i in range(0, len(todo), CHUNK):
+                tasks.append((v, lv, todo[i:i + CHUNK]))
     print(f"LLM 호출 {len(tasks)}번 예정 · 모델 {model} · 형태당 {n}문장")
     if not key:
         print("ANTHROPIC_API_KEY가 없어 여기서 멈춤 (dry run)")
