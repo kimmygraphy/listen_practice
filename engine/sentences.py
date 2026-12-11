@@ -23,6 +23,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,7 +33,8 @@ OUT = ROOT / "data" / "sentences.json"
 REJECTED = ROOT / "data" / "sentences_rejected.json"
 API = "https://api.anthropic.com/v1/messages"
 CHUNK = 7  # 호출 한 번에 넣을 활용형 수
-DEFAULT_MODEL = "claude-haiku-5-5"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+WORKERS = 3  # 동시에 보내는 요청 수
 
 # 레벨별 규칙: 길이는 문장부호를 뺀 글자 수
 LEVELS = {
@@ -52,7 +55,7 @@ FORM_RULES = (
 )
 
 PUNCT = re.compile(r"[\s、。！？!?「」『』（）()…・ー〜,.]")
-KANA = re.compile(r"^[ぁ-ゟー、。！？!?「」『』（）()…・〜\s0-9０-９]+$")
+KANA = re.compile(r"^[ぁ-ゟ゠-ヿー、。！？!?「」『』（）()…・〜\s0-9０-９]+$")  # 히라가나·가타카나·숫자
 
 # 그 자체가 다시 활용되는 형태 (行かされる → 行かされた 등)는 어간 + 이 어미들도 인정
 ICHIDAN_ENDINGS = ["なかった", "ました", "ません", "ちゃった", "ちゃう", "ない", "ます", "たら",
@@ -107,7 +110,7 @@ def build_prompt(verb: dict, level: str, forms: list[tuple[str, dict]], n: int) 
 {FORM_RULES}
 
 출력은 JSON 배열만. 설명이나 코드 블록 없이. 각 원소는:
-{{"form": "형태 키", "text": "일본어 문장", "reading": "문장 전체를 히라가나로 (한자·가타카나 없이, 문장부호는 유지)", "ko": "자연스러운 한국어 번역"}}"""
+{{"form": "형태 키", "text": "일본어 문장", "reading": "문장 전체의 읽기 (한자는 히라가나로, 외래어는 가타카나 그대로, 문장부호는 유지)", "ko": "자연스러운 한국어 번역"}}"""
 
 
 # 예문 생성엔 생각 단계가 필요 없다 (토큰을 다 써버림). 모델마다 끄는 값이 달라서,
@@ -192,7 +195,7 @@ def main() -> None:
     sentences, rejected = load(OUT), load(REJECTED)
     have: dict[tuple, int] = {}
     for s in sentences:
-        if s.get("model", DEFAULT_MODEL) != model:
+        if s.get("model", "claude-haiku-5-5") != model:
             continue  # 다른 모델이 만든 문장은 세지 않는다
         k = (s["verb_id"], s["form"], s["level"])
         have[k] = have.get(k, 0) + 1
@@ -208,36 +211,51 @@ def main() -> None:
         print("ANTHROPIC_API_KEY가 없어 여기서 멈춤 (dry run)")
         return
 
-    passed = failed = 0
+    lock = threading.Lock()
+    stats = {"passed": 0, "failed": 0, "done": 0, "stop": False}
     reasons: dict[str, int] = {}
-    for i, (v, lv, todo) in enumerate(tasks, 1):
-        allowed = dict(todo)
+    seen = {s["text"] for s in sentences}
+
+    def run(task: tuple) -> None:
+        v, lv, todo = task
+        if stats["stop"]:
+            return
         try:
             items = call_llm(build_prompt(v, lv, todo, n), key, model)
         except RuntimeError as e:
-            print(f"  [{i}/{len(tasks)}] {v['verb']} {lv} 실패: {e}")
-            if "API 오류" in str(e):
-                break  # 키 오류 등은 계속해도 소용없음
-            continue
-        seen = {s["text"] for s in sentences}
-        for item in items:
-            ok, why = validate(item, v, lv, allowed)
-            if ok and ok["text"] not in seen and have.get((v["id"], ok["form"], lv), 0) < n:
-                ok["id"] = f"s{len(sentences) + 1:05d}"
-                ok["model"] = model
-                sentences.append(ok)
-                seen.add(ok["text"])
-                have[(v["id"], ok["form"], lv)] = have.get((v["id"], ok["form"], lv), 0) + 1
-                passed += 1
-            else:
-                why = why or "중복 또는 초과"
-                rejected.append({"verb": v["verb"], "level": lv, "reason": why, "model": model, **item})
-                reasons[why] = reasons.get(why, 0) + 1
-                failed += 1
-        print(f"  [{i}/{len(tasks)}] {v['verb']} {lv}: 통과 누적 {passed}, 탈락 누적 {failed}")
-        # 중간 저장: 도중에 끊겨도 여기까지는 남는다
-        OUT.write_text(json.dumps(sentences, ensure_ascii=False, indent=1), encoding="utf-8")
-        REJECTED.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+            with lock:
+                stats["done"] += 1
+                print(f"  [{stats['done']}/{len(tasks)}] {v['verb']} {lv} 실패: {e}")
+                if "API 오류" in str(e):
+                    stats["stop"] = True  # 키 오류 등은 계속해도 소용없음
+            return
+        allowed = dict(todo)
+        with lock:  # 결과 반영과 저장은 한 번에 하나씩
+            for item in items:
+                ok, why = validate(item, v, lv, allowed)
+                k = (v["id"], ok["form"], lv) if ok else None
+                if ok and ok["text"] not in seen and have.get(k, 0) < n:
+                    ok["id"] = f"s{len(sentences) + 1:05d}"
+                    ok["model"] = model
+                    sentences.append(ok)
+                    seen.add(ok["text"])
+                    have[k] = have.get(k, 0) + 1
+                    stats["passed"] += 1
+                else:
+                    why = why or "중복 또는 초과"
+                    rejected.append({"verb": v["verb"], "level": lv, "reason": why, "model": model, **item})
+                    reasons[why] = reasons.get(why, 0) + 1
+                    stats["failed"] += 1
+            stats["done"] += 1
+            print(f"  [{stats['done']}/{len(tasks)}] {v['verb']} {lv}: "
+                  f"통과 누적 {stats['passed']}, 탈락 누적 {stats['failed']}")
+            # 중간 저장: 도중에 끊겨도 여기까지는 남는다
+            OUT.write_text(json.dumps(sentences, ensure_ascii=False, indent=1), encoding="utf-8")
+            REJECTED.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        list(pool.map(run, tasks))
+    passed, failed = stats["passed"], stats["failed"]
 
     total = passed + failed
     print(f"\n통과 {passed} / 탈락 {failed}" + (f" (통과율 {passed / total:.0%})" if total else ""))

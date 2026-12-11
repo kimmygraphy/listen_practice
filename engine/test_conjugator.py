@@ -164,3 +164,38 @@ def test_thinking_fallback(monkeypatch):
     S.THINKING_OFF.clear()
     assert S.call_llm("p", "k", "sonnet") == []
     assert calls == ["disabled", "between_tools"]
+
+
+def test_katakana_reading_allowed():
+    ok, why = S.validate({"form": "masu", "text": "午後、デパートへ行きます。", "reading": "ごご、デパートへいきます。", "ko": "x"},
+                         _V, "N5", _allowed("masu"))
+    assert why == ""
+
+
+def test_main_concurrent(monkeypatch, tmp_path):
+    """가짜 LLM으로 전체 흐름(동시 실행, 저장, 중복 제거)을 돌려본다."""
+    import json
+    monkeypatch.setattr(S, "OUT", tmp_path / "s.json")
+    monkeypatch.setattr(S, "REJECTED", tmp_path / "r.json")
+    data = {v["id"]: v for v in build_all()}
+
+    def fake_llm(prompt, key, model):
+        out = []
+        for line in prompt.splitlines():
+            if line.startswith("- ") and ": 「" in line:
+                k = line[2:line.index(":")]
+                surf = line[line.index("「") + 1:line.index("」")]
+                for i in range(3):
+                    out.append({"form": k, "text": f"きのう{'あ' * (i + 8)}、{surf}。",
+                                "reading": "x", "ko": "x"})
+        return out
+
+    monkeypatch.setattr(S, "call_llm", fake_llm)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setenv("SENT_LIMIT", "1")
+    S.main()
+    rej = json.loads((tmp_path / "r.json").read_text())
+    ok = json.loads((tmp_path / "s.json").read_text())
+    # reading이 "x"라 전부 탈락해야 하고, 여러 스레드가 같이 써도 빠짐없이 기록돼야 한다
+    n_forms = len(S.forms_for(data["v001"], "N5")) + len(S.forms_for(data["v001"], "N3"))
+    assert ok == [] and len(rej) == n_forms * 3
