@@ -6,6 +6,7 @@ data/sentences_rejected.json에 이유와 함께 남긴다.
 
 - LLM 호출은 (동사, 레벨)마다 활용형 7개씩 묶어서 한다 (응답이 너무 길면 느리고 잘림)
 - 이미 문장이 충분한 조합은 건너뛴다 → 다시 돌리면 빈 곳만 채움
+- 문장마다 만든 모델을 기록한다 → 같은 파일 안에서 모델별 비교 가능 (모델마다 따로 채움)
 
 환경 변수
   ANTHROPIC_API_KEY  (필수)
@@ -30,6 +31,7 @@ OUT = ROOT / "data" / "sentences.json"
 REJECTED = ROOT / "data" / "sentences_rejected.json"
 API = "https://api.anthropic.com/v1/messages"
 CHUNK = 7  # 호출 한 번에 넣을 활용형 수
+DEFAULT_MODEL = "claude-haiku-5-5"
 
 # 레벨별 규칙: 길이는 문장부호를 뺀 글자 수
 LEVELS = {
@@ -148,7 +150,7 @@ def load(path: Path) -> list:
 
 def main() -> None:
     key = os.environ.get("ANTHROPIC_API_KEY")
-    model = os.environ.get("LLM_MODEL") or "claude-haiku-5-5"
+    model = os.environ.get("LLM_MODEL") or DEFAULT_MODEL
     limit = int(os.environ.get("SENT_LIMIT") or 0)
     n = int(os.environ.get("SENT_PER_FORM") or 3)
 
@@ -156,6 +158,8 @@ def main() -> None:
     sentences, rejected = load(OUT), load(REJECTED)
     have: dict[tuple, int] = {}
     for s in sentences:
+        if s.get("model", DEFAULT_MODEL) != model:
+            continue  # 다른 모델이 만든 문장은 세지 않는다
         k = (s["verb_id"], s["form"], s["level"])
         have[k] = have.get(k, 0) + 1
 
@@ -186,13 +190,14 @@ def main() -> None:
             ok, why = validate(item, v, lv, allowed)
             if ok and ok["text"] not in seen and have.get((v["id"], ok["form"], lv), 0) < n:
                 ok["id"] = f"s{len(sentences) + 1:05d}"
+                ok["model"] = model
                 sentences.append(ok)
                 seen.add(ok["text"])
                 have[(v["id"], ok["form"], lv)] = have.get((v["id"], ok["form"], lv), 0) + 1
                 passed += 1
             else:
                 why = why or "중복 또는 초과"
-                rejected.append({"verb": v["verb"], "level": lv, "reason": why, **item})
+                rejected.append({"verb": v["verb"], "level": lv, "reason": why, "model": model, **item})
                 reasons[why] = reasons.get(why, 0) + 1
                 failed += 1
         print(f"  [{i}/{len(tasks)}] {v['verb']} {lv}: 통과 누적 {passed}, 탈락 누적 {failed}")
