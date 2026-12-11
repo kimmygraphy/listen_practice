@@ -126,6 +126,20 @@
   .score { font-size: 40px; font-weight: 800; margin: 6px 0 2px; }
   .muted { color: var(--muted); font-size: 14px; }
   .row-gap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .flag {
+    border: 0; background: none; font-size: 15px; cursor: pointer; opacity: 0.35; padding: 4px; flex: none;
+  }
+  .flag[aria-pressed="true"] { opacity: 1; }
+  .form-actions { display: flex; align-items: center; gap: 6px; }
+  .sent { grid-template-columns: auto 1fr auto; }
+  .flagbar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: none; gap: 8px; align-items: center;
+    background: var(--ink); color: var(--bg); padding: 8px 10px 8px 16px; border-radius: 999px; font-size: 14px; z-index: 5;
+  }
+  .flagbar.show { display: flex; }
+  .flagbar button { border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .flagbar .copy { background: var(--accent); color: #fff; }
+  .flagbar .clear { background: transparent; color: var(--bg); opacity: 0.7; }
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
     background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px;
@@ -137,6 +151,7 @@
 <body>
 <div class="wrap" id="app">불러오는 중…</div>
 <div class="toast" id="toast"></div>
+<div class="flagbar" id="flagbar"><span id="flagcount"></span><button class="copy" id="flagcopy">목록 복사</button><button class="clear" id="flagclear">비우기</button></div>
 
 <script>
 const formAudio = (vid, key) => `audio/forms/${vid}_${key}.mp3`;
@@ -156,6 +171,26 @@ const state = {
 };
 const audio = new Audio();
 let queue = [];
+
+// ---------- 🚩 발음 이상 신고 (이 브라우저에만 저장 → 목록을 복사해 tts_sentences의 redo 칸에 붙여넣기) ----------
+const flags = new Set((() => { try { return JSON.parse(localStorage.getItem("flags") || "[]"); } catch { return []; } })());
+function saveFlags() {
+  try { localStorage.setItem("flags", JSON.stringify([...flags])); } catch {}
+  const bar = document.getElementById("flagbar");
+  bar.classList.toggle("show", flags.size > 0);
+  document.getElementById("flagcount").textContent = `🚩 신고 ${flags.size}개`;
+}
+const flagBtn = id => `<button class="flag" data-flag="${id}" aria-pressed="${flags.has(id)}" aria-label="발음 이상 신고">🚩</button>`;
+function bindFlags(root) {
+  root.querySelectorAll(".flag").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const id = b.dataset.flag;
+    flags.has(id) ? flags.delete(id) : flags.add(id);
+    b.setAttribute("aria-pressed", flags.has(id));
+    saveFlags();
+    if (flags.has(id)) toast("신고 목록에 담았어요");
+  });
+}
 
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -251,6 +286,7 @@ function sentenceHtml(s) {
       <div class="kana-line">${esc(s.reading)}</div>
       <div class="s-ko">${esc(s.ko)}</div>
     </div>
+    ${flagBtn(s.id)}
   </div>`;
 }
 
@@ -270,7 +306,7 @@ function renderVerb(v) {
         <div class="formbox" data-key="${key}">
           <div class="form" data-src="${formAudio(v.id, key)}">
             <div><div class="label">${esc(f.label)}</div><div class="jp">${esc(f.surface)}</div><div class="kana-line">${esc(f.reading)}</div></div>
-            <button class="play main" aria-label="발음 듣기">▶</button>
+            <div class="form-actions">${flagBtn(`${v.id}_${key}`)}<button class="play main" aria-label="발음 듣기">▶</button></div>
           </div>
           ${ss.length ? `<button class="more" data-key="${key}">${open ? "▾ 문장 접기" : `▸ 이 형태가 들어간 문장 ${ss.length}개`}</button>` : ""}
           ${open ? `<div class="sents">${ss.map(sentenceHtml).join("")}</div>` : ""}
@@ -295,6 +331,7 @@ function renderVerb(v) {
     <div id="list" class="${state.showKana ? "" : "hide-kana"} ${state.veil ? "veil" : ""}">${groups}</div>`;
 
   $app.querySelector(".back").onclick = () => { stop(); location.hash = ""; };
+  bindFlags($app);
   $app.querySelectorAll(".form[data-src]").forEach(el => el.onclick = () => { queue = []; play(el.dataset.src, el); });
   $app.querySelectorAll(".sent").forEach(el => {
     el.querySelector(".play").onclick = () => { queue = []; play(el.dataset.src, el); };
@@ -398,7 +435,7 @@ function renderQuiz(autoplay) {
           <div class="s-jp">${highlighted(q.s)}</div>
           <div class="kana-line">${esc(q.s.reading)}</div>
           <div class="s-ko">${esc(q.s.ko)}</div>
-          <div class="row-gap"><button class="btn" id="next">${qz.i + 1 < qz.qs.length ? "다음 문제 →" : "결과 보기"}</button></div>
+          <div class="row-gap">${flagBtn(q.s.id)}<button class="btn" id="next">${qz.i + 1 < qz.qs.length ? "다음 문제 →" : "결과 보기"}</button></div>
         </div>` : ""}
     </section>`;
 
@@ -411,6 +448,7 @@ function renderQuiz(autoplay) {
     if (q.picked === q.answer) qz.score++;
     renderQuiz(false);
   });
+  bindFlags($app);
   const next = $app.querySelector("#next");
   if (next) next.onclick = () => { qz.i++; renderQuiz(true); };
   if (autoplay) play(listen.dataset.src);
@@ -434,7 +472,9 @@ function renderQuizEnd() {
             <div class="s-jp">${highlighted(q.s)}</div>
             <div class="s-ko">정답: ${esc(q.v.forms[q.answer].surface)} (${esc(q.v.forms[q.answer].label)}) · 내 답: ${esc(q.v.forms[q.picked].surface)}</div>
           </div>
+          ${flagBtn(q.s.id)}
         </div>`).join("")}</div>` : ""}`;
+  bindFlags($app);
   bindTabs();
   $app.querySelector("#again").onclick = () => { state.quiz = null; renderQuizSetup(); };
   $app.querySelectorAll(".sent").forEach(el => el.querySelector(".play").onclick = () => play(el.dataset.src, el));
@@ -451,6 +491,14 @@ async function route() {
   renderVerb(v);
   if (!state.sentences) { await loadSentences(); if (location.hash.slice(1) === h) renderVerb(v); }
 }
+
+document.getElementById("flagcopy").onclick = async () => {
+  const text = [...flags].join(",");
+  try { await navigator.clipboard.writeText(text); toast("복사했어요. tts_sentences의 redo 칸에 붙여넣으세요"); }
+  catch { toast(text); }
+};
+document.getElementById("flagclear").onclick = () => { flags.clear(); saveFlags(); document.querySelectorAll(".flag").forEach(b => b.setAttribute("aria-pressed", false)); };
+saveFlags();
 
 fetch("../data/conjugations.json")
   .then(r => r.json())

@@ -11,6 +11,8 @@
   TTS_MODE            test | full (기본 test)
   TTS_INPUT           full 모드에서 TTS에 넣을 것: text | reading (기본 text)
   TTS_LIMIT           full 모드에서 앞에서부터 N문장만 (0 = 전체)
+  TTS_REDO            다시 만들 음성 ID를 쉼표로 (예: s00128,v001_chau) → 지우고 새로 생성
+                      (앱의 🚩 신고 목록을 그대로 붙여넣으면 된다)
 """
 from __future__ import annotations
 
@@ -79,6 +81,26 @@ def run_jobs(jobs: list[tuple[str, Path]], voice: str, key: str) -> None:
         sys.exit(1)
 
 
+def redo_jobs(ids: list[str], sentences: list[dict], source: str) -> list[tuple[str, Path]]:
+    """신고된 음성을 지우고 다시 만들 작업 목록. s로 시작하면 문장, 동사ID_형태면 활용형."""
+    by_id = {s["id"]: s for s in sentences}
+    conj = {v["id"]: v for v in json.loads((ROOT / "data" / "conjugations.json").read_text(encoding="utf-8"))}
+    jobs = []
+    for i in ids:
+        if i in by_id:
+            jobs.append((tts_input(by_id[i], source), ROOT / "web" / "audio" / "sentences" / f"{i}.mp3"))
+        elif "_" in i and i.split("_", 1)[0] in conj:
+            vid, form = i.split("_", 1)
+            f = conj[vid]["forms"].get(form)
+            if f:
+                jobs.append((f["reading"], ROOT / "web" / "audio" / "forms" / f"{i}.mp3"))
+                continue
+            print(f"모르는 ID 건너뜀: {i}")
+        else:
+            print(f"모르는 ID 건너뜀: {i}")
+    return jobs
+
+
 def main() -> None:
     key = os.environ.get("GOOGLE_TTS_API_KEY")
     voice = os.environ.get("TTS_VOICE") or "ja-JP-Chirp3-HD-Aoede"
@@ -88,7 +110,12 @@ def main() -> None:
 
     sentences = [s for s in json.loads(SENTENCES.read_text(encoding="utf-8")) if s.get("model") == MODEL]
 
-    if mode == "test":
+    redo = [x.strip() for x in (os.environ.get("TTS_REDO") or "").split(",") if x.strip()]
+
+    if redo:
+        jobs = redo_jobs(redo, sentences, source)
+        out = ROOT / "web" / "audio" / "sentences"
+    elif mode == "test":
         out = ROOT / "web" / "audio" / "test"
         sample = pick_test_sample(sentences)
         jobs = [(s[src], out / f"{s['id']}_{src}.mp3") for s in sample for src in ("text", "reading")]
@@ -101,7 +128,10 @@ def main() -> None:
             sentences = sentences[:limit]
         jobs = [(tts_input(s, source), out / f"{s['id']}.mp3") for s in sentences]
 
-    jobs = [j for j in jobs if not j[1].exists()]
+    if not redo:
+        jobs = [j for j in jobs if not j[1].exists()]  # 이미 있는 건 건너뛴다 (다시 만들기는 덮어씀)
+    else:
+        mode = f"다시 만들기 {len(jobs)}개"
     print(f"모드 {mode} · 생성할 음성 {len(jobs)}개 · 글자 수 {sum(len(t) for t, _ in jobs)}", flush=True)
     if not key:
         print("GOOGLE_TTS_API_KEY가 없어 여기서 멈춤 (dry run)")
