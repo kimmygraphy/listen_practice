@@ -1,0 +1,34 @@
+name: sentences
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "앞에서부터 동사 몇 개만 (0 = 전체)"
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  sentences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 문장 생성 + 검증
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SENT_LIMIT: ${{ inputs.limit }}
+        run: python engine/sentences.py
+      - name: 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/sentences.json data/sentences_rejected.json || true
+          git commit -m "문장 풀 생성" || echo "새 문장 없음"
+          git pull --rebase
+          git push
