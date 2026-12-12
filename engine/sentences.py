@@ -244,6 +244,9 @@ def validate_pattern(item: dict, pat: tuple) -> tuple[dict | None, str]:
     text, reading, ko, target, tr = (str(item.get(k, "")).strip() for k in ("text", "reading", "ko", "target", "target_reading"))
     if not (text and reading and ko and target and tr):
         return None, "빈 항목"
+    if text.count(target) != 1 and target.endswith("だ") and text.count(target[:-1]) == 1:
+        # 문장에서는 ～ところです·～はずなのに처럼 쓰였는데 덩어리를 ～だ로 적어 보낸 경우 → だ를 떼고 맞춘다
+        target, tr = target[:-1], tr[:-1] if tr.endswith("だ") else tr
     if text.count(target) != 1:
         return None, "목표 덩어리 없음 또는 중복"
     if not re.search(marker, target):

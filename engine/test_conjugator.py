@@ -326,3 +326,12 @@ def test_pattern_prompt():
     pat = next(p for p in PATTERNS if p[0] == "p11")
     prompt = S.build_pattern_prompt(pat, 15, ["食べる", "高い"])
     assert "～そうだ (전문)" in prompt and "伝聞" in prompt and "15개" in prompt
+
+
+def test_validate_pattern_trailing_da():
+    pat = next(p for p in PATTERNS if p[0] == "p15")  # ～ところだ
+    item = {"text": "やっと荷物が届いたところなので、まだ中を見ていません。",
+            "reading": "やっとにもつがとどいたところなので、まだなかをみていません。",
+            "ko": "x", "target": "届いたところだ", "target_reading": "とどいたところだ"}
+    ok, why = S.validate_pattern(item, pat)
+    assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "届いたところ" and ok["target_reading"] == "とどいたところ"
