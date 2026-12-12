@@ -1,0 +1,164 @@
+[
+  {
+    "id": "p01",
+    "pos": "pattern",
+    "verb": "～てみる",
+    "reading": "",
+    "meaning": "~해 보다",
+    "level": "N4",
+    "example": "食べてみた"
+  },
+  {
+    "id": "p02",
+    "pos": "pattern",
+    "verb": "～たことがある",
+    "reading": "",
+    "meaning": "~한 적이 있다",
+    "level": "N4",
+    "example": "行ったことがある"
+  },
+  {
+    "id": "p03",
+    "pos": "pattern",
+    "verb": "～ながら",
+    "reading": "",
+    "meaning": "~하면서",
+    "level": "N4",
+    "example": "聞きながら"
+  },
+  {
+    "id": "p04",
+    "pos": "pattern",
+    "verb": "～ても",
+    "reading": "",
+    "meaning": "~해도",
+    "level": "N4",
+    "example": "雨が降っても"
+  },
+  {
+    "id": "p05",
+    "pos": "pattern",
+    "verb": "～てもいい",
+    "reading": "",
+    "meaning": "~해도 된다",
+    "level": "N4",
+    "example": "帰ってもいい"
+  },
+  {
+    "id": "p06",
+    "pos": "pattern",
+    "verb": "～てはいけない",
+    "reading": "",
+    "meaning": "~하면 안 된다",
+    "level": "N4",
+    "example": "入ってはいけない"
+  },
+  {
+    "id": "p07",
+    "pos": "pattern",
+    "verb": "～てほしい",
+    "reading": "",
+    "meaning": "~해 주었으면 한다",
+    "level": "N4",
+    "example": "来てほしい"
+  },
+  {
+    "id": "p08",
+    "pos": "pattern",
+    "verb": "～つもりだ",
+    "reading": "",
+    "meaning": "~할 생각이다",
+    "level": "N4",
+    "example": "行くつもりだ"
+  },
+  {
+    "id": "p09",
+    "pos": "pattern",
+    "verb": "～かもしれない",
+    "reading": "",
+    "meaning": "~일지도 모른다",
+    "level": "N4",
+    "example": "遅れるかもしれない"
+  },
+  {
+    "id": "p10",
+    "pos": "pattern",
+    "verb": "～はずだ",
+    "reading": "",
+    "meaning": "(당연히) ~일 것이다",
+    "level": "N3",
+    "example": "着いたはずだ"
+  },
+  {
+    "id": "p11",
+    "pos": "pattern",
+    "verb": "～そうだ (전문)",
+    "reading": "",
+    "meaning": "~라고 한다",
+    "level": "N3",
+    "example": "降るそうだ"
+  },
+  {
+    "id": "p12",
+    "pos": "pattern",
+    "verb": "～ようだ",
+    "reading": "",
+    "meaning": "~인 것 같다 (추측)",
+    "level": "N3",
+    "example": "疲れているようだ"
+  },
+  {
+    "id": "p13",
+    "pos": "pattern",
+    "verb": "～みたいだ",
+    "reading": "",
+    "meaning": "~인 것 같다 (구어)",
+    "level": "N3",
+    "example": "寝てるみたい"
+  },
+  {
+    "id": "p14",
+    "pos": "pattern",
+    "verb": "～らしい",
+    "reading": "",
+    "meaning": "~라는 것 같다 (들은 추측)",
+    "level": "N3",
+    "example": "辞めるらしい"
+  },
+  {
+    "id": "p15",
+    "pos": "pattern",
+    "verb": "～ところだ",
+    "reading": "",
+    "meaning": "막 ~하려는 참 / ~하는 중 / 막 ~한 참",
+    "level": "N3",
+    "example": "出るところだ"
+  },
+  {
+    "id": "p16",
+    "pos": "pattern",
+    "verb": "～たばかり",
+    "reading": "",
+    "meaning": "막 ~했다",
+    "level": "N3",
+    "example": "着いたばかり"
+  },
+  {
+    "id": "p17",
+    "pos": "pattern",
+    "verb": "～ようにする",
+    "reading": "",
+    "meaning": "~하도록 하다",
+    "level": "N3",
+    "example": "早く寝るようにする"
+  },
+  {
+    "id": "p18",
+    "pos": "pattern",
+    "verb": "～ことにする",
+    "reading": "",
+    "meaning": "~하기로 하다",
+    "level": "N3",
+    "example": "辞めることにした"
+  }
+]

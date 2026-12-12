@@ -14,6 +14,8 @@ data/sentences_rejected.json에 이유와 함께 남긴다.
   SENT_LIMIT         앞에서부터 동사 N개만 (테스트용, 0 = 전체)
   SENT_PER_FORM      활용형마다 문장 수 (기본 3)
   SENT_BATCH         1이면 Batch API로 한꺼번에 보냄 (비용 절반, 결과는 보통 1시간 안에). 기본 1
+
+단어 문장이 다 채워져 있으면 문형 문장(patterns.py, 문형마다 30문장)만 새로 만든다.
 """
 from __future__ import annotations
 
@@ -24,9 +26,12 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import random
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from patterns import PATTERN_NOTES, PATTERNS
 
 ROOT = Path(__file__).resolve().parent.parent
 CONJ = ROOT / "data" / "conjugations.json"
@@ -211,6 +216,50 @@ def load(path: Path) -> list:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
+# ---------- 문형 ----------
+PATTERN_PER = 30    # 문형마다 문장 수
+PATTERN_CHUNK = 15  # 호출 한 번에 받을 문장 수
+
+
+def build_pattern_prompt(pat: tuple, need: int, words: list[str]) -> str:
+    pid, label, ko, lv, _, ex = pat
+    note = PATTERN_NOTES.get(pid, "")
+    return f"""일본어 청해 연습 앱에 쓸 예문을 만들어줘.
+
+문형: {label} — {ko} (JLPT {lv}, 예: {ex})
+{note}
+레벨 규칙: {LEVELS['N3']['rule']}
+
+이 문형이 들어간 예문을 {need}개 만들어줘.
+- 문형이 붙은 덩어리(동사·형용사 + 문형, 예: 「{ex}」)가 문장 중간이나 끝에 자연스럽게 들어가게.
+- 매번 다른 동사·형용사를 써줘. 가능하면 이 단어들 중에서 골라: {"、".join(words)}
+- 상황과 화제는 일상, 학교, 회사, 가게, 여행 등으로 다양하게. 반말과 존댓말을 섞어서.
+
+출력은 JSON 배열만. 설명이나 코드 블록 없이. 각 원소는:
+{{"text": "일본어 문장", "reading": "문장 전체의 읽기 (한자는 히라가나로, 외래어는 가타카나 그대로, 문장부호는 유지)", "ko": "자연스러운 한국어 번역", "target": "문장 속 문형 덩어리를 글자 그대로 (예: {ex})", "target_reading": "그 덩어리의 읽기"}}"""
+
+
+def validate_pattern(item: dict, pat: tuple) -> tuple[dict | None, str]:
+    pid, marker = pat[0], pat[4]
+    text, reading, ko, target, tr = (str(item.get(k, "")).strip() for k in ("text", "reading", "ko", "target", "target_reading"))
+    if not (text and reading and ko and target and tr):
+        return None, "빈 항목"
+    if text.count(target) != 1:
+        return None, "목표 덩어리 없음 또는 중복"
+    if not re.search(marker, target):
+        return None, "문형이 덩어리에 없음"
+    length = len(PUNCT.sub("", text))
+    if not LEVELS["N3"]["min"] <= length <= LEVELS["N3"]["max"] + 5:
+        return None, f"길이 {length}자"
+    if not (KANA.match(reading) and KANA.match(tr)):
+        return None, "읽기에 가나 아닌 글자"
+    if tr not in reading:
+        return None, "읽기에 덩어리 읽기 없음"
+    start = text.find(target)
+    return {"verb_id": pid, "form": "pattern", "level": "N3", "text": text, "reading": reading,
+            "ko": ko, "target": [start, start + len(target)], "target_reading": tr}, ""
+
+
 BATCH_API = "https://api.anthropic.com/v1/messages/batches"
 
 
@@ -288,6 +337,20 @@ def main() -> None:
                     if have.get((v["id"], k, lv), 0) < n]  # 모자란 만큼만 요청
             for i in range(0, len(todo), CHUNK):
                 tasks.append((v, lv, todo[i:i + CHUNK]))
+    # 문형 작업: 문형마다 모자란 만큼, 15문장씩 나눠서
+    word_pool = [v["verb"] for v in json.loads(CONJ.read_text(encoding="utf-8"))]
+    have_p: dict[str, int] = {}
+    for s in sentences:
+        if s.get("form") == "pattern" and s.get("model") == model:
+            have_p[s["verb_id"]] = have_p.get(s["verb_id"], 0) + 1
+    ptasks = []
+    for pat in (PATTERNS if not limit else []):
+        missing = PATTERN_PER - have_p.get(pat[0], 0)
+        for i in range(0, max(missing, 0), PATTERN_CHUNK):
+            words = random.Random(f"{pat[0]}-{have_p.get(pat[0], 0)}-{i}").sample(word_pool, 25)
+            ptasks.append((pat, min(PATTERN_CHUNK, missing - i), words))
+    print(f"문형 호출 {len(ptasks)}번 예정")
+
     use_batch = (os.environ.get("SENT_BATCH") or "1") == "1"
     print(f"LLM 호출 {len(tasks)}번 예정 · 모델 {model} · 형태당 {n}문장 · {'Batch' if use_batch else '실시간'}")
     if not key:
@@ -340,14 +403,44 @@ def main() -> None:
             return
         ingest(task, items)
 
-    if use_batch and tasks:
-        results = run_batch([build_prompt(v, lv, todo) for v, lv, todo in tasks], key, model)
-        for task, items in zip(tasks, results):
+    def ingest_pattern(ptask: tuple, items: list[dict]) -> None:
+        pat, need, _ = ptask
+        got = 0
+        for item in items:
+            ok, why = validate_pattern(item, pat)
+            if ok and ok["text"] not in seen and got < need:
+                ok["id"] = f"s{len(sentences) + 1:05d}"
+                ok["model"] = model
+                sentences.append(ok)
+                seen.add(ok["text"])
+                got += 1
+                stats["passed"] += 1
+            else:
+                why = why or "중복 또는 초과"
+                rejected.append({"verb": pat[1], "level": "N3", "reason": why, "model": model, **item})
+                reasons[why] = reasons.get(why, 0) + 1
+                stats["failed"] += 1
+        print(f"  문형 {pat[1]}: 통과 {got}/{need}")
+        OUT.write_text(json.dumps(sentences, ensure_ascii=False, indent=1), encoding="utf-8")
+        REJECTED.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    pprompts = [build_pattern_prompt(pat, need, words) for pat, need, words in ptasks]
+    if use_batch and (tasks or ptasks):
+        results = run_batch([build_prompt(v, lv, todo) for v, lv, todo in tasks] + pprompts, key, model)
+        for task, items in zip(tasks, results[:len(tasks)]):
             if items is not None:
                 ingest(task, items)
+        for ptask, items in zip(ptasks, results[len(tasks):]):
+            if items is not None:
+                ingest_pattern(ptask, items)
     else:
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
             list(pool.map(run, tasks))
+        for ptask, prompt in zip(ptasks, pprompts):
+            try:
+                ingest_pattern(ptask, call_llm(prompt, key, model))
+            except RuntimeError as e:
+                print(f"  문형 {ptask[0][1]} 실패: {e}")
     passed, failed = stats["passed"], stats["failed"]
 
     total = passed + failed

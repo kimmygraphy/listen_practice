@@ -58,6 +58,7 @@
   .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
   .badge.N5 { background: var(--n5-soft); color: var(--n5); }
   .badge.N3 { background: var(--n3-soft); color: var(--n3); }
+  .badge.N4 { background: var(--accent-soft); color: var(--accent); }
   .count { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
 
   .hero { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
@@ -186,7 +187,14 @@ const GROUPS = [
   ["negative", "past_negative", "te", "adverb"],
   ["dictionary", "polite", "past", "sou", "sugiru", "ba"],
 ];
-const POS_LABEL = { all: "전체", verb: "동사", adj: "형용사" };
+const POS_LABEL = { all: "전체", verb: "동사", adj: "형용사", pattern: "문형" };
+// 헷갈리기 쉬운 문형끼리 → 퀴즈 오답 보기
+const PATTERN_GROUPS = [
+  ["p09", "p10", "p11", "p12", "p13", "p14"],  // かもしれない·はず·そうだ·ようだ·みたい·らしい
+  ["p01", "p03", "p04", "p05", "p06", "p07"],  // てみる·ながら·ても·てもいい·てはいけない·てほしい
+  ["p02", "p15", "p16"],                       // たことがある·ところ·たばかり
+  ["p08", "p17", "p18"],                       // つもり·ようにする·ことにする
+];
 
 const state = {
   verbs: [], byId: {}, sentences: null, level: "all", query: "",
@@ -278,7 +286,7 @@ audio.addEventListener("error", () => {
 async function loadSentences() {
   if (state.sentences) return state.sentences;
   const rows = await fetch("data/sentences.json").then(r => r.json());
-  state.sentences = rows.map(([id, vid, form, level, text, reading, ko, a, b]) => ({ id, vid, form, level, text, reading, ko, a, b }));
+  state.sentences = rows.map(([id, vid, form, level, text, reading, ko, a, b, tr]) => ({ id, vid, form, level, text, reading, ko, a, b, tr }));
   return state.sentences;
 }
 const highlighted = s => esc(s.text.slice(0, s.a)) + "<mark>" + esc(s.text.slice(s.a, s.b)) + "</mark>" + esc(s.text.slice(s.b));
@@ -305,17 +313,17 @@ function renderList() {
   $app.innerHTML = `
     <header><h1>활용형 듣기</h1><div class="head-right">${tabs("word")}${flagChip()}</div></header>
     <div class="controls">
-      ${["all", "verb", "adj"].map(p => `<button class="chip" data-pos="${p}" aria-pressed="${state.pos === p}">${POS_LABEL[p]}</button>`).join("")}
+      ${["all", "verb", "adj", "pattern"].map(p => `<button class="chip" data-pos="${p}" aria-pressed="${state.pos === p}">${POS_LABEL[p]}</button>`).join("")}
       <span style="width:4px"></span>
       ${["all", "N5", "N3"].map(l => `<button class="chip" data-level="${l}" aria-pressed="${state.level === l}">${l === "all" ? "모든 레벨" : l}</button>`).join("")}
       <input class="search" type="search" placeholder="食べる · 高い · 먹다" value="${esc(state.query)}">
     </div>
-    <p class="count">${state.pos === "adj" ? "형용사" : state.pos === "verb" ? "동사" : "단어"} ${list.length}개</p>
+    <p class="count">${state.pos === "all" ? "단어·문형" : POS_LABEL[state.pos]} ${list.length}개</p>
     <div class="grid">
       ${list.map(v => `
         <button class="verb" data-id="${v.id}">
           <div class="jp">${esc(v.verb)}</div>
-          <div class="kana">${esc(v.reading)}</div>
+          <div class="kana">${esc(v.reading || ("예) " + (v.example || "")))}</div>
           <div class="ko"><span class="badge ${v.level}">${v.level}</span> ${esc(v.meaning)}</div>
         </button>`).join("")}
     </div>`;
@@ -420,9 +428,64 @@ function renderVerb(v) {
   };
 }
 
+const formLabel = s => s.form === "pattern" ? state.byId[s.vid].verb : state.byId[s.vid].forms[s.form].label;
+
+// ---------- 문형 상세 ----------
+function renderPattern(p) {
+  const ss = (state.sentences || []).filter(s => s.vid === p.id);
+  $app.innerHTML = `
+    <header><button class="back">← 목록</button>${flagChip()}</header>
+    <section class="hero">
+      <div><span class="badge ${p.level}">${p.level}</span> <span class="muted">문형</span></div>
+      <div class="jp">${esc(p.verb)}</div>
+      <div class="ko">${esc(p.meaning)}</div>
+      <div class="kana">예) ${esc(p.example)}</div>
+      <div class="toolbar">
+        <button class="btn" id="all">▶ 예문 연속 재생</button>
+        <button class="btn ghost" id="rate">속도 ${state.rate}×</button>
+        <button class="btn ghost" id="kana">${state.showKana ? "가나 숨기기" : "가나 보기"}</button>
+        <button class="btn ghost" id="veil">${state.veil ? "문장 보이기" : "문장 가리기"}</button>
+      </div>
+    </section>
+    <div id="list" class="${state.showKana ? "" : "hide-kana"} ${state.veil ? "veil" : ""}">
+      <h2>예문 ${ss.length}개</h2>
+      <div class="panel">${ss.length ? ss.map(sentenceHtml).join("") : `<p class="muted">예문을 준비하고 있어요.</p>`}</div>
+    </div>`;
+  $app.querySelector(".back").onclick = () => { stop(); location.hash = ""; };
+  bindFlags($app);
+  $app.querySelectorAll(".sent").forEach(el => {
+    el.querySelector(".play").onclick = () => { queue = []; play(el.dataset.src, el); };
+    el.querySelectorAll(".s-jp, .s-ko, .kana-line").forEach(t => t.onclick = () => {
+      if (state.veil) el.querySelectorAll(".s-jp, .s-ko, .kana-line").forEach(x => x.style.filter = "none");
+    });
+  });
+  $app.querySelector("#all").onclick = () => {
+    stop(); queue = [...$app.querySelectorAll(".sent")];
+    const first = queue.shift(); if (first) play(first.dataset.src, first);
+  };
+  $app.querySelector("#rate").onclick = e => {
+    const rates = [0.75, 1, 1.25];
+    state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
+    audio.playbackRate = state.rate; e.target.textContent = `속도 ${state.rate}×`;
+  };
+  $app.querySelector("#kana").onclick = e => {
+    state.showKana = !state.showKana;
+    $app.querySelector("#list").classList.toggle("hide-kana", !state.showKana);
+    e.target.textContent = state.showKana ? "가나 숨기기" : "가나 보기";
+  };
+  $app.querySelector("#veil").onclick = () => { state.veil = !state.veil; const y = window.scrollY; renderPattern(p); window.scrollTo(0, y); };
+}
+
 // ---------- 퀴즈 ----------
 function makeQuestion(s, level) {
   const v = state.byId[s.vid];
+  if (v.pos === "pattern") {
+    const opt = id => [id, { surface: state.byId[id].verb, label: state.byId[id].meaning }];
+    const group = (PATTERN_GROUPS.find(g => g.includes(s.vid)) || []).filter(id => id !== s.vid);
+    let wrong = shuffle(group).slice(0, 3);
+    if (wrong.length < 3) wrong = wrong.concat(shuffle(state.patterns.map(x => x.id).filter(id => id !== s.vid && !wrong.includes(id))).slice(0, 3 - wrong.length));
+    return { s, v, answer: s.vid, options: shuffle([opt(s.vid), ...wrong.map(opt)]), picked: null };
+  }
   const usable = Object.entries(v.forms).filter(([k, f]) => f.natural && (level === "N3" || f.level === "N5"));
   const right = v.forms[s.form];
   const group = GROUPS.find(g => g.includes(s.form)) || [];
@@ -440,6 +503,8 @@ function makeQuestion(s, level) {
   return { s, v, answer: s.form, options: shuffle([[s.form, right], ...wrong]), picked: null };
 }
 
+const optOf = (q, k) => (q.options.find(o => o[0] === k) || [k, { surface: k, label: "" }])[1];
+
 async function startQuiz() {
   const all = await loadSentences();
   const pool = shuffle(all.filter(s => s.level === state.quizLevel &&
@@ -455,7 +520,7 @@ function renderQuizSetup() {
     <section class="panel">
       <p class="ask">문장을 <b style="font-size:inherit">글자 없이</b> 듣고, 단어가 어떤 형태로 쓰였는지 맞혀보세요.</p>
       <h2 style="margin-left:0">품사</h2>
-      <div class="controls">${["all", "verb", "adj"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
+      <div class="controls">${["all", "verb", "adj", "pattern"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
       <h2 style="margin-left:0">레벨</h2>
       <div class="controls">${["N5", "N3"].map(l => `<button class="chip" data-ql="${l}" aria-pressed="${state.quizLevel === l}">${l}</button>`).join("")}</div>
       <h2 style="margin-left:0">문제 수</h2>
@@ -478,7 +543,7 @@ function renderQuiz(autoplay) {
     <header><button class="back">← 그만하기</button>${flagChip()}</header>
     <section class="panel">
       <div class="qhead"><span>${qz.i + 1} / ${qz.qs.length}</span><span>맞힌 문제 ${qz.score}</span></div>
-      <p class="ask"><b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})<br>이 ${q.v.pos === "adj" ? "형용사" : "동사"}가 어떤 형태로 들렸나요?</p>
+      <p class="ask">${q.v.pos === "pattern" ? "이 문장에서 <b>어떤 문형</b>이 들렸나요?" : `<b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})<br>이 ${q.v.pos === "adj" ? "형용사" : "동사"}가 어떤 형태로 들렸나요?`}</p>
       <div class="row-gap">
         <button class="btn big" id="listen" data-src="${sentAudio(q.s.id)}">▶ 문장 듣기</button>
         <button class="btn ghost" id="slow">0.75× 느리게</button>
@@ -530,7 +595,7 @@ function renderQuizEnd() {
           <button class="play" aria-label="문장 듣기">▶</button>
           <div>
             <div class="s-jp">${highlighted(q.s)}</div>
-            <div class="s-ko">정답: ${esc(q.v.forms[q.answer].surface)} (${esc(q.v.forms[q.answer].label)}) · 내 답: ${esc(q.v.forms[q.picked].surface)}</div>
+            <div class="s-ko">정답: ${esc(optOf(q, q.answer).surface)} (${esc(optOf(q, q.answer).label)}) · 내 답: ${esc(optOf(q, q.picked).surface)}</div>
           </div>
           ${flagBtn(q.s.id)}
         </div>`).join("")}</div>` : ""}`;
@@ -547,6 +612,7 @@ const norm = str => toHira(str).replace(/[\s、。！？!?「」・〜ー\-]/g, 
 // 빈칸(목표 형태)의 가나 읽기: 활용형의 표기·읽기에서 한자 부분과 그 읽기를 찾아 바꾼다
 //   예) 来ない/こない → 来↔こ, 行かされる/いかされる → 行↔い  ⇒ 行かされた → いかされた
 function targetKana(s) {
+  if (s.tr) return norm(s.tr);  // 문형 문장은 덩어리 읽기가 데이터에 들어 있다
   const span = s.text.slice(s.a, s.b);
   const f = state.byId[s.vid].forms[s.form];
   let k = 0;
@@ -587,7 +653,7 @@ function renderDictationSetup() {
     <section class="panel">
       <p class="ask">문장을 듣고, <b style="font-size:inherit">빈칸에 들어간 단어</b>를 들리는 그대로 써보세요.<br><span class="muted">히라가나·가타카나·한자 모두 정답으로 인정해요.</span></p>
       <h2 style="margin-left:0">품사</h2>
-      <div class="controls">${["all", "verb", "adj"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
+      <div class="controls">${["all", "verb", "adj", "pattern"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
       <h2 style="margin-left:0">레벨</h2>
       <div class="controls">${["N5", "N3"].map(l => `<button class="chip" data-ql="${l}" aria-pressed="${state.quizLevel === l}">${l}</button>`).join("")}</div>
       <h2 style="margin-left:0">문제 수</h2>
@@ -615,12 +681,12 @@ function renderDictation(autoplay) {
         <button class="btn ghost" id="slow">0.75× 느리게</button>
       </div>
       <div class="s-jp" style="margin-top:16px; font-size:19px">${blanked}</div>
-      <div class="hintline">힌트: <b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})</div>
+      <div class="hintline">힌트: <b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})${q.v.pos === "pattern" ? " · 문형이 붙은 덩어리 전체를 써보세요" : ""}</div>
       ${done ? `
         <div class="reveal">
           <div class="verdict ${q.ok ? "good" : "bad"}">${q.ok ? "정답!" : q.typed ? "아쉬워요" : "정답은 이거예요"}</div>
           ${q.typed && !q.ok ? `<div class="muted">내가 쓴 답과 비교</div><div class="diff">${diffHtml(norm(q.typed), q.want)}</div>` : ""}
-          <div class="diff">${esc(s.text.slice(s.a, s.b))} <span class="muted" style="font-size:15px">${esc(q.want)} · ${esc(q.v.forms[s.form].label)}</span></div>
+          <div class="diff">${esc(s.text.slice(s.a, s.b))} <span class="muted" style="font-size:15px">${esc(q.want)} · ${esc(formLabel(s))}</span></div>
           <div class="kana-line">${esc(s.reading)}</div>
           <div class="s-ko">${esc(s.ko)}</div>
           <div class="row-gap">${flagBtn(s.id)}<button class="btn" id="next">${d.i + 1 < d.qs.length ? "다음 문제 →" : "결과 보기"}</button></div>
@@ -692,19 +758,23 @@ async function route() {
   const v = state.byId[h];
   if (!v) { renderList(); return; }
   state.open = {};
-  renderVerb(v);
-  if (!state.sentences) { await loadSentences(); if (location.hash.slice(1) === h) renderVerb(v); }
+  const render = v.pos === "pattern" ? renderPattern : renderVerb;
+  render(v);
+  if (!state.sentences) { await loadSentences(); if (location.hash.slice(1) === h) render(v); }
 }
 
 new MutationObserver(() => { if (document.getElementById("flagwrap") && !document.getElementById("flagwrap").childElementCount && flags.size) refreshFlagChip(); })
   .observe($app, { childList: true });
 saveFlags();
 
-fetch("../data/conjugations.json")
-  .then(r => r.json())
-  .then(data => {
-    state.verbs = data;
-    data.forEach(v => { state.byId[v.id] = v; });
+Promise.all([
+  fetch("../data/conjugations.json").then(r => r.json()),
+  fetch("../data/patterns.json").then(r => r.json()).catch(() => []),
+])
+  .then(([data, patterns]) => {
+    state.patterns = patterns;
+    state.verbs = data.concat(patterns);
+    state.verbs.forEach(v => { state.byId[v.id] = v; });
     window.addEventListener("hashchange", route);
     route();
   })

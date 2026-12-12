@@ -299,3 +299,30 @@ def test_batch_flow(monkeypatch):
     monkeypatch.setattr(S.time, "sleep", lambda s: None)
     res = S.run_batch(["p0", "p1"], "k", "claude-sonnet-5-5")
     assert res[0][0]["form"] == "te" and res[1] is None and len(calls) == 3
+
+
+# ---------- 문형 ----------
+from patterns import PATTERNS
+
+
+def test_patterns_basic():
+    assert len(PATTERNS) == 18 and len({p[0] for p in PATTERNS}) == 18
+    assert [p[3] for p in PATTERNS].count("N4") == 9
+
+
+def test_validate_pattern():
+    pat = next(p for p in PATTERNS if p[0] == "p01")  # ～てみる
+    good = {"text": "駅前に新しいラーメン屋ができたから、今度食べてみたいな。",
+            "reading": "えきまえにあたらしいラーメンやができたから、こんどたべてみたいな。",
+            "ko": "x", "target": "食べてみたい", "target_reading": "たべてみたい"}
+    ok, why = S.validate_pattern(good, pat)
+    assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "食べてみたい" and ok["form"] == "pattern"
+    bad = dict(good, target="食べたい", target_reading="たべたい", text=good["text"].replace("食べてみたい", "食べたい"),
+               reading=good["reading"].replace("たべてみたい", "たべたい"))
+    assert S.validate_pattern(bad, pat)[1] == "문형이 덩어리에 없음"
+
+
+def test_pattern_prompt():
+    pat = next(p for p in PATTERNS if p[0] == "p11")
+    prompt = S.build_pattern_prompt(pat, 15, ["食べる", "高い"])
+    assert "～そうだ (전문)" in prompt and "伝聞" in prompt and "15개" in prompt
