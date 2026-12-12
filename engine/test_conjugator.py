@@ -88,7 +88,7 @@ def test_all_forms_generated():
     data = build_all()
     hira = re.compile(r"^[ぁ-ゟ]+$")
     for v in data:
-        assert len(v["forms"]) == len(FORMS) == 21
+        assert len(v["forms"]) == (21 if v["pos"] == "verb" else 10)
         for key, f in v["forms"].items():
             assert f["surface"], (v["verb"], key)
             assert hira.match(f["reading"]), (v["verb"], key, f["reading"])
@@ -194,6 +194,7 @@ def test_main_concurrent(monkeypatch, tmp_path):
     monkeypatch.setattr(S, "call_llm", fake_llm)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
     monkeypatch.setenv("SENT_LIMIT", "1")
+    monkeypatch.setenv("SENT_BATCH", "0")  # 실시간 모드 흐름 검사
     S.main()
     rej = json.loads((tmp_path / "r.json").read_text())
     ok = json.loads((tmp_path / "s.json").read_text())
@@ -226,3 +227,75 @@ def test_prompt_asks_only_missing():
     v = {x["id"]: x for x in build_all()}["v001"]
     k, f = S.forms_for(v, "N5")[0]
     assert "× 2개" in S.build_prompt(v, "N5", [(k, f, 2)])
+
+
+
+# ---------- 형용사 ----------
+from adjectives import ADJ_MEANINGS, ADJECTIVES
+from conjugator import conjugate_adj
+
+
+@pytest.mark.parametrize("word,kind,key,expected", [
+    ("高い", "i", "past", "高かった"),
+    ("高い", "i", "negative", "高くない"),
+    ("高い", "i", "ba", "高ければ"),
+    ("高い", "i", "sou", "高そう"),
+    ("いい", "i", "past", "よかった"),       # 함정: いい → よ
+    ("いい", "i", "negative", "よくない"),
+    ("いい", "i", "sou", "よさそう"),
+    ("いい", "i", "dictionary", "いい"),
+    ("少ない", "i", "sou", "少なそう"),      # さ 안 들어감
+    ("きれい", "na", "negative", "きれいじゃない"),  # 함정: い로 끝나도 な형용사
+    ("嫌い", "na", "past", "嫌いだった"),
+    ("静か", "na", "adverb", "静かに"),
+    ("静か", "na", "ba", "静かなら"),
+])
+def test_adjective(word, kind, key, expected):
+    assert conjugate_adj(word, kind)[key] == expected
+
+
+def test_adjective_counts_and_ids():
+    data = build_all()
+    adj = [v for v in data if v["pos"] == "adj"]
+    assert len(ADJECTIVES) == 60 and len(adj) == 60
+    assert [a["level"] for a in adj].count("N5") == 30
+    assert {a[0] for a in ADJECTIVES} == set(ADJ_MEANINGS)
+    assert adj[0]["id"] == "a001" and len({v["id"] for v in data}) == 160
+
+
+def test_adjective_prompt_and_sugiru_flex():
+    data = {v["verb"]: v for v in build_all()}
+    v = data["高い"]
+    k, f = "sugiru", v["forms"]["sugiru"]
+    prompt = S.build_prompt(v, "N3", [(k, f, 2)])
+    assert "い형용사: 高い" in prompt and "동사:" not in prompt
+    ok, why = S.validate({"form": "sugiru", "text": "このかばんは値段が高すぎたので、結局買わなかった。",
+                          "reading": "このかばんはねだんがたかすぎたので、けっきょくかわなかった。", "ko": "x"},
+                         v, "N3", {k: f})
+    assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "高すぎた"
+
+
+def test_batch_flow(monkeypatch):
+    """Batch 제출 → 진행 확인 → 결과 받기를 가짜 서버로 돌려본다."""
+    import io, json
+    calls = []
+
+    def fake_api(url, key, body=None):
+        calls.append(url)
+        if body:  # 제출
+            assert body["requests"][0]["params"]["thinking"]["type"] == "between_tools"
+            return json.dumps({"id": "b1", "processing_status": "in_progress"}).encode()
+        if url.endswith("/b1"):
+            return json.dumps({"id": "b1", "processing_status": "ended", "results_url": "R",
+                               "request_counts": {"succeeded": 1, "errored": 1}}).encode()
+        lines = [
+            {"custom_id": "t0", "result": {"type": "succeeded", "message": {"content": [
+                {"type": "text", "text": '[{"form":"te","text":"a","reading":"a","ko":"a"}]'}]}}},
+            {"custom_id": "t1", "result": {"type": "errored", "error": {"type": "overloaded"}}},
+        ]
+        return "\n".join(json.dumps(x) for x in lines).encode()
+
+    monkeypatch.setattr(S, "_api", fake_api)
+    monkeypatch.setattr(S.time, "sleep", lambda s: None)
+    res = S.run_batch(["p0", "p1"], "k", "claude-sonnet-5-5")
+    assert res[0][0]["form"] == "te" and res[1] is None and len(calls) == 3

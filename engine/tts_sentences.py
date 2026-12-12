@@ -23,6 +23,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import build_web
 from tts import synthesize
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +139,8 @@ def main() -> None:
         return
     out.mkdir(parents=True, exist_ok=True)
     run_jobs(jobs, voice, key)
+    if mode != "test":
+        build_web.main()  # 새 문장이 화면에 나오도록 웹용 문장 파일도 다시 만든다
     print("완료")
 
 

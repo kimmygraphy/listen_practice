@@ -1,6 +1,7 @@
 [
   {
     "id": "v001",
+    "pos": "verb",
     "verb": "行く",
     "reading": "いく",
     "meaning": "가다",
@@ -158,6 +159,7 @@
   },
   {
     "id": "v002",
+    "pos": "verb",
     "verb": "帰る",
     "reading": "かえる",
     "meaning": "돌아가다",
@@ -315,6 +317,7 @@
   },
   {
     "id": "v003",
+    "pos": "verb",
     "verb": "入る",
     "reading": "はいる",
     "meaning": "들어가다",
@@ -472,6 +475,7 @@
   },
   {
     "id": "v004",
+    "pos": "verb",
     "verb": "言う",
     "reading": "いう",
     "meaning": "말하다",
@@ -629,6 +633,7 @@
   },
   {
     "id": "v005",
+    "pos": "verb",
     "verb": "買う",
     "reading": "かう",
     "meaning": "사다",
@@ -786,6 +791,7 @@
   },
   {
     "id": "v006",
+    "pos": "verb",
     "verb": "会う",
     "reading": "あう",
     "meaning": "만나다",
@@ -943,6 +949,7 @@
   },
   {
     "id": "v007",
+    "pos": "verb",
     "verb": "待つ",
     "reading": "まつ",
     "meaning": "기다리다",
@@ -1100,6 +1107,7 @@
   },
   {
     "id": "v008",
+    "pos": "verb",
     "verb": "持つ",
     "reading": "もつ",
     "meaning": "들다, 가지다",
@@ -1257,6 +1265,7 @@
   },
   {
     "id": "v009",
+    "pos": "verb",
     "verb": "立つ",
     "reading": "たつ",
     "meaning": "서다",
@@ -1414,6 +1423,7 @@
   },
   {
     "id": "v010",
+    "pos": "verb",
     "verb": "書く",
     "reading": "かく",
     "meaning": "쓰다",
@@ -1571,6 +1581,7 @@
   },
   {
     "id": "v011",
+    "pos": "verb",
     "verb": "聞く",
     "reading": "きく",
     "meaning": "듣다, 묻다",
@@ -1728,6 +1739,7 @@
   },
   {
     "id": "v012",
+    "pos": "verb",
     "verb": "歩く",
     "reading": "あるく",
     "meaning": "걷다",
@@ -1885,6 +1897,7 @@
   },
   {
     "id": "v013",
+    "pos": "verb",
     "verb": "働く",
     "reading": "はたらく",
     "meaning": "일하다",
@@ -2042,6 +2055,7 @@
   },
   {
     "id": "v014",
+    "pos": "verb",
     "verb": "読む",
     "reading": "よむ",
     "meaning": "읽다",
@@ -2199,6 +2213,7 @@
   },
   {
     "id": "v015",
+    "pos": "verb",
     "verb": "飲む",
     "reading": "のむ",
     "meaning": "마시다",
@@ -2356,6 +2371,7 @@
   },
   {
     "id": "v016",
+    "pos": "verb",
     "verb": "休む",
     "reading": "やすむ",
     "meaning": "쉬다",
@@ -2513,6 +2529,7 @@
   },
   {
     "id": "v017",
+    "pos": "verb",
     "verb": "住む",
     "reading": "すむ",
     "meaning": "살다",
@@ -2670,6 +2687,7 @@
   },
   {
     "id": "v018",
+    "pos": "verb",
     "verb": "話す",
     "reading": "はなす",
     "meaning": "이야기하다",
@@ -2827,6 +2845,7 @@
   },
   {
     "id": "v019",
+    "pos": "verb",
     "verb": "貸す",
     "reading": "かす",
     "meaning": "빌려주다",
@@ -2984,6 +3003,7 @@
   },
   {
     "id": "v020",
+    "pos": "verb",
     "verb": "出す",
     "reading": "だす",
     "meaning": "내다",
@@ -3141,6 +3161,7 @@
   },
   {
     "id": "v021",
+    "pos": "verb",
     "verb": "作る",
     "reading": "つくる",
     "meaning": "만들다",
@@ -3298,6 +3319,7 @@
   },
   {
     "id": "v022",
+    "pos": "verb",
     "verb": "分かる",
     "reading": "わかる",
     "meaning": "알다, 이해하다",
@@ -3455,6 +3477,7 @@
   },
   {
     "id": "v023",
+    "pos": "verb",
     "verb": "ある",
     "reading": "ある",
     "meaning": "있다 (사물)",
@@ -3612,6 +3635,7 @@
   },
   {
     "id": "v024",
+    "pos": "verb",
     "verb": "終わる",
     "reading": "おわる",
     "meaning": "끝나다",
@@ -3769,6 +3793,7 @@
   },
   {
     "id": "v025",
+    "pos": "verb",
     "verb": "取る",
     "reading": "とる",
     "meaning": "잡다, 집다",
@@ -3926,6 +3951,7 @@
   },
   {
     "id": "v026",
+    "pos": "verb",
     "verb": "知る",
     "reading": "しる",
     "meaning": "알다",
@@ -4083,6 +4109,7 @@
   },
   {
     "id": "v027",
+    "pos": "verb",
     "verb": "遊ぶ",
     "reading": "あそぶ",
     "meaning": "놀다",
@@ -4240,6 +4267,7 @@
   },
   {
     "id": "v028",
+    "pos": "verb",
     "verb": "泳ぐ",
     "reading": "およぐ",
     "meaning": "헤엄치다",
@@ -4397,6 +4425,7 @@
   },
   {
     "id": "v029",
+    "pos": "verb",
     "verb": "使う",
     "reading": "つかう",
     "meaning": "사용하다",
@@ -4554,6 +4583,7 @@
   },
   {
     "id": "v030",
+    "pos": "verb",
     "verb": "吸う",
     "reading": "すう",
     "meaning": "피우다, 들이마시다",
@@ -4711,6 +4741,7 @@
   },
   {
     "id": "v031",
+    "pos": "verb",
     "verb": "食べる",
     "reading": "たべる",
     "meaning": "먹다",
@@ -4868,6 +4899,7 @@
   },
   {
     "id": "v032",
+    "pos": "verb",
     "verb": "見る",
     "reading": "みる",
     "meaning": "보다",
@@ -5025,6 +5057,7 @@
   },
   {
     "id": "v033",
+    "pos": "verb",
     "verb": "起きる",
     "reading": "おきる",
     "meaning": "일어나다",
@@ -5182,6 +5215,7 @@
   },
   {
     "id": "v034",
+    "pos": "verb",
     "verb": "寝る",
     "reading": "ねる",
     "meaning": "자다",
@@ -5339,6 +5373,7 @@
   },
   {
     "id": "v035",
+    "pos": "verb",
     "verb": "出る",
     "reading": "でる",
     "meaning": "나가다",
@@ -5496,6 +5531,7 @@
   },
   {
     "id": "v036",
+    "pos": "verb",
     "verb": "出かける",
     "reading": "でかける",
     "meaning": "외출하다",
@@ -5653,6 +5689,7 @@
   },
   {
     "id": "v037",
+    "pos": "verb",
     "verb": "教える",
     "reading": "おしえる",
     "meaning": "가르치다",
@@ -5810,6 +5847,7 @@
   },
   {
     "id": "v038",
+    "pos": "verb",
     "verb": "覚える",
     "reading": "おぼえる",
     "meaning": "외우다",
@@ -5967,6 +6005,7 @@
   },
   {
     "id": "v039",
+    "pos": "verb",
     "verb": "開ける",
     "reading": "あける",
     "meaning": "열다",
@@ -6124,6 +6163,7 @@
   },
   {
     "id": "v040",
+    "pos": "verb",
     "verb": "閉める",
     "reading": "しめる",
     "meaning": "닫다",
@@ -6281,6 +6321,7 @@
   },
   {
     "id": "v041",
+    "pos": "verb",
     "verb": "着る",
     "reading": "きる",
     "meaning": "입다",
@@ -6438,6 +6479,7 @@
   },
   {
     "id": "v042",
+    "pos": "verb",
     "verb": "忘れる",
     "reading": "わすれる",
     "meaning": "잊다",
@@ -6595,6 +6637,7 @@
   },
   {
     "id": "v043",
+    "pos": "verb",
     "verb": "いる",
     "reading": "いる",
     "meaning": "있다 (사람·동물)",
@@ -6752,6 +6795,7 @@
   },
   {
     "id": "v044",
+    "pos": "verb",
     "verb": "借りる",
     "reading": "かりる",
     "meaning": "빌리다",
@@ -6909,6 +6953,7 @@
   },
   {
     "id": "v045",
+    "pos": "verb",
     "verb": "浴びる",
     "reading": "あびる",
     "meaning": "(샤워를) 하다",
@@ -7066,6 +7111,7 @@
   },
   {
     "id": "v046",
+    "pos": "verb",
     "verb": "降りる",
     "reading": "おりる",
     "meaning": "내리다",
@@ -7223,6 +7269,7 @@
   },
   {
     "id": "v047",
+    "pos": "verb",
     "verb": "疲れる",
     "reading": "つかれる",
     "meaning": "지치다",
@@ -7380,6 +7427,7 @@
   },
   {
     "id": "v048",
+    "pos": "verb",
     "verb": "見せる",
     "reading": "みせる",
     "meaning": "보여주다",
@@ -7537,6 +7585,7 @@
   },
   {
     "id": "v049",
+    "pos": "verb",
     "verb": "する",
     "reading": "する",
     "meaning": "하다",
@@ -7694,6 +7743,7 @@
   },
   {
     "id": "v050",
+    "pos": "verb",
     "verb": "来る",
     "reading": "くる",
     "meaning": "오다",
@@ -7851,6 +7901,7 @@
   },
   {
     "id": "v051",
+    "pos": "verb",
     "verb": "思う",
     "reading": "おもう",
     "meaning": "생각하다",
@@ -8008,6 +8059,7 @@
   },
   {
     "id": "v052",
+    "pos": "verb",
     "verb": "送る",
     "reading": "おくる",
     "meaning": "보내다",
@@ -8165,6 +8217,7 @@
   },
   {
     "id": "v053",
+    "pos": "verb",
     "verb": "運ぶ",
     "reading": "はこぶ",
     "meaning": "나르다",
@@ -8322,6 +8375,7 @@
   },
   {
     "id": "v054",
+    "pos": "verb",
     "verb": "選ぶ",
     "reading": "えらぶ",
     "meaning": "고르다",
@@ -8479,6 +8533,7 @@
   },
   {
     "id": "v055",
+    "pos": "verb",
     "verb": "決まる",
     "reading": "きまる",
     "meaning": "정해지다",
@@ -8636,6 +8691,7 @@
   },
   {
     "id": "v056",
+    "pos": "verb",
     "verb": "頑張る",
     "reading": "がんばる",
     "meaning": "힘내다",
@@ -8793,6 +8849,7 @@
   },
   {
     "id": "v057",
+    "pos": "verb",
     "verb": "怒る",
     "reading": "おこる",
     "meaning": "화내다",
@@ -8950,6 +9007,7 @@
   },
   {
     "id": "v058",
+    "pos": "verb",
     "verb": "困る",
     "reading": "こまる",
     "meaning": "곤란하다",
@@ -9107,6 +9165,7 @@
   },
   {
     "id": "v059",
+    "pos": "verb",
     "verb": "戻る",
     "reading": "もどる",
     "meaning": "되돌아오다",
@@ -9264,6 +9323,7 @@
   },
   {
     "id": "v060",
+    "pos": "verb",
     "verb": "謝る",
     "reading": "あやまる",
     "meaning": "사과하다",
@@ -9421,6 +9481,7 @@
   },
   {
     "id": "v061",
+    "pos": "verb",
     "verb": "払う",
     "reading": "はらう",
     "meaning": "지불하다",
@@ -9578,6 +9639,7 @@
   },
   {
     "id": "v062",
+    "pos": "verb",
     "verb": "笑う",
     "reading": "わらう",
     "meaning": "웃다",
@@ -9735,6 +9797,7 @@
   },
   {
     "id": "v063",
+    "pos": "verb",
     "verb": "迷う",
     "reading": "まよう",
     "meaning": "헤매다, 망설이다",
@@ -9892,6 +9955,7 @@
   },
   {
     "id": "v064",
+    "pos": "verb",
     "verb": "間に合う",
     "reading": "まにあう",
     "meaning": "시간에 맞추다",
@@ -10049,6 +10113,7 @@
   },
   {
     "id": "v065",
+    "pos": "verb",
     "verb": "手伝う",
     "reading": "てつだう",
     "meaning": "돕다",
@@ -10206,6 +10271,7 @@
   },
   {
     "id": "v066",
+    "pos": "verb",
     "verb": "気づく",
     "reading": "きづく",
     "meaning": "알아차리다",
@@ -10363,6 +10429,7 @@
   },
   {
     "id": "v067",
+    "pos": "verb",
     "verb": "届く",
     "reading": "とどく",
     "meaning": "닿다, 도착하다",
@@ -10520,6 +10587,7 @@
   },
   {
     "id": "v068",
+    "pos": "verb",
     "verb": "驚く",
     "reading": "おどろく",
     "meaning": "놀라다",
@@ -10677,6 +10745,7 @@
   },
   {
     "id": "v069",
+    "pos": "verb",
     "verb": "動く",
     "reading": "うごく",
     "meaning": "움직이다",
@@ -10834,6 +10903,7 @@
   },
   {
     "id": "v070",
+    "pos": "verb",
     "verb": "置く",
     "reading": "おく",
     "meaning": "두다",
@@ -10991,6 +11061,7 @@
   },
   {
     "id": "v071",
+    "pos": "verb",
     "verb": "探す",
     "reading": "さがす",
     "meaning": "찾다",
@@ -11148,6 +11219,7 @@
   },
   {
     "id": "v072",
+    "pos": "verb",
     "verb": "渡す",
     "reading": "わたす",
     "meaning": "건네다",
@@ -11305,6 +11377,7 @@
   },
   {
     "id": "v073",
+    "pos": "verb",
     "verb": "返す",
     "reading": "かえす",
     "meaning": "돌려주다",
@@ -11462,6 +11535,7 @@
   },
   {
     "id": "v074",
+    "pos": "verb",
     "verb": "落とす",
     "reading": "おとす",
     "meaning": "떨어뜨리다",
@@ -11619,6 +11693,7 @@
   },
   {
     "id": "v075",
+    "pos": "verb",
     "verb": "残す",
     "reading": "のこす",
     "meaning": "남기다",
@@ -11776,6 +11851,7 @@
   },
   {
     "id": "v076",
+    "pos": "verb",
     "verb": "守る",
     "reading": "まもる",
     "meaning": "지키다",
@@ -11933,6 +12009,7 @@
   },
   {
     "id": "v077",
+    "pos": "verb",
     "verb": "頼む",
     "reading": "たのむ",
     "meaning": "부탁하다",
@@ -12090,6 +12167,7 @@
   },
   {
     "id": "v078",
+    "pos": "verb",
     "verb": "包む",
     "reading": "つつむ",
     "meaning": "싸다, 포장하다",
@@ -12247,6 +12325,7 @@
   },
   {
     "id": "v079",
+    "pos": "verb",
     "verb": "続く",
     "reading": "つづく",
     "meaning": "계속되다",
@@ -12404,6 +12483,7 @@
   },
   {
     "id": "v080",
+    "pos": "verb",
     "verb": "違う",
     "reading": "ちがう",
     "meaning": "다르다",
@@ -12561,6 +12641,7 @@
   },
   {
     "id": "v081",
+    "pos": "verb",
     "verb": "決める",
     "reading": "きめる",
     "meaning": "정하다",
@@ -12718,6 +12799,7 @@
   },
   {
     "id": "v082",
+    "pos": "verb",
     "verb": "調べる",
     "reading": "しらべる",
     "meaning": "조사하다",
@@ -12875,6 +12957,7 @@
   },
   {
     "id": "v083",
+    "pos": "verb",
     "verb": "考える",
     "reading": "かんがえる",
     "meaning": "생각하다",
@@ -13032,6 +13115,7 @@
   },
   {
     "id": "v084",
+    "pos": "verb",
     "verb": "伝える",
     "reading": "つたえる",
     "meaning": "전하다",
@@ -13189,6 +13273,7 @@
   },
   {
     "id": "v085",
+    "pos": "verb",
     "verb": "答える",
     "reading": "こたえる",
     "meaning": "대답하다",
@@ -13346,6 +13431,7 @@
   },
   {
     "id": "v086",
+    "pos": "verb",
     "verb": "比べる",
     "reading": "くらべる",
     "meaning": "비교하다",
@@ -13503,6 +13589,7 @@
   },
   {
     "id": "v087",
+    "pos": "verb",
     "verb": "受ける",
     "reading": "うける",
     "meaning": "받다",
@@ -13660,6 +13747,7 @@
   },
   {
     "id": "v088",
+    "pos": "verb",
     "verb": "片付ける",
     "reading": "かたづける",
     "meaning": "정리하다",
@@ -13817,6 +13905,7 @@
   },
   {
     "id": "v089",
+    "pos": "verb",
     "verb": "続ける",
     "reading": "つづける",
     "meaning": "계속하다",
@@ -13974,6 +14063,7 @@
   },
   {
     "id": "v090",
+    "pos": "verb",
     "verb": "慣れる",
     "reading": "なれる",
     "meaning": "익숙해지다",
@@ -14131,6 +14221,7 @@
   },
   {
     "id": "v091",
+    "pos": "verb",
     "verb": "遅れる",
     "reading": "おくれる",
     "meaning": "늦다",
@@ -14288,6 +14379,7 @@
   },
   {
     "id": "v092",
+    "pos": "verb",
     "verb": "間違える",
     "reading": "まちがえる",
     "meaning": "틀리다",
@@ -14445,6 +14537,7 @@
   },
   {
     "id": "v093",
+    "pos": "verb",
     "verb": "集める",
     "reading": "あつめる",
     "meaning": "모으다",
@@ -14602,6 +14695,7 @@
   },
   {
     "id": "v094",
+    "pos": "verb",
     "verb": "届ける",
     "reading": "とどける",
     "meaning": "전달하다",
@@ -14759,6 +14853,7 @@
   },
   {
     "id": "v095",
+    "pos": "verb",
     "verb": "生きる",
     "reading": "いきる",
     "meaning": "살다",
@@ -14916,6 +15011,7 @@
   },
   {
     "id": "v096",
+    "pos": "verb",
     "verb": "信じる",
     "reading": "しんじる",
     "meaning": "믿다",
@@ -15073,6 +15169,7 @@
   },
   {
     "id": "v097",
+    "pos": "verb",
     "verb": "足りる",
     "reading": "たりる",
     "meaning": "충분하다",
@@ -15230,6 +15327,7 @@
   },
   {
     "id": "v098",
+    "pos": "verb",
     "verb": "迎える",
     "reading": "むかえる",
     "meaning": "맞이하다",
@@ -15387,6 +15485,7 @@
   },
   {
     "id": "v099",
+    "pos": "verb",
     "verb": "辞める",
     "reading": "やめる",
     "meaning": "그만두다",
@@ -15544,6 +15643,7 @@
   },
   {
     "id": "v100",
+    "pos": "verb",
     "verb": "心配する",
     "reading": "しんぱいする",
     "meaning": "걱정하다",
@@ -15694,6 +15794,4926 @@
         "surface": "心配しなきゃ",
         "reading": "しんぱいしなきゃ",
         "label": "축약 なきゃ",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a001",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "大きい",
+    "reading": "おおきい",
+    "meaning": "크다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "大きい",
+        "reading": "おおきい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "大きいです",
+        "reading": "おおきいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "大きかった",
+        "reading": "おおきかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "大きくない",
+        "reading": "おおきくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "大きくなかった",
+        "reading": "おおきくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "大きくて",
+        "reading": "おおきくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "大きく",
+        "reading": "おおきく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "大きければ",
+        "reading": "おおきければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "大きそう",
+        "reading": "おおきそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "大きすぎる",
+        "reading": "おおきすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a002",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "小さい",
+    "reading": "ちいさい",
+    "meaning": "작다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "小さい",
+        "reading": "ちいさい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "小さいです",
+        "reading": "ちいさいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "小さかった",
+        "reading": "ちいさかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "小さくない",
+        "reading": "ちいさくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "小さくなかった",
+        "reading": "ちいさくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "小さくて",
+        "reading": "ちいさくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "小さく",
+        "reading": "ちいさく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "小さければ",
+        "reading": "ちいさければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "小さそう",
+        "reading": "ちいさそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "小さすぎる",
+        "reading": "ちいさすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a003",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "高い",
+    "reading": "たかい",
+    "meaning": "비싸다, 높다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "高い",
+        "reading": "たかい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "高いです",
+        "reading": "たかいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "高かった",
+        "reading": "たかかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "高くない",
+        "reading": "たかくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "高くなかった",
+        "reading": "たかくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "高くて",
+        "reading": "たかくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "高く",
+        "reading": "たかく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "高ければ",
+        "reading": "たかければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "高そう",
+        "reading": "たかそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "高すぎる",
+        "reading": "たかすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a004",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "安い",
+    "reading": "やすい",
+    "meaning": "싸다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "安い",
+        "reading": "やすい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "安いです",
+        "reading": "やすいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "安かった",
+        "reading": "やすかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "安くない",
+        "reading": "やすくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "安くなかった",
+        "reading": "やすくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "安くて",
+        "reading": "やすくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "安く",
+        "reading": "やすく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "安ければ",
+        "reading": "やすければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "安そう",
+        "reading": "やすそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "安すぎる",
+        "reading": "やすすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a005",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "新しい",
+    "reading": "あたらしい",
+    "meaning": "새롭다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "新しい",
+        "reading": "あたらしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "新しいです",
+        "reading": "あたらしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "新しかった",
+        "reading": "あたらしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "新しくない",
+        "reading": "あたらしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "新しくなかった",
+        "reading": "あたらしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "新しくて",
+        "reading": "あたらしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "新しく",
+        "reading": "あたらしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "新しければ",
+        "reading": "あたらしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "新しそう",
+        "reading": "あたらしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "新しすぎる",
+        "reading": "あたらしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a006",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "古い",
+    "reading": "ふるい",
+    "meaning": "오래되다, 낡다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "古い",
+        "reading": "ふるい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "古いです",
+        "reading": "ふるいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "古かった",
+        "reading": "ふるかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "古くない",
+        "reading": "ふるくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "古くなかった",
+        "reading": "ふるくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "古くて",
+        "reading": "ふるくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "古く",
+        "reading": "ふるく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "古ければ",
+        "reading": "ふるければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "古そう",
+        "reading": "ふるそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "古すぎる",
+        "reading": "ふるすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a007",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "暑い",
+    "reading": "あつい",
+    "meaning": "덥다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "暑い",
+        "reading": "あつい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "暑いです",
+        "reading": "あついです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "暑かった",
+        "reading": "あつかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "暑くない",
+        "reading": "あつくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "暑くなかった",
+        "reading": "あつくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "暑くて",
+        "reading": "あつくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "暑く",
+        "reading": "あつく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "暑ければ",
+        "reading": "あつければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "暑そう",
+        "reading": "あつそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "暑すぎる",
+        "reading": "あつすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a008",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "寒い",
+    "reading": "さむい",
+    "meaning": "춥다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "寒い",
+        "reading": "さむい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "寒いです",
+        "reading": "さむいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "寒かった",
+        "reading": "さむかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "寒くない",
+        "reading": "さむくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "寒くなかった",
+        "reading": "さむくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "寒くて",
+        "reading": "さむくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "寒く",
+        "reading": "さむく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "寒ければ",
+        "reading": "さむければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "寒そう",
+        "reading": "さむそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "寒すぎる",
+        "reading": "さむすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a009",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "長い",
+    "reading": "ながい",
+    "meaning": "길다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "長い",
+        "reading": "ながい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "長いです",
+        "reading": "ながいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "長かった",
+        "reading": "ながかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "長くない",
+        "reading": "ながくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "長くなかった",
+        "reading": "ながくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "長くて",
+        "reading": "ながくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "長く",
+        "reading": "ながく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "長ければ",
+        "reading": "ながければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "長そう",
+        "reading": "ながそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "長すぎる",
+        "reading": "ながすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a010",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "短い",
+    "reading": "みじかい",
+    "meaning": "짧다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "短い",
+        "reading": "みじかい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "短いです",
+        "reading": "みじかいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "短かった",
+        "reading": "みじかかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "短くない",
+        "reading": "みじかくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "短くなかった",
+        "reading": "みじかくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "短くて",
+        "reading": "みじかくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "短く",
+        "reading": "みじかく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "短ければ",
+        "reading": "みじかければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "短そう",
+        "reading": "みじかそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "短すぎる",
+        "reading": "みじかすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a011",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "早い",
+    "reading": "はやい",
+    "meaning": "이르다, 빠르다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "早い",
+        "reading": "はやい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "早いです",
+        "reading": "はやいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "早かった",
+        "reading": "はやかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "早くない",
+        "reading": "はやくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "早くなかった",
+        "reading": "はやくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "早くて",
+        "reading": "はやくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "早く",
+        "reading": "はやく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "早ければ",
+        "reading": "はやければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "早そう",
+        "reading": "はやそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "早すぎる",
+        "reading": "はやすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a012",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "遅い",
+    "reading": "おそい",
+    "meaning": "늦다, 느리다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "遅い",
+        "reading": "おそい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "遅いです",
+        "reading": "おそいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "遅かった",
+        "reading": "おそかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "遅くない",
+        "reading": "おそくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "遅くなかった",
+        "reading": "おそくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "遅くて",
+        "reading": "おそくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "遅く",
+        "reading": "おそく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "遅ければ",
+        "reading": "おそければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "遅そう",
+        "reading": "おそそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "遅すぎる",
+        "reading": "おそすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a013",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "多い",
+    "reading": "おおい",
+    "meaning": "많다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "多い",
+        "reading": "おおい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "多いです",
+        "reading": "おおいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "多かった",
+        "reading": "おおかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "多くない",
+        "reading": "おおくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "多くなかった",
+        "reading": "おおくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "多くて",
+        "reading": "おおくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "多く",
+        "reading": "おおく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "多ければ",
+        "reading": "おおければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "多そう",
+        "reading": "おおそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "多すぎる",
+        "reading": "おおすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a014",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "少ない",
+    "reading": "すくない",
+    "meaning": "적다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "少ない",
+        "reading": "すくない",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "少ないです",
+        "reading": "すくないです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "少なかった",
+        "reading": "すくなかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "少なくない",
+        "reading": "すくなくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "少なくなかった",
+        "reading": "すくなくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "少なくて",
+        "reading": "すくなくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "少なく",
+        "reading": "すくなく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "少なければ",
+        "reading": "すくなければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "少なそう",
+        "reading": "すくなそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "少なすぎる",
+        "reading": "すくなすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a015",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "楽しい",
+    "reading": "たのしい",
+    "meaning": "즐겁다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "楽しい",
+        "reading": "たのしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "楽しいです",
+        "reading": "たのしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "楽しかった",
+        "reading": "たのしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "楽しくない",
+        "reading": "たのしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "楽しくなかった",
+        "reading": "たのしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "楽しくて",
+        "reading": "たのしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "楽しく",
+        "reading": "たのしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "楽しければ",
+        "reading": "たのしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "楽しそう",
+        "reading": "たのしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "楽しすぎる",
+        "reading": "たのしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a016",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "難しい",
+    "reading": "むずかしい",
+    "meaning": "어렵다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "難しい",
+        "reading": "むずかしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "難しいです",
+        "reading": "むずかしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "難しかった",
+        "reading": "むずかしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "難しくない",
+        "reading": "むずかしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "難しくなかった",
+        "reading": "むずかしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "難しくて",
+        "reading": "むずかしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "難しく",
+        "reading": "むずかしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "難しければ",
+        "reading": "むずかしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "難しそう",
+        "reading": "むずかしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "難しすぎる",
+        "reading": "むずかしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a017",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "忙しい",
+    "reading": "いそがしい",
+    "meaning": "바쁘다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "忙しい",
+        "reading": "いそがしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "忙しいです",
+        "reading": "いそがしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "忙しかった",
+        "reading": "いそがしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "忙しくない",
+        "reading": "いそがしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "忙しくなかった",
+        "reading": "いそがしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "忙しくて",
+        "reading": "いそがしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "忙しく",
+        "reading": "いそがしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "忙しければ",
+        "reading": "いそがしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "忙しそう",
+        "reading": "いそがしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "忙しすぎる",
+        "reading": "いそがしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a018",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "おいしい",
+    "reading": "おいしい",
+    "meaning": "맛있다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "おいしい",
+        "reading": "おいしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "おいしいです",
+        "reading": "おいしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "おいしかった",
+        "reading": "おいしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "おいしくない",
+        "reading": "おいしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "おいしくなかった",
+        "reading": "おいしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "おいしくて",
+        "reading": "おいしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "おいしく",
+        "reading": "おいしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "おいしければ",
+        "reading": "おいしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "おいしそう",
+        "reading": "おいしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "おいしすぎる",
+        "reading": "おいしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a019",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "痛い",
+    "reading": "いたい",
+    "meaning": "아프다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "痛い",
+        "reading": "いたい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "痛いです",
+        "reading": "いたいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "痛かった",
+        "reading": "いたかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "痛くない",
+        "reading": "いたくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "痛くなかった",
+        "reading": "いたくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "痛くて",
+        "reading": "いたくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "痛く",
+        "reading": "いたく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "痛ければ",
+        "reading": "いたければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "痛そう",
+        "reading": "いたそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "痛すぎる",
+        "reading": "いたすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a020",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "いい",
+    "reading": "いい",
+    "meaning": "좋다",
+    "group": "i-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "いい",
+        "reading": "いい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "いいです",
+        "reading": "いいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "よかった",
+        "reading": "よかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "よくない",
+        "reading": "よくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "よくなかった",
+        "reading": "よくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "よくて",
+        "reading": "よくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "よく",
+        "reading": "よく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "よければ",
+        "reading": "よければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "よさそう",
+        "reading": "よさそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "よすぎる",
+        "reading": "よすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a021",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "好き",
+    "reading": "すき",
+    "meaning": "좋아하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "好きだ",
+        "reading": "すきだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "好きです",
+        "reading": "すきです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "好きだった",
+        "reading": "すきだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "好きじゃない",
+        "reading": "すきじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "好きじゃなかった",
+        "reading": "すきじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "好きで",
+        "reading": "すきで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "好きに",
+        "reading": "すきに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "好きなら",
+        "reading": "すきなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "好きそう",
+        "reading": "すきそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "好きすぎる",
+        "reading": "すきすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a022",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "嫌い",
+    "reading": "きらい",
+    "meaning": "싫어하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "嫌いだ",
+        "reading": "きらいだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "嫌いです",
+        "reading": "きらいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "嫌いだった",
+        "reading": "きらいだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "嫌いじゃない",
+        "reading": "きらいじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "嫌いじゃなかった",
+        "reading": "きらいじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "嫌いで",
+        "reading": "きらいで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "嫌いに",
+        "reading": "きらいに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "嫌いなら",
+        "reading": "きらいなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "嫌いそう",
+        "reading": "きらいそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": false
+      },
+      "sugiru": {
+        "surface": "嫌いすぎる",
+        "reading": "きらいすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a023",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "静か",
+    "reading": "しずか",
+    "meaning": "조용하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "静かだ",
+        "reading": "しずかだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "静かです",
+        "reading": "しずかです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "静かだった",
+        "reading": "しずかだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "静かじゃない",
+        "reading": "しずかじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "静かじゃなかった",
+        "reading": "しずかじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "静かで",
+        "reading": "しずかで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "静かに",
+        "reading": "しずかに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "静かなら",
+        "reading": "しずかなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "静かそう",
+        "reading": "しずかそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "静かすぎる",
+        "reading": "しずかすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a024",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "きれい",
+    "reading": "きれい",
+    "meaning": "예쁘다, 깨끗하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "きれいだ",
+        "reading": "きれいだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "きれいです",
+        "reading": "きれいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "きれいだった",
+        "reading": "きれいだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "きれいじゃない",
+        "reading": "きれいじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "きれいじゃなかった",
+        "reading": "きれいじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "きれいで",
+        "reading": "きれいで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "きれいに",
+        "reading": "きれいに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "きれいなら",
+        "reading": "きれいなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "きれいそう",
+        "reading": "きれいそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "きれいすぎる",
+        "reading": "きれいすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a025",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "元気",
+    "reading": "げんき",
+    "meaning": "건강하다, 활기차다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "元気だ",
+        "reading": "げんきだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "元気です",
+        "reading": "げんきです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "元気だった",
+        "reading": "げんきだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "元気じゃない",
+        "reading": "げんきじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "元気じゃなかった",
+        "reading": "げんきじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "元気で",
+        "reading": "げんきで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "元気に",
+        "reading": "げんきに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "元気なら",
+        "reading": "げんきなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "元気そう",
+        "reading": "げんきそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "元気すぎる",
+        "reading": "げんきすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a026",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "有名",
+    "reading": "ゆうめい",
+    "meaning": "유명하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "有名だ",
+        "reading": "ゆうめいだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "有名です",
+        "reading": "ゆうめいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "有名だった",
+        "reading": "ゆうめいだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "有名じゃない",
+        "reading": "ゆうめいじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "有名じゃなかった",
+        "reading": "ゆうめいじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "有名で",
+        "reading": "ゆうめいで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "有名に",
+        "reading": "ゆうめいに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "有名なら",
+        "reading": "ゆうめいなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "有名そう",
+        "reading": "ゆうめいそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "有名すぎる",
+        "reading": "ゆうめいすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a027",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "便利",
+    "reading": "べんり",
+    "meaning": "편리하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "便利だ",
+        "reading": "べんりだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "便利です",
+        "reading": "べんりです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "便利だった",
+        "reading": "べんりだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "便利じゃない",
+        "reading": "べんりじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "便利じゃなかった",
+        "reading": "べんりじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "便利で",
+        "reading": "べんりで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "便利に",
+        "reading": "べんりに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "便利なら",
+        "reading": "べんりなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "便利そう",
+        "reading": "べんりそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "便利すぎる",
+        "reading": "べんりすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a028",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "大丈夫",
+    "reading": "だいじょうぶ",
+    "meaning": "괜찮다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "大丈夫だ",
+        "reading": "だいじょうぶだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "大丈夫です",
+        "reading": "だいじょうぶです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "大丈夫だった",
+        "reading": "だいじょうぶだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "大丈夫じゃない",
+        "reading": "だいじょうぶじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "大丈夫じゃなかった",
+        "reading": "だいじょうぶじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "大丈夫で",
+        "reading": "だいじょうぶで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "大丈夫に",
+        "reading": "だいじょうぶに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": false
+      },
+      "ba": {
+        "surface": "大丈夫なら",
+        "reading": "だいじょうぶなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "大丈夫そう",
+        "reading": "だいじょうぶそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "大丈夫すぎる",
+        "reading": "だいじょうぶすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a029",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "上手",
+    "reading": "じょうず",
+    "meaning": "잘하다, 능숙하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "上手だ",
+        "reading": "じょうずだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "上手です",
+        "reading": "じょうずです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "上手だった",
+        "reading": "じょうずだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "上手じゃない",
+        "reading": "じょうずじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "上手じゃなかった",
+        "reading": "じょうずじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "上手で",
+        "reading": "じょうずで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "上手に",
+        "reading": "じょうずに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "上手なら",
+        "reading": "じょうずなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "上手そう",
+        "reading": "じょうずそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "上手すぎる",
+        "reading": "じょうずすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a030",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "暇",
+    "reading": "ひま",
+    "meaning": "한가하다",
+    "group": "na-adj",
+    "level": "N5",
+    "forms": {
+      "dictionary": {
+        "surface": "暇だ",
+        "reading": "ひまだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "暇です",
+        "reading": "ひまです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "暇だった",
+        "reading": "ひまだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "暇じゃない",
+        "reading": "ひまじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "暇じゃなかった",
+        "reading": "ひまじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "暇で",
+        "reading": "ひまで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "暇に",
+        "reading": "ひまに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "暇なら",
+        "reading": "ひまなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "暇そう",
+        "reading": "ひまそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "暇すぎる",
+        "reading": "ひますぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a031",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "危ない",
+    "reading": "あぶない",
+    "meaning": "위험하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "危ない",
+        "reading": "あぶない",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "危ないです",
+        "reading": "あぶないです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "危なかった",
+        "reading": "あぶなかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "危なくない",
+        "reading": "あぶなくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "危なくなかった",
+        "reading": "あぶなくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "危なくて",
+        "reading": "あぶなくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "危なく",
+        "reading": "あぶなく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "危なければ",
+        "reading": "あぶなければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "危なそう",
+        "reading": "あぶなそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "危なすぎる",
+        "reading": "あぶなすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a032",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "厳しい",
+    "reading": "きびしい",
+    "meaning": "엄하다, 힘들다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "厳しい",
+        "reading": "きびしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "厳しいです",
+        "reading": "きびしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "厳しかった",
+        "reading": "きびしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "厳しくない",
+        "reading": "きびしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "厳しくなかった",
+        "reading": "きびしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "厳しくて",
+        "reading": "きびしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "厳しく",
+        "reading": "きびしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "厳しければ",
+        "reading": "きびしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "厳しそう",
+        "reading": "きびしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "厳しすぎる",
+        "reading": "きびしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a033",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "恥ずかしい",
+    "reading": "はずかしい",
+    "meaning": "부끄럽다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "恥ずかしい",
+        "reading": "はずかしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "恥ずかしいです",
+        "reading": "はずかしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "恥ずかしかった",
+        "reading": "はずかしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "恥ずかしくない",
+        "reading": "はずかしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "恥ずかしくなかった",
+        "reading": "はずかしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "恥ずかしくて",
+        "reading": "はずかしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "恥ずかしく",
+        "reading": "はずかしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "恥ずかしければ",
+        "reading": "はずかしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "恥ずかしそう",
+        "reading": "はずかしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "恥ずかしすぎる",
+        "reading": "はずかしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a034",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "寂しい",
+    "reading": "さびしい",
+    "meaning": "외롭다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "寂しい",
+        "reading": "さびしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "寂しいです",
+        "reading": "さびしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "寂しかった",
+        "reading": "さびしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "寂しくない",
+        "reading": "さびしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "寂しくなかった",
+        "reading": "さびしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "寂しくて",
+        "reading": "さびしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "寂しく",
+        "reading": "さびしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "寂しければ",
+        "reading": "さびしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "寂しそう",
+        "reading": "さびしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "寂しすぎる",
+        "reading": "さびしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a035",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "怖い",
+    "reading": "こわい",
+    "meaning": "무섭다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "怖い",
+        "reading": "こわい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "怖いです",
+        "reading": "こわいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "怖かった",
+        "reading": "こわかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "怖くない",
+        "reading": "こわくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "怖くなかった",
+        "reading": "こわくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "怖くて",
+        "reading": "こわくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "怖く",
+        "reading": "こわく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "怖ければ",
+        "reading": "こわければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "怖そう",
+        "reading": "こわそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "怖すぎる",
+        "reading": "こわすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a036",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "優しい",
+    "reading": "やさしい",
+    "meaning": "상냥하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "優しい",
+        "reading": "やさしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "優しいです",
+        "reading": "やさしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "優しかった",
+        "reading": "やさしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "優しくない",
+        "reading": "やさしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "優しくなかった",
+        "reading": "やさしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "優しくて",
+        "reading": "やさしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "優しく",
+        "reading": "やさしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "優しければ",
+        "reading": "やさしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "優しそう",
+        "reading": "やさしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "優しすぎる",
+        "reading": "やさしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a037",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "珍しい",
+    "reading": "めずらしい",
+    "meaning": "드물다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "珍しい",
+        "reading": "めずらしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "珍しいです",
+        "reading": "めずらしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "珍しかった",
+        "reading": "めずらしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "珍しくない",
+        "reading": "めずらしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "珍しくなかった",
+        "reading": "めずらしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "珍しくて",
+        "reading": "めずらしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "珍しく",
+        "reading": "めずらしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "珍しければ",
+        "reading": "めずらしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "珍しそう",
+        "reading": "めずらしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "珍しすぎる",
+        "reading": "めずらしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a038",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "詳しい",
+    "reading": "くわしい",
+    "meaning": "자세하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "詳しい",
+        "reading": "くわしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "詳しいです",
+        "reading": "くわしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "詳しかった",
+        "reading": "くわしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "詳しくない",
+        "reading": "くわしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "詳しくなかった",
+        "reading": "くわしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "詳しくて",
+        "reading": "くわしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "詳しく",
+        "reading": "くわしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "詳しければ",
+        "reading": "くわしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "詳しそう",
+        "reading": "くわしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "詳しすぎる",
+        "reading": "くわしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a039",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "苦しい",
+    "reading": "くるしい",
+    "meaning": "괴롭다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "苦しい",
+        "reading": "くるしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "苦しいです",
+        "reading": "くるしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "苦しかった",
+        "reading": "くるしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "苦しくない",
+        "reading": "くるしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "苦しくなかった",
+        "reading": "くるしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "苦しくて",
+        "reading": "くるしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "苦しく",
+        "reading": "くるしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "苦しければ",
+        "reading": "くるしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "苦しそう",
+        "reading": "くるしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "苦しすぎる",
+        "reading": "くるしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a040",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "悔しい",
+    "reading": "くやしい",
+    "meaning": "분하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "悔しい",
+        "reading": "くやしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "悔しいです",
+        "reading": "くやしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "悔しかった",
+        "reading": "くやしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "悔しくない",
+        "reading": "くやしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "悔しくなかった",
+        "reading": "くやしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "悔しくて",
+        "reading": "くやしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "悔しく",
+        "reading": "くやしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "悔しければ",
+        "reading": "くやしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "悔しそう",
+        "reading": "くやしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "悔しすぎる",
+        "reading": "くやしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a041",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "懐かしい",
+    "reading": "なつかしい",
+    "meaning": "그립다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "懐かしい",
+        "reading": "なつかしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "懐かしいです",
+        "reading": "なつかしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "懐かしかった",
+        "reading": "なつかしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "懐かしくない",
+        "reading": "なつかしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "懐かしくなかった",
+        "reading": "なつかしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "懐かしくて",
+        "reading": "なつかしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "懐かしく",
+        "reading": "なつかしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "懐かしければ",
+        "reading": "なつかしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "懐かしそう",
+        "reading": "なつかしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "懐かしすぎる",
+        "reading": "なつかしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a042",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "細かい",
+    "reading": "こまかい",
+    "meaning": "잘다, 세세하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "細かい",
+        "reading": "こまかい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "細かいです",
+        "reading": "こまかいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "細かかった",
+        "reading": "こまかかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "細かくない",
+        "reading": "こまかくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "細かくなかった",
+        "reading": "こまかくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "細かくて",
+        "reading": "こまかくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "細かく",
+        "reading": "こまかく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "細かければ",
+        "reading": "こまかければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "細かそう",
+        "reading": "こまかそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "細かすぎる",
+        "reading": "こまかすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a043",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "正しい",
+    "reading": "ただしい",
+    "meaning": "옳다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "正しい",
+        "reading": "ただしい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "正しいです",
+        "reading": "ただしいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "正しかった",
+        "reading": "ただしかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "正しくない",
+        "reading": "ただしくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "正しくなかった",
+        "reading": "ただしくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "正しくて",
+        "reading": "ただしくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "正しく",
+        "reading": "ただしく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "正しければ",
+        "reading": "ただしければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "正しそう",
+        "reading": "ただしそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "正しすぎる",
+        "reading": "ただしすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a044",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "深い",
+    "reading": "ふかい",
+    "meaning": "깊다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "深い",
+        "reading": "ふかい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "深いです",
+        "reading": "ふかいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "深かった",
+        "reading": "ふかかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "深くない",
+        "reading": "ふかくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "深くなかった",
+        "reading": "ふかくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "深くて",
+        "reading": "ふかくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "深く",
+        "reading": "ふかく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "深ければ",
+        "reading": "ふかければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "深そう",
+        "reading": "ふかそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "深すぎる",
+        "reading": "ふかすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a045",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "弱い",
+    "reading": "よわい",
+    "meaning": "약하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "弱い",
+        "reading": "よわい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "弱いです",
+        "reading": "よわいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "弱かった",
+        "reading": "よわかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "弱くない",
+        "reading": "よわくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "弱くなかった",
+        "reading": "よわくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "弱くて",
+        "reading": "よわくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "弱く",
+        "reading": "よわく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "弱ければ",
+        "reading": "よわければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "弱そう",
+        "reading": "よわそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "弱すぎる",
+        "reading": "よわすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a046",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "強い",
+    "reading": "つよい",
+    "meaning": "강하다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "強い",
+        "reading": "つよい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "強いです",
+        "reading": "つよいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "強かった",
+        "reading": "つよかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "強くない",
+        "reading": "つよくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "強くなかった",
+        "reading": "つよくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "強くて",
+        "reading": "つよくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "強く",
+        "reading": "つよく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "強ければ",
+        "reading": "つよければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "強そう",
+        "reading": "つよそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "強すぎる",
+        "reading": "つよすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a047",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "眠い",
+    "reading": "ねむい",
+    "meaning": "졸리다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "眠い",
+        "reading": "ねむい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "眠いです",
+        "reading": "ねむいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "眠かった",
+        "reading": "ねむかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "眠くない",
+        "reading": "ねむくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "眠くなかった",
+        "reading": "ねむくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "眠くて",
+        "reading": "ねむくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "眠く",
+        "reading": "ねむく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "眠ければ",
+        "reading": "ねむければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "眠そう",
+        "reading": "ねむそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "眠すぎる",
+        "reading": "ねむすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a048",
+    "pos": "adj",
+    "kind": "i",
+    "verb": "うるさい",
+    "reading": "うるさい",
+    "meaning": "시끄럽다",
+    "group": "i-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "うるさい",
+        "reading": "うるさい",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "うるさいです",
+        "reading": "うるさいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "うるさかった",
+        "reading": "うるさかった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "うるさくない",
+        "reading": "うるさくない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "うるさくなかった",
+        "reading": "うるさくなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "うるさくて",
+        "reading": "うるさくて",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "うるさく",
+        "reading": "うるさく",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "うるさければ",
+        "reading": "うるさければ",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "うるさそう",
+        "reading": "うるさそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "うるさすぎる",
+        "reading": "うるさすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a049",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "大切",
+    "reading": "たいせつ",
+    "meaning": "소중하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "大切だ",
+        "reading": "たいせつだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "大切です",
+        "reading": "たいせつです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "大切だった",
+        "reading": "たいせつだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "大切じゃない",
+        "reading": "たいせつじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "大切じゃなかった",
+        "reading": "たいせつじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "大切で",
+        "reading": "たいせつで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "大切に",
+        "reading": "たいせつに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "大切なら",
+        "reading": "たいせつなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "大切そう",
+        "reading": "たいせつそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "大切すぎる",
+        "reading": "たいせつすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a050",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "必要",
+    "reading": "ひつよう",
+    "meaning": "필요하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "必要だ",
+        "reading": "ひつようだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "必要です",
+        "reading": "ひつようです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "必要だった",
+        "reading": "ひつようだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "必要じゃない",
+        "reading": "ひつようじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "必要じゃなかった",
+        "reading": "ひつようじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "必要で",
+        "reading": "ひつようで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "必要に",
+        "reading": "ひつように",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "必要なら",
+        "reading": "ひつようなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "必要そう",
+        "reading": "ひつようそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": false
+      },
+      "sugiru": {
+        "surface": "必要すぎる",
+        "reading": "ひつようすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a051",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "簡単",
+    "reading": "かんたん",
+    "meaning": "간단하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "簡単だ",
+        "reading": "かんたんだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "簡単です",
+        "reading": "かんたんです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "簡単だった",
+        "reading": "かんたんだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "簡単じゃない",
+        "reading": "かんたんじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "簡単じゃなかった",
+        "reading": "かんたんじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "簡単で",
+        "reading": "かんたんで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "簡単に",
+        "reading": "かんたんに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "簡単なら",
+        "reading": "かんたんなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "簡単そう",
+        "reading": "かんたんそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "簡単すぎる",
+        "reading": "かんたんすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a052",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "複雑",
+    "reading": "ふくざつ",
+    "meaning": "복잡하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "複雑だ",
+        "reading": "ふくざつだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "複雑です",
+        "reading": "ふくざつです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "複雑だった",
+        "reading": "ふくざつだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "複雑じゃない",
+        "reading": "ふくざつじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "複雑じゃなかった",
+        "reading": "ふくざつじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "複雑で",
+        "reading": "ふくざつで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "複雑に",
+        "reading": "ふくざつに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "複雑なら",
+        "reading": "ふくざつなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "複雑そう",
+        "reading": "ふくざつそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "複雑すぎる",
+        "reading": "ふくざつすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a053",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "不安",
+    "reading": "ふあん",
+    "meaning": "불안하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "不安だ",
+        "reading": "ふあんだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "不安です",
+        "reading": "ふあんです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "不安だった",
+        "reading": "ふあんだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "不安じゃない",
+        "reading": "ふあんじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "不安じゃなかった",
+        "reading": "ふあんじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "不安で",
+        "reading": "ふあんで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "不安に",
+        "reading": "ふあんに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "不安なら",
+        "reading": "ふあんなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "不安そう",
+        "reading": "ふあんそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "不安すぎる",
+        "reading": "ふあんすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a054",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "残念",
+    "reading": "ざんねん",
+    "meaning": "아쉽다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "残念だ",
+        "reading": "ざんねんだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "残念です",
+        "reading": "ざんねんです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "残念だった",
+        "reading": "ざんねんだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "残念じゃない",
+        "reading": "ざんねんじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "残念じゃなかった",
+        "reading": "ざんねんじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "残念で",
+        "reading": "ざんねんで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "残念に",
+        "reading": "ざんねんに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "残念なら",
+        "reading": "ざんねんなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "残念そう",
+        "reading": "ざんねんそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "残念すぎる",
+        "reading": "ざんねんすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a055",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "自由",
+    "reading": "じゆう",
+    "meaning": "자유롭다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "自由だ",
+        "reading": "じゆうだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "自由です",
+        "reading": "じゆうです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "自由だった",
+        "reading": "じゆうだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "自由じゃない",
+        "reading": "じゆうじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "自由じゃなかった",
+        "reading": "じゆうじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "自由で",
+        "reading": "じゆうで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "自由に",
+        "reading": "じゆうに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "自由なら",
+        "reading": "じゆうなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "自由そう",
+        "reading": "じゆうそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "自由すぎる",
+        "reading": "じゆうすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a056",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "丁寧",
+    "reading": "ていねい",
+    "meaning": "정중하다, 꼼꼼하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "丁寧だ",
+        "reading": "ていねいだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "丁寧です",
+        "reading": "ていねいです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "丁寧だった",
+        "reading": "ていねいだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "丁寧じゃない",
+        "reading": "ていねいじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "丁寧じゃなかった",
+        "reading": "ていねいじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "丁寧で",
+        "reading": "ていねいで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "丁寧に",
+        "reading": "ていねいに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "丁寧なら",
+        "reading": "ていねいなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "丁寧そう",
+        "reading": "ていねいそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "丁寧すぎる",
+        "reading": "ていねいすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a057",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "真面目",
+    "reading": "まじめ",
+    "meaning": "성실하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "真面目だ",
+        "reading": "まじめだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "真面目です",
+        "reading": "まじめです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "真面目だった",
+        "reading": "まじめだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "真面目じゃない",
+        "reading": "まじめじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "真面目じゃなかった",
+        "reading": "まじめじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "真面目で",
+        "reading": "まじめで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "真面目に",
+        "reading": "まじめに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "真面目なら",
+        "reading": "まじめなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "真面目そう",
+        "reading": "まじめそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "真面目すぎる",
+        "reading": "まじめすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a058",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "素敵",
+    "reading": "すてき",
+    "meaning": "멋지다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "素敵だ",
+        "reading": "すてきだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "素敵です",
+        "reading": "すてきです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "素敵だった",
+        "reading": "すてきだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "素敵じゃない",
+        "reading": "すてきじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "素敵じゃなかった",
+        "reading": "すてきじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "素敵で",
+        "reading": "すてきで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "素敵に",
+        "reading": "すてきに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "素敵なら",
+        "reading": "すてきなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "素敵そう",
+        "reading": "すてきそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "素敵すぎる",
+        "reading": "すてきすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a059",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "特別",
+    "reading": "とくべつ",
+    "meaning": "특별하다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "特別だ",
+        "reading": "とくべつだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "特別です",
+        "reading": "とくべつです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "特別だった",
+        "reading": "とくべつだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "特別じゃない",
+        "reading": "とくべつじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "特別じゃなかった",
+        "reading": "とくべつじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "特別で",
+        "reading": "とくべつで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "特別に",
+        "reading": "とくべつに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "特別なら",
+        "reading": "とくべつなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "特別そう",
+        "reading": "とくべつそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "特別すぎる",
+        "reading": "とくべつすぎる",
+        "label": "과도 すぎる",
+        "level": "N3",
+        "natural": true
+      }
+    }
+  },
+  {
+    "id": "a060",
+    "pos": "adj",
+    "kind": "na",
+    "verb": "無理",
+    "reading": "むり",
+    "meaning": "무리다",
+    "group": "na-adj",
+    "level": "N3",
+    "forms": {
+      "dictionary": {
+        "surface": "無理だ",
+        "reading": "むりだ",
+        "label": "사전형",
+        "level": "N5",
+        "natural": true
+      },
+      "polite": {
+        "surface": "無理です",
+        "reading": "むりです",
+        "label": "정중형",
+        "level": "N5",
+        "natural": true
+      },
+      "past": {
+        "surface": "無理だった",
+        "reading": "むりだった",
+        "label": "과거",
+        "level": "N5",
+        "natural": true
+      },
+      "negative": {
+        "surface": "無理じゃない",
+        "reading": "むりじゃない",
+        "label": "부정",
+        "level": "N5",
+        "natural": true
+      },
+      "past_negative": {
+        "surface": "無理じゃなかった",
+        "reading": "むりじゃなかった",
+        "label": "과거부정",
+        "level": "N5",
+        "natural": true
+      },
+      "te": {
+        "surface": "無理で",
+        "reading": "むりで",
+        "label": "て형",
+        "level": "N5",
+        "natural": true
+      },
+      "adverb": {
+        "surface": "無理に",
+        "reading": "むりに",
+        "label": "부사형",
+        "level": "N5",
+        "natural": true
+      },
+      "ba": {
+        "surface": "無理なら",
+        "reading": "むりなら",
+        "label": "조건",
+        "level": "N3",
+        "natural": true
+      },
+      "sou": {
+        "surface": "無理そう",
+        "reading": "むりそう",
+        "label": "추측 そう",
+        "level": "N3",
+        "natural": true
+      },
+      "sugiru": {
+        "surface": "無理すぎる",
+        "reading": "むりすぎる",
+        "label": "과도 すぎる",
         "level": "N3",
         "natural": true
       }

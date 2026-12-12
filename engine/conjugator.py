@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from adjectives import ADJ_MEANINGS, ADJ_UNNATURAL, ADJECTIVES
 from verbs import MEANINGS, UNNATURAL, VERBS
 
 # 5단동사 어미별 행: あ·い·う·え·お단
@@ -42,6 +43,43 @@ FORMS = [
     ("toku", "축약 とく", "N3"),
     ("nakya", "축약 なきゃ", "N3"),
 ]
+
+
+# 형용사 활용형 (키, 한국어 이름, 레벨)
+ADJ_FORMS = [
+    ("dictionary", "사전형", "N5"),
+    ("polite", "정중형", "N5"),
+    ("past", "과거", "N5"),
+    ("negative", "부정", "N5"),
+    ("past_negative", "과거부정", "N5"),
+    ("te", "て형", "N5"),
+    ("adverb", "부사형", "N5"),
+    ("ba", "조건", "N3"),
+    ("sou", "추측 そう", "N3"),
+    ("sugiru", "과도 すぎる", "N3"),
+]
+
+
+def conjugate_adj(word: str, kind: str) -> dict[str, str]:
+    """형용사 활용. 표기와 읽기에 각각 적용한다 (끝부분만 바뀌므로)."""
+    if kind == "i":
+        base = word[:-1]
+        # いい는 활용할 때 よ로 바뀐다: よかった, よくない, よさそう …
+        st = base[:-1] + "よ" if word.endswith("いい") and len(word) == 2 else base
+        return {
+            "dictionary": word, "polite": word + "です",
+            "past": st + "かった", "negative": st + "くない", "past_negative": st + "くなかった",
+            "te": st + "くて", "adverb": st + "く", "ba": st + "ければ",
+            "sou": st + ("さそう" if word == "いい" else "そう"), "sugiru": st + "すぎる",
+        }
+    if kind == "na":
+        return {
+            "dictionary": word + "だ", "polite": word + "です",
+            "past": word + "だった", "negative": word + "じゃない", "past_negative": word + "じゃなかった",
+            "te": word + "で", "adverb": word + "に", "ba": word + "なら",
+            "sou": word + "そう", "sugiru": word + "すぎる",
+        }
+    raise ValueError(f"알 수 없는 형용사 종류: {kind}")
 
 
 def _row(word: str, col: int) -> str:
@@ -143,12 +181,14 @@ def conjugate(surface: str, reading: str, group: str) -> dict[str, dict[str, str
 
 
 def build_all() -> list[dict]:
+    """동사(v001~)와 형용사(a001~)를 한 목록으로. 이후 파이프라인은 둘을 같은 방식으로 다룬다."""
     out = []
     for i, (surface, reading, group, level) in enumerate(VERBS, start=1):
         conj = conjugate(surface, reading, group)
         skip = UNNATURAL.get(surface, set())
         out.append({
             "id": f"v{i:03d}",  # 음성 파일 이름 등에 쓰는 고정 ID
+            "pos": "verb",
             "verb": surface,
             "reading": reading,
             "meaning": MEANINGS[surface],
@@ -160,6 +200,24 @@ def build_all() -> list[dict]:
                 for key, label, form_level in FORMS
             },
         })
+    for i, (surface, reading, kind, level) in enumerate(ADJECTIVES, start=1):
+        s_forms, r_forms = conjugate_adj(surface, kind), conjugate_adj(reading, kind)
+        skip = ADJ_UNNATURAL.get(surface, set())
+        out.append({
+            "id": f"a{i:03d}",
+            "pos": "adj",
+            "kind": kind,
+            "verb": surface,  # 화면·파이프라인이 공통으로 쓰는 표제어 필드
+            "reading": reading,
+            "meaning": ADJ_MEANINGS[surface],
+            "group": f"{kind}-adj",
+            "level": level,
+            "forms": {
+                key: {"surface": s_forms[key], "reading": r_forms[key], "label": label,
+                      "level": form_level, "natural": key not in skip}
+                for key, label, form_level in ADJ_FORMS
+            },
+        })
     return out
 
 
@@ -168,4 +226,5 @@ if __name__ == "__main__":
     path = Path(__file__).resolve().parent.parent / "data" / "conjugations.json"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     total = sum(len(v["forms"]) for v in data)
-    print(f"동사 {len(data)}개, 활용형 {total}개 → data/{path.name}")
+    n_adj = sum(1 for v in data if v["pos"] == "adj")
+    print(f"동사 {len(data) - n_adj}개 + 형용사 {n_adj}개, 활용형 {total}개 → data/{path.name}")

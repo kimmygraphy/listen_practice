@@ -182,11 +182,15 @@ const GROUPS = [
   ["potential", "passive", "causative", "causative_passive"],
   ["negative", "past_negative", "nakya", "prohibitive"],
   ["dictionary", "masu", "mashou", "tai", "volitional", "imperative", "ba"],
+  // 형용사
+  ["negative", "past_negative", "te", "adverb"],
+  ["dictionary", "polite", "past", "sou", "sugiru", "ba"],
 ];
+const POS_LABEL = { all: "전체", verb: "동사", adj: "형용사" };
 
 const state = {
   verbs: [], byId: {}, sentences: null, level: "all", query: "",
-  rate: 1, showKana: true, veil: false, open: {}, quiz: null, quizLevel: "N3", quizCount: 10, dict: null,
+  rate: 1, showKana: true, veil: false, open: {}, quiz: null, quizLevel: "N3", quizCount: 10, dict: null, pos: "all", quizPos: "all",
 };
 const audio = new Audio();
 let queue = [];
@@ -295,15 +299,18 @@ function renderList() {
   const q = state.query.trim().toLowerCase();
   const list = state.verbs.filter(v =>
     (state.level === "all" || v.level === state.level) &&
+    (state.pos === "all" || v.pos === state.pos) &&
     (!q || v.verb.includes(q) || v.reading.includes(q) || v.meaning.toLowerCase().includes(q))
   );
   $app.innerHTML = `
     <header><h1>활용형 듣기</h1><div class="head-right">${tabs("word")}${flagChip()}</div></header>
     <div class="controls">
-      ${["all", "N5", "N3"].map(l => `<button class="chip" data-level="${l}" aria-pressed="${state.level === l}">${l === "all" ? "전체" : l}</button>`).join("")}
-      <input class="search" type="search" placeholder="食べる · たべる · 먹다" value="${esc(state.query)}">
+      ${["all", "verb", "adj"].map(p => `<button class="chip" data-pos="${p}" aria-pressed="${state.pos === p}">${POS_LABEL[p]}</button>`).join("")}
+      <span style="width:4px"></span>
+      ${["all", "N5", "N3"].map(l => `<button class="chip" data-level="${l}" aria-pressed="${state.level === l}">${l === "all" ? "모든 레벨" : l}</button>`).join("")}
+      <input class="search" type="search" placeholder="食べる · 高い · 먹다" value="${esc(state.query)}">
     </div>
-    <p class="count">동사 ${list.length}개</p>
+    <p class="count">${state.pos === "adj" ? "형용사" : state.pos === "verb" ? "동사" : "단어"} ${list.length}개</p>
     <div class="grid">
       ${list.map(v => `
         <button class="verb" data-id="${v.id}">
@@ -313,7 +320,8 @@ function renderList() {
         </button>`).join("")}
     </div>`;
   bindTabs();
-  $app.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.level = b.dataset.level; renderList(); });
+  $app.querySelectorAll("[data-level]").forEach(b => b.onclick = () => { state.level = b.dataset.level; renderList(); });
+  $app.querySelectorAll("[data-pos]").forEach(b => b.onclick = () => { state.pos = b.dataset.pos; renderList(); });
   const s = $app.querySelector(".search");
   s.oninput = () => {
     state.query = s.value;
@@ -434,7 +442,9 @@ function makeQuestion(s, level) {
 
 async function startQuiz() {
   const all = await loadSentences();
-  const pool = shuffle(all.filter(s => s.level === state.quizLevel)).slice(0, state.quizCount);
+  const pool = shuffle(all.filter(s => s.level === state.quizLevel &&
+    (state.quizPos === "all" || state.byId[s.vid].pos === state.quizPos))).slice(0, state.quizCount);
+  if (!pool.length) { toast("이 조건의 문장이 아직 없어요"); renderQuizSetup(); return; }
   state.quiz = { i: 0, score: 0, qs: pool.map(s => makeQuestion(s, state.quizLevel)) };
   renderQuiz(true);
 }
@@ -443,7 +453,9 @@ function renderQuizSetup() {
   $app.innerHTML = `
     <header><h1>활용형 듣기</h1><div class="head-right">${tabs("quiz")}${flagChip()}</div></header>
     <section class="panel">
-      <p class="ask">문장을 <b style="font-size:inherit">글자 없이</b> 듣고, 동사가 어떤 형태로 쓰였는지 맞혀보세요.</p>
+      <p class="ask">문장을 <b style="font-size:inherit">글자 없이</b> 듣고, 단어가 어떤 형태로 쓰였는지 맞혀보세요.</p>
+      <h2 style="margin-left:0">품사</h2>
+      <div class="controls">${["all", "verb", "adj"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
       <h2 style="margin-left:0">레벨</h2>
       <div class="controls">${["N5", "N3"].map(l => `<button class="chip" data-ql="${l}" aria-pressed="${state.quizLevel === l}">${l}</button>`).join("")}</div>
       <h2 style="margin-left:0">문제 수</h2>
@@ -452,6 +464,7 @@ function renderQuizSetup() {
     </section>`;
   bindTabs();
   $app.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => { state.quizLevel = b.dataset.ql; renderQuizSetup(); });
+  $app.querySelectorAll("[data-qp]").forEach(b => b.onclick = () => { state.quizPos = b.dataset.qp; renderQuizSetup(); });
   $app.querySelectorAll("[data-qn]").forEach(b => b.onclick = () => { state.quizCount = Number(b.dataset.qn); renderQuizSetup(); });
   $app.querySelector("#start").onclick = () => { $app.querySelector("#start").textContent = "불러오는 중…"; startQuiz(); };
 }
@@ -465,7 +478,7 @@ function renderQuiz(autoplay) {
     <header><button class="back">← 그만하기</button>${flagChip()}</header>
     <section class="panel">
       <div class="qhead"><span>${qz.i + 1} / ${qz.qs.length}</span><span>맞힌 문제 ${qz.score}</span></div>
-      <p class="ask"><b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})<br>이 동사가 어떤 형태로 들렸나요?</p>
+      <p class="ask"><b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})<br>이 ${q.v.pos === "adj" ? "형용사" : "동사"}가 어떤 형태로 들렸나요?</p>
       <div class="row-gap">
         <button class="btn big" id="listen" data-src="${sentAudio(q.s.id)}">▶ 문장 듣기</button>
         <button class="btn ghost" id="slow">0.75× 느리게</button>
@@ -561,7 +574,9 @@ function diffHtml(typed, want) {
 
 async function startDictation() {
   const all = await loadSentences();
-  const pool = shuffle(all.filter(s => s.level === state.quizLevel)).slice(0, state.quizCount);
+  const pool = shuffle(all.filter(s => s.level === state.quizLevel &&
+    (state.quizPos === "all" || state.byId[s.vid].pos === state.quizPos))).slice(0, state.quizCount);
+  if (!pool.length) { toast("이 조건의 문장이 아직 없어요"); renderDictationSetup(); return; }
   state.dict = { i: 0, score: 0, qs: pool.map(s => ({ s, v: state.byId[s.vid], want: targetKana(s), typed: null, ok: null })) };
   renderDictation(true);
 }
@@ -570,7 +585,9 @@ function renderDictationSetup() {
   $app.innerHTML = `
     <header><h1>활용형 듣기</h1><div class="head-right">${tabs("dictation")}${flagChip()}</div></header>
     <section class="panel">
-      <p class="ask">문장을 듣고, <b style="font-size:inherit">빈칸에 들어간 동사</b>를 들리는 그대로 써보세요.<br><span class="muted">히라가나·가타카나·한자 모두 정답으로 인정해요.</span></p>
+      <p class="ask">문장을 듣고, <b style="font-size:inherit">빈칸에 들어간 단어</b>를 들리는 그대로 써보세요.<br><span class="muted">히라가나·가타카나·한자 모두 정답으로 인정해요.</span></p>
+      <h2 style="margin-left:0">품사</h2>
+      <div class="controls">${["all", "verb", "adj"].map(p => `<button class="chip" data-qp="${p}" aria-pressed="${state.quizPos === p}">${POS_LABEL[p]}</button>`).join("")}</div>
       <h2 style="margin-left:0">레벨</h2>
       <div class="controls">${["N5", "N3"].map(l => `<button class="chip" data-ql="${l}" aria-pressed="${state.quizLevel === l}">${l}</button>`).join("")}</div>
       <h2 style="margin-left:0">문제 수</h2>
@@ -579,6 +596,7 @@ function renderDictationSetup() {
     </section>`;
   bindTabs();
   $app.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => { state.quizLevel = b.dataset.ql; renderDictationSetup(); });
+  $app.querySelectorAll("[data-qp]").forEach(b => b.onclick = () => { state.quizPos = b.dataset.qp; renderDictationSetup(); });
   $app.querySelectorAll("[data-qn]").forEach(b => b.onclick = () => { state.quizCount = Number(b.dataset.qn); renderDictationSetup(); });
   $app.querySelector("#start").onclick = () => { $app.querySelector("#start").textContent = "불러오는 중…"; startDictation(); };
 }
