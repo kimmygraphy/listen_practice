@@ -132,14 +132,23 @@
   .flag[aria-pressed="true"] { opacity: 1; }
   .form-actions { display: flex; align-items: center; gap: 6px; }
   .sent { grid-template-columns: auto 1fr auto; }
-  .flagbar {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: none; gap: 8px; align-items: center;
-    background: var(--ink); color: var(--bg); padding: 8px 10px 8px 16px; border-radius: 999px; font-size: 14px; z-index: 5;
+  .flagwrap { position: relative; }
+  .flagchip {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
   }
-  .flagbar.show { display: flex; }
-  .flagbar button { border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .flagbar .copy { background: var(--accent); color: #fff; }
-  .flagbar .clear { background: transparent; color: var(--bg); opacity: 0.7; }
+  .flagmenu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; min-width: 180px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+  }
+  .flagmenu button {
+    display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink);
+    padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap;
+  }
+  .flagmenu button:active { background: var(--accent-soft); }
+  .flagmenu .hint { font-size: 12px; color: var(--muted); padding: 6px 12px 8px; line-height: 1.4; }
+  .head-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
     background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px;
@@ -151,7 +160,7 @@
 <body>
 <div class="wrap" id="app">불러오는 중…</div>
 <div class="toast" id="toast"></div>
-<div class="flagbar" id="flagbar"><span id="flagcount"></span><button class="copy" id="flagcopy">목록 복사</button><button class="clear" id="flagclear">비우기</button></div>
+
 
 <script>
 const formAudio = (vid, key) => `audio/forms/${vid}_${key}.mp3`;
@@ -176,10 +185,37 @@ let queue = [];
 const flags = new Set((() => { try { return JSON.parse(localStorage.getItem("flags") || "[]"); } catch { return []; } })());
 function saveFlags() {
   try { localStorage.setItem("flags", JSON.stringify([...flags])); } catch {}
-  const bar = document.getElementById("flagbar");
-  bar.classList.toggle("show", flags.size > 0);
-  document.getElementById("flagcount").textContent = `🚩 신고 ${flags.size}개`;
+  refreshFlagChip();
 }
+// 신고가 있을 때만 헤더 오른쪽에 작은 칩으로 보여준다 (화면을 가리지 않게)
+let flagMenuOpen = false;
+const flagChip = () => `<div class="flagwrap" id="flagwrap"></div>`;
+function refreshFlagChip() {
+  const w = document.getElementById("flagwrap");
+  if (!w) return;
+  if (!flags.size) { w.innerHTML = ""; flagMenuOpen = false; return; }
+  w.innerHTML = `<button class="flagchip" id="flagchip">🚩 ${flags.size}</button>` + (flagMenuOpen ? `
+    <div class="flagmenu">
+      <div class="hint">발음이 이상한 음성 ${flags.size}개를 모았어요</div>
+      <button id="flagcopy">목록 복사</button>
+      <button id="flagclear">비우기</button>
+    </div>` : "");
+  w.querySelector("#flagchip").onclick = e => { e.stopPropagation(); flagMenuOpen = !flagMenuOpen; refreshFlagChip(); };
+  if (!flagMenuOpen) return;
+  w.querySelector("#flagcopy").onclick = async () => {
+    const text = [...flags].join(",");
+    try { await navigator.clipboard.writeText(text); toast("복사했어요. tts_sentences의 redo 칸에 붙여넣으세요"); }
+    catch { toast(text); }
+    flagMenuOpen = false; refreshFlagChip();
+  };
+  w.querySelector("#flagclear").onclick = () => {
+    flags.clear(); saveFlags();
+    document.querySelectorAll(".flag").forEach(b => b.setAttribute("aria-pressed", false));
+  };
+}
+document.addEventListener("click", e => {
+  if (flagMenuOpen && !e.target.closest("#flagwrap")) { flagMenuOpen = false; refreshFlagChip(); }
+});
 const flagBtn = id => `<button class="flag" data-flag="${id}" aria-pressed="${flags.has(id)}" aria-label="발음 이상 신고">🚩</button>`;
 function bindFlags(root) {
   root.querySelectorAll(".flag").forEach(b => b.onclick = e => {
@@ -251,7 +287,7 @@ function renderList() {
     (!q || v.verb.includes(q) || v.reading.includes(q) || v.meaning.toLowerCase().includes(q))
   );
   $app.innerHTML = `
-    <header><h1>활용형 듣기</h1>${tabs("word")}</header>
+    <header><h1>활용형 듣기</h1><div class="head-right">${tabs("word")}${flagChip()}</div></header>
     <div class="controls">
       ${["all", "N5", "N3"].map(l => `<button class="chip" data-level="${l}" aria-pressed="${state.level === l}">${l === "all" ? "전체" : l}</button>`).join("")}
       <input class="search" type="search" placeholder="食べる · たべる · 먹다" value="${esc(state.query)}">
@@ -315,7 +351,7 @@ function renderVerb(v) {
   }).join("");
 
   $app.innerHTML = `
-    <header><button class="back">← 목록</button></header>
+    <header><button class="back">← 목록</button>${flagChip()}</header>
     <section class="hero">
       <div><span class="badge ${v.level}">${v.level}</span></div>
       <div class="jp">${esc(v.verb)}</div>
@@ -394,7 +430,7 @@ async function startQuiz() {
 
 function renderQuizSetup() {
   $app.innerHTML = `
-    <header><h1>활용형 듣기</h1>${tabs("quiz")}</header>
+    <header><h1>활용형 듣기</h1><div class="head-right">${tabs("quiz")}${flagChip()}</div></header>
     <section class="panel">
       <p class="ask">문장을 <b style="font-size:inherit">글자 없이</b> 듣고, 동사가 어떤 형태로 쓰였는지 맞혀보세요.</p>
       <h2 style="margin-left:0">레벨</h2>
@@ -415,7 +451,7 @@ function renderQuiz(autoplay) {
   const q = qz.qs[qz.i];
   const done = q.picked !== null;
   $app.innerHTML = `
-    <header><button class="back">← 그만하기</button></header>
+    <header><button class="back">← 그만하기</button>${flagChip()}</header>
     <section class="panel">
       <div class="qhead"><span>${qz.i + 1} / ${qz.qs.length}</span><span>맞힌 문제 ${qz.score}</span></div>
       <p class="ask"><b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})<br>이 동사가 어떤 형태로 들렸나요?</p>
@@ -458,7 +494,7 @@ function renderQuizEnd() {
   const qz = state.quiz;
   const wrong = qz.qs.filter(q => q.picked !== q.answer);
   $app.innerHTML = `
-    <header><h1>퀴즈 결과</h1>${tabs("quiz")}</header>
+    <header><h1>퀴즈 결과</h1><div class="head-right">${tabs("quiz")}${flagChip()}</div></header>
     <section class="panel">
       <div class="score">${qz.score} / ${qz.qs.length}</div>
       <div class="muted">${state.quizLevel} · 정답률 ${Math.round(qz.score / qz.qs.length * 100)}%</div>
@@ -492,12 +528,8 @@ async function route() {
   if (!state.sentences) { await loadSentences(); if (location.hash.slice(1) === h) renderVerb(v); }
 }
 
-document.getElementById("flagcopy").onclick = async () => {
-  const text = [...flags].join(",");
-  try { await navigator.clipboard.writeText(text); toast("복사했어요. tts_sentences의 redo 칸에 붙여넣으세요"); }
-  catch { toast(text); }
-};
-document.getElementById("flagclear").onclick = () => { flags.clear(); saveFlags(); document.querySelectorAll(".flag").forEach(b => b.setAttribute("aria-pressed", false)); };
+new MutationObserver(() => { if (document.getElementById("flagwrap") && !document.getElementById("flagwrap").childElementCount && flags.size) refreshFlagChip(); })
+  .observe($app, { childList: true });
 saveFlags();
 
 fetch("../data/conjugations.json")
