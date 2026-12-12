@@ -228,16 +228,14 @@ function refreshFlagChip() {
   w.innerHTML = `<button class="flagchip" id="flagchip">${parts}</button>` + (flagMenuOpen ? `
     <div class="flagmenu">
       ${Object.keys(FLAG).filter(t => flags[t].size).map(t => `
-        <div class="hint">${FLAG[t].icon} ${FLAG[t].name} ${flags[t].size}개</div>
-        <button data-copy="${t}">${FLAG[t].name} 목록 복사</button>`).join("")}
-      <div class="hint">복사한 목록을 댓글로 남겨주시면 고칠게요</div>
+        <button data-copy="${t}">${FLAG[t].icon} ${FLAG[t].name} 목록 복사</button>`).join("")}
       <button id="flagclear">모두 비우기</button>
     </div>` : "");
   w.querySelector("#flagchip").onclick = e => { e.stopPropagation(); flagMenuOpen = !flagMenuOpen; refreshFlagChip(); };
   if (!flagMenuOpen) return;
   w.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
     const t = b.dataset.copy, text = [...flags[t]].join(",");
-    try { await navigator.clipboard.writeText(text); toast("복사했어요. 댓글에 붙여넣어 알려주세요!"); }
+    try { await navigator.clipboard.writeText(text); toast("복사 완료"); }
     catch { toast(text); }
     flagMenuOpen = false; refreshFlagChip();
   });
@@ -259,7 +257,7 @@ function bindFlags(root) {
     flags[t].has(id) ? flags[t].delete(id) : flags[t].add(id);
     b.setAttribute("aria-pressed", flags[t].has(id));
     saveFlags();
-    if (flags[t].has(id)) toast(t === "audio" ? "발음 이상 목록에 담았어요" : "문장 어색함 목록에 담았어요");
+    
   });
 }
 const usable = s => !flags.text.has(s.id);  // 📝 신고한 문장은 퀴즈·받아쓰기에서 뺀다
