@@ -16,6 +16,9 @@ data/sentences_rejected.json에 이유와 함께 남긴다.
   SENT_BATCH         1이면 Batch API로 한꺼번에 보냄 (비용 절반, 결과는 보통 1시간 안에). 기본 1
 
 단어 문장이 다 채워져 있으면 문형 문장(patterns.py, 문형마다 30문장)만 새로 만든다.
+
+data/bad_sentences.txt에 적힌 문장 ID(앱의 📝 신고 목록)는 문장 풀에서 빼고,
+그 자리를 새 문장으로 채운다. 뺀 문장은 탈락 목록에 "신고: 문장 어색함"으로 남는다.
 """
 from __future__ import annotations
 
@@ -37,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONJ = ROOT / "data" / "conjugations.json"
 OUT = ROOT / "data" / "sentences.json"
 REJECTED = ROOT / "data" / "sentences_rejected.json"
+BAD = ROOT / "data" / "bad_sentences.txt"
 API = "https://api.anthropic.com/v1/messages"
 CHUNK = 7  # 호출 한 번에 넣을 활용형 수
 DEFAULT_MODEL = "claude-sonnet-5-5"
@@ -326,6 +330,22 @@ def main() -> None:
 
     verbs = json.loads(CONJ.read_text(encoding="utf-8"))[: limit or None]
     sentences, rejected = load(OUT), load(REJECTED)
+
+    # 📝 신고된 문장 빼기 (같은 문장이 다시 만들어지지 않도록 seen에는 남긴다)
+    bad = set(re.findall(r"s\d{5}", BAD.read_text(encoding="utf-8"))) if BAD.exists() else set()
+    removed = [s for s in sentences if s["id"] in bad]
+    if removed:
+        sentences = [s for s in sentences if s["id"] not in bad]
+        rejected += [{**s, "reason": "신고: 문장 어색함"} for s in removed]
+        print(f"신고된 문장 {len(removed)}개를 빼고 새로 채움")
+    removed_texts = {s["text"] for s in removed}
+    next_num = [max([int(x["id"][1:]) for x in sentences + removed if x.get("id", "").startswith("s")] or [0]) + 1]
+
+    def new_id() -> str:
+        """문장을 빼도 ID가 겹치지 않게, 지금까지 쓴 가장 큰 번호 다음 번호를 준다."""
+        i = next_num[0]
+        next_num[0] += 1
+        return f"s{i:05d}"
     have: dict[tuple, int] = {}
     for s in sentences:
         if s.get("model", "claude-haiku-5-5") != model:
@@ -359,11 +379,14 @@ def main() -> None:
     if not key:
         print("ANTHROPIC_API_KEY가 없어 여기서 멈춤 (dry run)")
         return
+    if removed:  # 새로 만들 게 없더라도 뺀 결과는 저장
+        OUT.write_text(json.dumps(sentences, ensure_ascii=False, indent=1), encoding="utf-8")
+        REJECTED.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
 
     lock = threading.Lock()
     stats = {"passed": 0, "failed": 0, "done": 0, "stop": False}
     reasons: dict[str, int] = {}
-    seen = {s["text"] for s in sentences}
+    seen = {s["text"] for s in sentences} | removed_texts
 
     def ingest(task: tuple, items: list[dict]) -> None:
         v, lv, todo = task
@@ -373,7 +396,7 @@ def main() -> None:
                 ok, why = validate(item, v, lv, allowed)
                 k = (v["id"], ok["form"], lv) if ok else None
                 if ok and ok["text"] not in seen and have.get(k, 0) < n:
-                    ok["id"] = f"s{len(sentences) + 1:05d}"
+                    ok["id"] = new_id()
                     ok["model"] = model
                     sentences.append(ok)
                     seen.add(ok["text"])
@@ -412,7 +435,7 @@ def main() -> None:
         for item in items:
             ok, why = validate_pattern(item, pat)
             if ok and ok["text"] not in seen and got < need:
-                ok["id"] = f"s{len(sentences) + 1:05d}"
+                ok["id"] = new_id()
                 ok["model"] = model
                 sentences.append(ok)
                 seen.add(ok["text"])

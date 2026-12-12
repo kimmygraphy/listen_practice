@@ -203,10 +203,17 @@ const state = {
 const audio = new Audio();
 let queue = [];
 
-// ---------- 🚩 발음 이상 신고 (이 브라우저에만 저장 → 목록을 복사해 tts_sentences의 redo 칸에 붙여넣기) ----------
-const flags = new Set((() => { try { return JSON.parse(localStorage.getItem("flags") || "[]"); } catch { return []; } })());
+// ---------- 신고 두 종류 (이 브라우저에만 저장 → 목록을 복사해서 전달) ----------
+//   🔊 발음 이상: 음성만 다시 만들기 (tts_sentences의 redo 칸)
+//   📝 문장 어색함: 문장을 빼고 새 문장으로 채우기 (data/bad_sentences.txt) — 이 브라우저에서는 바로 퀴즈·받아쓰기에서 빠진다
+const loadSet = k => new Set((() => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } })());
+const flags = { audio: loadSet("flags"), text: loadSet("badSentences") };
+const FLAG = {
+  audio: { icon: "🔊", key: "flags", name: "발음 이상", where: "tts_sentences의 redo 칸에 붙여넣으세요" },
+  text: { icon: "📝", key: "badSentences", name: "문장 어색함", where: "Claude에게 보내거나 data/bad_sentences.txt에 붙여넣으세요" },
+};
 function saveFlags() {
-  try { localStorage.setItem("flags", JSON.stringify([...flags])); } catch {}
+  for (const t in FLAG) { try { localStorage.setItem(FLAG[t].key, JSON.stringify([...flags[t]])); } catch {} }
   refreshFlagChip();
 }
 // 신고가 있을 때만 헤더 오른쪽에 작은 칩으로 보여준다 (화면을 가리지 않게)
@@ -215,40 +222,46 @@ const flagChip = () => `<div class="flagwrap" id="flagwrap"></div>`;
 function refreshFlagChip() {
   const w = document.getElementById("flagwrap");
   if (!w) return;
-  if (!flags.size) { w.innerHTML = ""; flagMenuOpen = false; return; }
-  w.innerHTML = `<button class="flagchip" id="flagchip">🚩 ${flags.size}</button>` + (flagMenuOpen ? `
+  const total = flags.audio.size + flags.text.size;
+  if (!total) { w.innerHTML = ""; flagMenuOpen = false; return; }
+  const parts = Object.keys(FLAG).filter(t => flags[t].size).map(t => `${FLAG[t].icon} ${flags[t].size}`).join(" · ");
+  w.innerHTML = `<button class="flagchip" id="flagchip">${parts}</button>` + (flagMenuOpen ? `
     <div class="flagmenu">
-      <div class="hint">발음이 이상한 음성 ${flags.size}개를 모았어요</div>
-      <button id="flagcopy">목록 복사</button>
-      <button id="flagclear">비우기</button>
+      ${Object.keys(FLAG).filter(t => flags[t].size).map(t => `
+        <div class="hint">${FLAG[t].icon} ${FLAG[t].name} ${flags[t].size}개</div>
+        <button data-copy="${t}">${FLAG[t].name} 목록 복사</button>`).join("")}
+      <button id="flagclear">모두 비우기</button>
     </div>` : "");
   w.querySelector("#flagchip").onclick = e => { e.stopPropagation(); flagMenuOpen = !flagMenuOpen; refreshFlagChip(); };
   if (!flagMenuOpen) return;
-  w.querySelector("#flagcopy").onclick = async () => {
-    const text = [...flags].join(",");
-    try { await navigator.clipboard.writeText(text); toast("복사했어요. tts_sentences의 redo 칸에 붙여넣으세요"); }
+  w.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const t = b.dataset.copy, text = [...flags[t]].join(",");
+    try { await navigator.clipboard.writeText(text); toast(`복사했어요. ${FLAG[t].where}`); }
     catch { toast(text); }
     flagMenuOpen = false; refreshFlagChip();
-  };
+  });
   w.querySelector("#flagclear").onclick = () => {
-    flags.clear(); saveFlags();
+    flags.audio.clear(); flags.text.clear(); saveFlags();
     document.querySelectorAll(".flag").forEach(b => b.setAttribute("aria-pressed", false));
   };
 }
 document.addEventListener("click", e => {
   if (flagMenuOpen && !e.target.closest("#flagwrap")) { flagMenuOpen = false; refreshFlagChip(); }
 });
-const flagBtn = id => `<button class="flag" data-flag="${id}" aria-pressed="${flags.has(id)}" aria-label="발음 이상 신고">🚩</button>`;
+const oneFlag = (t, id) => `<button class="flag" data-kind="${t}" data-flag="${id}" aria-pressed="${flags[t].has(id)}" aria-label="${FLAG[t].name} 신고">${FLAG[t].icon}</button>`;
+// 문장에는 🔊·📝 둘 다, 활용형 발음(단어만)에는 🔊만
+const flagBtn = (id, textToo = id.startsWith("s")) => oneFlag("audio", id) + (textToo ? oneFlag("text", id) : "");
 function bindFlags(root) {
   root.querySelectorAll(".flag").forEach(b => b.onclick = e => {
     e.stopPropagation();
-    const id = b.dataset.flag;
-    flags.has(id) ? flags.delete(id) : flags.add(id);
-    b.setAttribute("aria-pressed", flags.has(id));
+    const t = b.dataset.kind, id = b.dataset.flag;
+    flags[t].has(id) ? flags[t].delete(id) : flags[t].add(id);
+    b.setAttribute("aria-pressed", flags[t].has(id));
     saveFlags();
-    if (flags.has(id)) toast("신고 목록에 담았어요");
+    if (flags[t].has(id)) toast(t === "audio" ? "발음 이상 목록에 담았어요" : "문장 어색함 목록에 담았어요");
   });
 }
+const usable = s => !flags.text.has(s.id);  // 📝 신고한 문장은 퀴즈·받아쓰기에서 뺀다
 
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -349,7 +362,7 @@ function sentenceHtml(s) {
       <div class="kana-line">${esc(s.reading)}</div>
       <div class="s-ko">${esc(s.ko)}</div>
     </div>
-    ${flagBtn(s.id)}
+    <div class="form-actions">${flagBtn(s.id)}</div>
   </div>`;
 }
 
@@ -507,7 +520,7 @@ const optOf = (q, k) => (q.options.find(o => o[0] === k) || [k, { surface: k, la
 
 async function startQuiz() {
   const all = await loadSentences();
-  const pool = shuffle(all.filter(s => s.level === state.quizLevel &&
+  const pool = shuffle(all.filter(s => usable(s) && s.level === state.quizLevel &&
     (state.quizPos === "all" || state.byId[s.vid].pos === state.quizPos))).slice(0, state.quizCount);
   if (!pool.length) { toast("이 조건의 문장이 아직 없어요"); renderQuizSetup(); return; }
   state.quiz = { i: 0, score: 0, qs: pool.map(s => makeQuestion(s, state.quizLevel)) };
@@ -597,7 +610,7 @@ function renderQuizEnd() {
             <div class="s-jp">${highlighted(q.s)}</div>
             <div class="s-ko">정답: ${esc(optOf(q, q.answer).surface)} (${esc(optOf(q, q.answer).label)}) · 내 답: ${esc(optOf(q, q.picked).surface)}</div>
           </div>
-          ${flagBtn(q.s.id)}
+          <div class="form-actions">${flagBtn(q.s.id)}</div>
         </div>`).join("")}</div>` : ""}`;
   bindFlags($app);
   bindTabs();
@@ -640,7 +653,7 @@ function diffHtml(typed, want) {
 
 async function startDictation() {
   const all = await loadSentences();
-  const pool = shuffle(all.filter(s => s.level === state.quizLevel &&
+  const pool = shuffle(all.filter(s => usable(s) && s.level === state.quizLevel &&
     (state.quizPos === "all" || state.byId[s.vid].pos === state.quizPos))).slice(0, state.quizCount);
   if (!pool.length) { toast("이 조건의 문장이 아직 없어요"); renderDictationSetup(); return; }
   state.dict = { i: 0, score: 0, qs: pool.map(s => ({ s, v: state.byId[s.vid], want: targetKana(s), typed: null, ok: null })) };
@@ -741,7 +754,7 @@ function renderDictationEnd() {
             <div class="s-jp">${highlighted(q.s)}</div>
             <div class="s-ko">정답: ${esc(q.want)} · 내 답: ${q.typed ? esc(q.typed) : "(모르겠어요)"}</div>
           </div>
-          ${flagBtn(q.s.id)}
+          <div class="form-actions">${flagBtn(q.s.id)}</div>
         </div>`).join("")}</div>` : ""}`;
   bindTabs();
   bindFlags($app);
@@ -763,7 +776,7 @@ async function route() {
   if (!state.sentences) { await loadSentences(); if (location.hash.slice(1) === h) render(v); }
 }
 
-new MutationObserver(() => { if (document.getElementById("flagwrap") && !document.getElementById("flagwrap").childElementCount && flags.size) refreshFlagChip(); })
+new MutationObserver(() => { if (document.getElementById("flagwrap") && !document.getElementById("flagwrap").childElementCount && (flags.audio.size + flags.text.size)) refreshFlagChip(); })
   .observe($app, { childList: true });
 saveFlags();
 

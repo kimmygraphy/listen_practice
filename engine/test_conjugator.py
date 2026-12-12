@@ -335,3 +335,32 @@ def test_validate_pattern_trailing_da():
             "ko": "x", "target": "届いたところだ", "target_reading": "とどいたところだ"}
     ok, why = S.validate_pattern(item, pat)
     assert why == "" and ok["text"][ok["target"][0]:ok["target"][1]] == "届いたところ" and ok["target_reading"] == "とどいたところ"
+
+
+def test_bad_sentences_removed_and_ids_unique(monkeypatch, tmp_path):
+    import json
+    out, rej, bad = tmp_path / "s.json", tmp_path / "r.json", tmp_path / "bad.txt"
+    base = {"verb_id": "v001", "form": "te", "level": "N5", "reading": "x", "ko": "x", "target": [0, 1],
+            "model": "claude-sonnet-5-5"}
+    out.write_text(json.dumps([{**base, "id": "s00001", "text": "A"}, {**base, "id": "s00002", "text": "B"}]))
+    bad.write_text("# 신고\ns00001")
+    monkeypatch.setattr(S, "OUT", out); monkeypatch.setattr(S, "REJECTED", rej); monkeypatch.setattr(S, "BAD", bad)
+    monkeypatch.setattr(S, "PATTERNS", [])
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k"); monkeypatch.setenv("SENT_LIMIT", "1"); monkeypatch.setenv("SENT_BATCH", "0")
+    made = []
+
+    def fake_llm(prompt, key, model):
+        items = []
+        for line in prompt.splitlines():
+            if line.startswith("- te: 「"):
+                items.append({"form": "te", "text": "駅まで行って、それから学校に行きました。",
+                              "reading": "えきまでいって、それからがっこうにいきました。", "ko": "x"})
+        made.append(prompt)
+        return items
+
+    monkeypatch.setattr(S, "call_llm", fake_llm)
+    S.main()
+    kept = json.loads(out.read_text())
+    ids = [x["id"] for x in kept]
+    assert "s00001" not in ids and len(ids) == len(set(ids)) and all(i != "s00002" for i in ids[1:])
+    assert any(r.get("reason") == "신고: 문장 어색함" for r in json.loads(rej.read_text()))
