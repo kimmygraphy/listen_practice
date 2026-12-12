@@ -149,6 +149,16 @@
   .flagmenu button:active { background: var(--accent-soft); }
   .flagmenu .hint { font-size: 12px; color: var(--muted); padding: 6px 12px 8px; line-height: 1.4; }
   .head-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .blank { display: inline-block; min-width: 4.5em; border-bottom: 2px solid var(--accent); margin: 0 2px; color: transparent; }
+  .answer-input {
+    width: 100%; font-size: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--ink); margin-top: 14px; font-family: inherit;
+  }
+  .diff { font-size: 22px; letter-spacing: 0.04em; margin: 6px 0; }
+  .diff .ok { color: var(--good); }
+  .diff .no { color: var(--bad); text-decoration: line-through; }
+  .diff .miss { color: var(--bad); background: var(--bad-soft); border-radius: 3px; }
+  .hintline { font-size: 14px; color: var(--muted); margin-top: 8px; }
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
     background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px;
@@ -176,7 +186,7 @@ const GROUPS = [
 
 const state = {
   verbs: [], byId: {}, sentences: null, level: "all", query: "",
-  rate: 1, showKana: true, veil: false, open: {}, quiz: null, quizLevel: "N3", quizCount: 10,
+  rate: 1, showKana: true, veil: false, open: {}, quiz: null, quizLevel: "N3", quizCount: 10, dict: null,
 };
 const audio = new Audio();
 let queue = [];
@@ -272,8 +282,9 @@ const highlighted = s => esc(s.text.slice(0, s.a)) + "<mark>" + esc(s.text.slice
 // ---------- 목록 ----------
 function tabs(active) {
   return `<div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-go="" aria-selected="${active === "word"}">단어 모드</button>
-    <button class="tab" role="tab" data-go="quiz" aria-selected="${active === "quiz"}">퀴즈 모드</button>
+    <button class="tab" role="tab" data-go="" aria-selected="${active === "word"}">단어</button>
+    <button class="tab" role="tab" data-go="quiz" aria-selected="${active === "quiz"}">퀴즈</button>
+    <button class="tab" role="tab" data-go="dictation" aria-selected="${active === "dictation"}">받아쓰기</button>
   </div>`;
 }
 function bindTabs() {
@@ -516,11 +527,150 @@ function renderQuizEnd() {
   $app.querySelectorAll(".sent").forEach(el => el.querySelector(".play").onclick = () => play(el.dataset.src, el));
 }
 
+// ---------- 받아쓰기 (빈칸형) ----------
+const toHira = str => str.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const norm = str => toHira(str).replace(/[\s、。！？!?「」・〜ー\-]/g, "");
+
+// 빈칸(목표 형태)의 가나 읽기: 활용형의 표기·읽기에서 한자 부분과 그 읽기를 찾아 바꾼다
+//   예) 来ない/こない → 来↔こ, 行かされる/いかされる → 行↔い  ⇒ 行かされた → いかされた
+function targetKana(s) {
+  const span = s.text.slice(s.a, s.b);
+  const f = state.byId[s.vid].forms[s.form];
+  let k = 0;
+  while (k < f.surface.length && k < f.reading.length &&
+         f.surface[f.surface.length - 1 - k] === f.reading[f.reading.length - 1 - k]) k++;
+  const kanji = f.surface.slice(0, f.surface.length - k), yomi = f.reading.slice(0, f.reading.length - k);
+  return kanji && span.startsWith(kanji) ? yomi + span.slice(kanji.length) : span;
+}
+
+// 글자 단위 비교 (가장 긴 공통 부분열) → 맞은 글자 / 틀린 글자 / 빠진 글자
+function diffHtml(typed, want) {
+  const a = [...typed], b = [...want];
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  let i = 0, j = 0, out = "";
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { out += `<span class="ok">${esc(a[i])}</span>`; i++; j++; }
+    else if (j < b.length && (i >= a.length || dp[i][j + 1] >= dp[i + 1][j])) { out += `<span class="miss">${esc(b[j])}</span>`; j++; }
+    else { out += `<span class="no">${esc(a[i])}</span>`; i++; }
+  }
+  return out;
+}
+
+async function startDictation() {
+  const all = await loadSentences();
+  const pool = shuffle(all.filter(s => s.level === state.quizLevel)).slice(0, state.quizCount);
+  state.dict = { i: 0, score: 0, qs: pool.map(s => ({ s, v: state.byId[s.vid], want: targetKana(s), typed: null, ok: null })) };
+  renderDictation(true);
+}
+
+function renderDictationSetup() {
+  $app.innerHTML = `
+    <header><h1>활용형 듣기</h1><div class="head-right">${tabs("dictation")}${flagChip()}</div></header>
+    <section class="panel">
+      <p class="ask">문장을 듣고, <b style="font-size:inherit">빈칸에 들어간 동사</b>를 들리는 그대로 써보세요.<br><span class="muted">히라가나·가타카나·한자 모두 정답으로 인정해요.</span></p>
+      <h2 style="margin-left:0">레벨</h2>
+      <div class="controls">${["N5", "N3"].map(l => `<button class="chip" data-ql="${l}" aria-pressed="${state.quizLevel === l}">${l}</button>`).join("")}</div>
+      <h2 style="margin-left:0">문제 수</h2>
+      <div class="controls">${[10, 20, 30].map(n => `<button class="chip" data-qn="${n}" aria-pressed="${state.quizCount === n}">${n}문제</button>`).join("")}</div>
+      <button class="btn big" id="start">시작하기</button>
+    </section>`;
+  bindTabs();
+  $app.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => { state.quizLevel = b.dataset.ql; renderDictationSetup(); });
+  $app.querySelectorAll("[data-qn]").forEach(b => b.onclick = () => { state.quizCount = Number(b.dataset.qn); renderDictationSetup(); });
+  $app.querySelector("#start").onclick = () => { $app.querySelector("#start").textContent = "불러오는 중…"; startDictation(); };
+}
+
+function renderDictation(autoplay) {
+  const d = state.dict;
+  if (d.i >= d.qs.length) return renderDictationEnd();
+  const q = d.qs[d.i], s = q.s, done = q.typed !== null;
+  const blanked = esc(s.text.slice(0, s.a)) + (done ? `<mark>${esc(s.text.slice(s.a, s.b))}</mark>` : `<span class="blank">${esc(s.text.slice(s.a, s.b))}</span>`) + esc(s.text.slice(s.b));
+  $app.innerHTML = `
+    <header><button class="back">← 그만하기</button>${flagChip()}</header>
+    <section class="panel">
+      <div class="qhead"><span>${d.i + 1} / ${d.qs.length}</span><span>맞힌 문제 ${d.score}</span></div>
+      <div class="row-gap" style="margin-top:0">
+        <button class="btn big" id="listen" data-src="${sentAudio(s.id)}">▶ 문장 듣기</button>
+        <button class="btn ghost" id="slow">0.75× 느리게</button>
+      </div>
+      <div class="s-jp" style="margin-top:16px; font-size:19px">${blanked}</div>
+      <div class="hintline">힌트: <b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})</div>
+      ${done ? `
+        <div class="reveal">
+          <div class="verdict ${q.ok ? "good" : "bad"}">${q.ok ? "정답!" : q.typed ? "아쉬워요" : "정답은 이거예요"}</div>
+          ${q.typed && !q.ok ? `<div class="muted">내가 쓴 답과 비교</div><div class="diff">${diffHtml(norm(q.typed), q.want)}</div>` : ""}
+          <div class="diff">${esc(s.text.slice(s.a, s.b))} <span class="muted" style="font-size:15px">${esc(q.want)} · ${esc(q.v.forms[s.form].label)}</span></div>
+          <div class="kana-line">${esc(s.reading)}</div>
+          <div class="s-ko">${esc(s.ko)}</div>
+          <div class="row-gap">${flagBtn(s.id)}<button class="btn" id="next">${d.i + 1 < d.qs.length ? "다음 문제 →" : "결과 보기"}</button></div>
+        </div>` : `
+        <form id="ansform">
+          <input class="answer-input" id="ans" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="들린 대로 입력">
+          <div class="row-gap">
+            <button class="btn" type="submit">확인</button>
+            <button class="btn ghost" type="button" id="skip">모르겠어요</button>
+          </div>
+        </form>`}
+    </section>`;
+
+  $app.querySelector(".back").onclick = () => { stop(); state.dict = null; renderDictationSetup(); };
+  const listen = $app.querySelector("#listen");
+  listen.onclick = () => { state.rate = 1; play(listen.dataset.src); };
+  $app.querySelector("#slow").onclick = () => { audio.src = listen.dataset.src; audio.playbackRate = 0.75; audio.play().catch(() => {}); };
+  bindFlags($app);
+  const form = $app.querySelector("#ansform");
+  if (form) {
+    form.onsubmit = e => {
+      e.preventDefault();
+      const typed = $app.querySelector("#ans").value.trim();
+      if (!typed) return;
+      q.typed = typed;
+      q.ok = norm(typed) === q.want || typed === s.text.slice(s.a, s.b);
+      if (q.ok) d.score++;
+      renderDictation(false);
+    };
+    $app.querySelector("#skip").onclick = () => { q.typed = ""; q.ok = false; renderDictation(false); };
+  }
+  const next = $app.querySelector("#next");
+  if (next) next.onclick = () => { d.i++; renderDictation(true); };
+  if (autoplay) play(listen.dataset.src);
+}
+
+function renderDictationEnd() {
+  const d = state.dict;
+  const wrong = d.qs.filter(q => !q.ok);
+  $app.innerHTML = `
+    <header><h1>받아쓰기 결과</h1><div class="head-right">${tabs("dictation")}${flagChip()}</div></header>
+    <section class="panel">
+      <div class="score">${d.score} / ${d.qs.length}</div>
+      <div class="muted">${state.quizLevel} · 정답률 ${Math.round(d.score / d.qs.length * 100)}%</div>
+      <div class="row-gap"><button class="btn" id="again">다시 하기</button></div>
+    </section>
+    ${wrong.length ? `<h2>틀린 문제 다시 듣기</h2>
+      <div class="panel">${wrong.map(q => `
+        <div class="sent" data-src="${sentAudio(q.s.id)}">
+          <button class="play" aria-label="문장 듣기">▶</button>
+          <div>
+            <div class="s-jp">${highlighted(q.s)}</div>
+            <div class="s-ko">정답: ${esc(q.want)} · 내 답: ${q.typed ? esc(q.typed) : "(모르겠어요)"}</div>
+          </div>
+          ${flagBtn(q.s.id)}
+        </div>`).join("")}</div>` : ""}`;
+  bindTabs();
+  bindFlags($app);
+  $app.querySelector("#again").onclick = () => { state.dict = null; renderDictationSetup(); };
+  $app.querySelectorAll(".sent").forEach(el => el.querySelector(".play").onclick = () => play(el.dataset.src, el));
+}
+
 // ---------- 라우팅 ----------
 async function route() {
   stop();
   const h = location.hash.slice(1);
   if (h === "quiz") { state.quiz ? renderQuiz(false) : renderQuizSetup(); return; }
+  if (h === "dictation") { state.dict ? renderDictation(false) : renderDictationSetup(); return; }
   const v = state.byId[h];
   if (!v) { renderList(); return; }
   state.open = {};
