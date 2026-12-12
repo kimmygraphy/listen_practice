@@ -54,11 +54,10 @@ def synthesize(text: str, voice: str, key: str, retries: int = 8) -> bytes:
 
 
 def tts_form_text(v: dict, f: dict) -> str:
-    """활용형 TTS 입력. いい의 よ-활용(よすぎる 등)은 가나만 주면 잘못 읽어서 良을 붙인다."""
-    text = f["reading"]
-    if v["verb"] == "いい" and text.startswith("よ"):
-        text = "良" + text[1:]
-    return text
+    """활용형 TTS 입력: 가나 읽기 그대로.
+    (いい의 よ-활용에 良을 붙여 봤지만, 단독으로는 良을 りょう로 읽어서 되돌렸다.
+     문장 안에서는 문맥이 있어 良すぎる를 よすぎる로 제대로 읽는다.)"""
+    return f["reading"]
 
 
 def build_jobs(limit: int) -> list[tuple[str, Path]]:
