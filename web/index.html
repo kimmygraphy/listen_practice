@@ -693,7 +693,6 @@ function renderDictation(autoplay) {
         <button class="btn ghost" id="slow">0.75× 느리게</button>
       </div>
       <div class="s-jp" style="margin-top:16px; font-size:19px">${blanked}</div>
-      <div class="hintline">힌트: <b>${esc(q.v.verb)}</b> (${esc(q.v.meaning)})${q.v.pos === "pattern" ? " · 문형이 붙은 덩어리 전체를 써보세요" : ""}</div>
       ${done ? `
         <div class="reveal">
           <div class="verdict ${q.ok ? "good" : "bad"}">${q.ok ? "정답!" : q.typed ? "아쉬워요" : "정답은 이거예요"}</div>
