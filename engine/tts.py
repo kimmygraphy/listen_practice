@@ -53,6 +53,14 @@ def synthesize(text: str, voice: str, key: str, retries: int = 8) -> bytes:
     raise RuntimeError(f"재시도 {retries}회 실패 (HTTP {last}): {text}")
 
 
+def tts_form_text(v: dict, f: dict) -> str:
+    """활용형 TTS 입력. いい의 よ-활용(よすぎる 등)은 가나만 주면 잘못 읽어서 良을 붙인다."""
+    text = f["reading"]
+    if v["verb"] == "いい" and text.startswith("よ"):
+        text = "良" + text[1:]
+    return text
+
+
 def build_jobs(limit: int) -> list[tuple[str, Path]]:
     verbs = json.loads(DATA.read_text(encoding="utf-8"))
     if limit:
@@ -64,7 +72,7 @@ def build_jobs(limit: int) -> list[tuple[str, Path]]:
                 continue
             path = OUT_DIR / f"{v['id']}_{key}.mp3"
             if not path.exists():
-                jobs.append((f["reading"], path))
+                jobs.append((tts_form_text(v, f), path))
     return jobs
 
 

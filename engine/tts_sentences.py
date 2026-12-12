@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import build_web
-from tts import synthesize
+from tts import synthesize, tts_form_text
 
 ROOT = Path(__file__).resolve().parent.parent
 SENTENCES = ROOT / "data" / "sentences.json"
@@ -32,12 +32,16 @@ MODEL = "claude-sonnet-5-5"
 
 # 한자 입력에서 TTS가 대화체와 다르게 읽는 단어 → 가나로 바꿔서 넣는다 (明日를 あす로 읽는 문제)
 FIX_READING = {"明日": "あした"}
+IIYO_ID = "a020"  # いい: よかった·よすぎる 같은 よ-활용을 가나로만 주면 TTS가 잘못 읽는다
 
 
 def tts_input(s: dict, source: str) -> str:
     if source == "reading":
         return s["reading"]
     text = s["text"]
+    a, b = s["target"]
+    if s["verb_id"] == IIYO_ID and text[a:b].startswith("よ"):  # 人がよすぎる → 人が良すぎる (읽기는 같고 오독만 막음)
+        text = text[:a] + "良" + text[a + 1:]
     for kanji, kana in FIX_READING.items():
         text = text.replace(kanji, kana)
     return text
@@ -94,7 +98,7 @@ def redo_jobs(ids: list[str], sentences: list[dict], source: str) -> list[tuple[
             vid, form = i.split("_", 1)
             f = conj[vid]["forms"].get(form)
             if f:
-                jobs.append((f["reading"], ROOT / "web" / "audio" / "forms" / f"{i}.mp3"))
+                jobs.append((tts_form_text(conj[vid], f), ROOT / "web" / "audio" / "forms" / f"{i}.mp3"))
                 continue
             print(f"모르는 ID 건너뜀: {i}")
         else:
